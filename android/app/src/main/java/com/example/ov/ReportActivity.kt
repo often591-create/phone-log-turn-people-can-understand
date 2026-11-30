@@ -253,6 +253,7 @@ class ReportActivity : AppCompatActivity() {
 
     private fun buildAll() {
         screen = 0
+        pageCache.clear(); cardCache.clear()
         title = read("head.txt").lines().firstOrNull()?.ifBlank { null } ?: "檢測結果"
         loadCats()
         tabBar.visibility = View.VISIBLE
@@ -274,20 +275,38 @@ class ReportActivity : AppCompatActivity() {
     }
 
     // 顯示某個分頁；jump 不是 null 就捲到那個分類的卡片
+    // 每個分頁只建立一次，之後切回來直接用（App 分頁有幾百行，每次重建會卡）
+    private val pageCache = HashMap<Int, LinearLayout>()
+    private val cardCache = HashMap<Int, HashMap<String, View>>()
+
     private fun showTab(i: Int, jump: String?) {
-        box.removeAllViews()
-        cardOf.clear()
-        val (name, list) = tabs[i]
-        if (name == "總覽") buildDashboard()
-        else for (c in list) box.addView(categoryCard(c))
+        val holder = box
+        val page: LinearLayout = pageCache[i] ?: run {
+            val pg = LinearLayout(this)
+            pg.orientation = LinearLayout.VERTICAL
+            box = pg                       // 下面的建立函式都是往 box 加東西，先暫時換成這一頁
+            cardOf.clear()
+            try {
+                val (name, list) = tabs[i]
+                if (name == "總覽") buildDashboard()
+                else for (c in list) box.addView(categoryCard(c))
+            } finally { box = holder }
+            pageCache[i] = pg
+            cardCache[i] = HashMap(cardOf)
+            pg
+        }
+        holder.removeAllViews()
+        (page.parent as? android.view.ViewGroup)?.removeView(page)
+        holder.addView(page)
+        val cards = cardCache[i] ?: HashMap()
         scroll.post {
-            val v = if (jump != null) cardOf[jump] else null
-            scroll.scrollTo(0, if (v != null) maxOf(0, v.top - dp(8)) else 0)
+            val v = if (jump != null) cards[jump] else null
+            scroll.scrollTo(0, if (v != null) maxOf(0, page.top + v.top - dp(8)) else 0)
         }
         if (slideDir != 0) {              // 滑過來的：內容從旁邊滑進來
-            box.translationX = slideDir * dp(60).toFloat()
-            box.alpha = 0.3f
-            box.animate().translationX(0f).alpha(1f).setDuration(180).start()
+            holder.translationX = slideDir * dp(60).toFloat()
+            holder.alpha = 0.3f
+            holder.animate().translationX(0f).alpha(1f).setDuration(180).start()
             slideDir = 0
         }
     }
@@ -330,7 +349,13 @@ class ReportActivity : AppCompatActivity() {
 
     private fun jumpTo(catName: String) {
         val t = tabs.indexOfFirst { (_, l) -> l.any { it.name == catName } }
-        if (t < 0) return
+        if (t < 0) {
+            val inPro = cats.any { it.name == catName && it.pro }
+            android.widget.Toast.makeText(this,
+                if (inPro) "「$catName」在專業模式才看得到，右上角 ⋮ 可以切換" else "這一項沒有詳細內容",
+                android.widget.Toast.LENGTH_LONG).show()
+            return
+        }
         curTab = t
         tabBar.getTabAt(t)?.select()      // 會觸發 showTab
         showTab(t, catName)
