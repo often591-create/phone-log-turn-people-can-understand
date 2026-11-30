@@ -599,8 +599,9 @@ class ReportActivity : AppCompatActivity() {
             menu.add(1, 1, 0, "一般模式").isChecked = mode != 2
             menu.add(1, 2, 1, "專業模式").isChecked = mode == 2
             menu.setGroupCheckable(1, true, true)
-            menu.add(0, 4, 2, "分享檢測摘要")
-            menu.add(0, 3, 3, "回報新型號給資料庫")
+            menu.add(0, 5, 2, "搜尋")
+            menu.add(0, 4, 3, "分享檢測摘要")
+            menu.add(0, 3, 4, "回報新型號給資料庫")
         }
         return true
     }
@@ -618,6 +619,7 @@ class ReportActivity : AppCompatActivity() {
                 return true
             }
             4 -> { shareSummary(); return true }
+            5 -> { askSearch(); return true }
             3 -> {
                 val unknown = read("unknown.txt").lines().filter { it.isNotBlank() }
                 if (unknown.isEmpty()) {
@@ -631,6 +633,52 @@ class ReportActivity : AppCompatActivity() {
             }
         }
         return super.onOptionsItemSelected(item)
+    }
+
+    // 搜尋：在目前模式看得到的所有分類裡找關鍵字，點結果跳過去
+    private fun askSearch() {
+        val input = EditText(this)
+        input.hint = "例如：微信、溫度、指紋、IMX"
+        input.setSingleLine()
+        val wrap = LinearLayout(this)
+        wrap.setPadding(dp(20), dp(8), dp(20), 0)
+        wrap.addView(input, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+        AlertDialog.Builder(this)
+            .setTitle("搜尋檢測結果")
+            .setView(wrap)
+            .setPositiveButton("搜尋") { _, _ -> doSearch(input.text.toString().trim()) }
+            .setNegativeButton("取消", null)
+            .show()
+        input.requestFocus()
+    }
+
+    private fun doSearch(q: String) {
+        if (q.isEmpty()) return
+        val hits = ArrayList<Pair<String, String>>()     // 分類、那一行
+        val visible = tabs.flatMap { it.second }
+        for (c in visible) {
+            for (line in read("p${c.page}.txt").lines()) {
+                val t = line.trim()
+                if (t.isEmpty() || t.startsWith("====") || (t.startsWith("※") && mode != 2)) continue
+                if (labelize(t).contains(q, ignoreCase = true)) {
+                    hits.add(Pair(c.name, labelize(t).replace(Regex("\\s{2,}"), "  ")))
+                    if (hits.size >= 80) break
+                }
+            }
+            if (hits.size >= 80) break
+        }
+        if (hits.isEmpty()) {
+            AlertDialog.Builder(this).setTitle("找不到「$q」")
+                .setMessage(if (mode != 2) "一般模式只搜尋常用分類，換成專業模式可以搜尋全部。" else "換個關鍵字試試看。")
+                .setPositiveButton("好", null).show()
+            return
+        }
+        val items = hits.map { "【${it.first}】${it.second}" }.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle("「$q」找到 ${hits.size} 筆" + if (hits.size >= 80) "（只列前 80 筆）" else "")
+            .setItems(items) { _, k -> jumpTo(hits[k].first) }
+            .setNegativeButton("關閉", null)
+            .show()
     }
 
     // 分享檢測摘要（純文字，可以貼到 LINE、訊息）：手機、幾個大數字、要注意的事
