@@ -18,6 +18,11 @@ android {
         versionName = if (runNo != null) "1.$runNo" else "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // 只放手機用的 arm64，加上模擬器測試用的 x86_64，APK 比較小
+        ndk {
+            abiFilters += listOf("arm64-v8a", "x86_64")
+        }
     }
 
     // 固定的簽名，這樣 GitHub 每次做出來的 APK 都能直接覆蓋安裝更新
@@ -32,6 +37,7 @@ android {
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("debug")   // 跟以前同一把簽名，可以直接覆蓋更新
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
