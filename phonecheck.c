@@ -426,6 +426,8 @@ int g_cores = 0;
 long g_freq_min = 0, g_freq_max = 0, g_time_total = 0, g_time_min = 0;
 int g_w = 0, g_h = 0;
 double g_max_hz = 0;
+int g_pan_w = 0, g_pan_h = 0;                 /* 面板最高解析度（畫面合成器的顯示模式） */
+double g_pan_dpi = 0;                         /* 面板實際像素密度 */
 int g_oled = 0;
 char g_hz_setting[48] = "";                  /* 例如「120 Hz」或「自動調整」 */
 
@@ -3213,6 +3215,16 @@ long read_file(const char *path)
         }
 
         /* ---- 螢幕 ---- */
+        /* 畫面合成器列出的每個顯示模式：{id=0, hwcId=0, resolution=1440x3168, vsyncRate=120.00 Hz, dpi=508.00x509.29, ...}
+           取最大的那個 = 面板本身的解析度和像素密度（使用者可能把解析度調低了） */
+        if ((p = strstr(line, "hwcId=")) != NULL && (p = strstr(p, "resolution=")) != NULL) {
+            int w = 0, h = 0;
+            char *q = strstr(line, "dpi=");
+            if (sscanf(p + 11, "%dx%d", &w, &h) == 2 && (long)w * h > (long)g_pan_w * g_pan_h) {
+                g_pan_w = w; g_pan_h = h;
+                g_pan_dpi = (q != NULL) ? atof(q + 4) : 0;
+            }
+        }
         if (g_w == 0 && (p = strstr(line, "supportedRefreshRates [")) != NULL) {
             char *q;
             sscanf(p + 23, "%lf", &g_max_hz);
@@ -3660,7 +3672,12 @@ void page_cpu(void)
         printf(" 休息時間     %ld%% 的時間在低頻率 %s\n", g_time_min * 100 / g_time_total, status(1));
         note("處理器大部分時間待在低頻率，代表平常沒有東西一直在背景耗電；低於 30% 會標示注意");
     }
-    printf(" 螢幕         %s %d x %d\n", g_oled ? "OLED" : "", g_w, g_h);
+    if (g_pan_w > 0 && (long)g_pan_w * g_pan_h > (long)g_w * g_h && g_w > 0) {
+        printf(" 螢幕         %s %d x %d\n", g_oled ? "OLED" : "", g_pan_w, g_pan_h);
+        printf(" 目前解析度   %d x %d（設定裡調低了，比較省電）\n", g_w, g_h);
+    } else {
+        printf(" 螢幕         %s %d x %d\n", g_oled ? "OLED" : "", g_pan_w > 0 ? g_pan_w : g_w, g_pan_w > 0 ? g_pan_h : g_h);
+    }
     printf(" 更新率       最高 %.0f Hz", g_max_hz);
     if (g_hz_setting[0]) printf("，目前設定 %s", g_hz_setting);
     printf("\n");
@@ -3991,7 +4008,8 @@ void ex_cpu_more(void)
         for (i = 0; i < xdp_nrates; i++) printf(" %.0f", xdp_rates[i] + 0.0001);
         printf(" Hz\n");
     }
-    if (xdp_density > 0) printf(" 像素密度     %.0f ppi (系統顯示密度 %d dpi)\n", xdp_dpi, xdp_density);
+    if (g_pan_dpi > 0 && g_pan_dpi > xdp_dpi + 5) printf(" 像素密度     %.0f ppi（目前解析度下是 %.0f ppi；系統顯示密度 %d dpi）\n", g_pan_dpi, xdp_dpi, xdp_density);
+    else if (xdp_density > 0) printf(" 像素密度     %.0f ppi (系統顯示密度 %d dpi)\n", xdp_dpi, xdp_density);
     if (xdp_hdr[0])      printf(" HDR 格式     %s\n", xdp_hdr);
     if (xdp_density > 0) note("ppi 是每英吋有幾個像素，越高越細緻；dpi 是系統排版用的密度，和實際像素不同");
     if (xdp_hdr[0]) note("HDR 讓影片的亮部、暗部細節更多，要影片本身也支援才看得到差別");
