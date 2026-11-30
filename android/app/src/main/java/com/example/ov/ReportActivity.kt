@@ -12,7 +12,6 @@ import android.text.style.RelativeSizeSpan
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
-import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.ScrollView
@@ -79,11 +78,8 @@ class ReportActivity : AppCompatActivity() {
 
     private lateinit var box: LinearLayout     // 整頁的內容
     private lateinit var scroll: ScrollView
+    private lateinit var tabBar: com.google.android.material.tabs.TabLayout
     private lateinit var out: File             // C 程式把結果寫在這個資料夾
-    private val heads = ArrayList<TextView>()  // 每個分類的標題（點一下收合 / 展開）
-    private val bodies = ArrayList<View>()     // 每個分類的內容
-    private val names = ArrayList<String>()
-    private val states = ArrayList<String>()
     private var screen = 0                     // 0 結果頁、1 原始資料清單、2 某個區段的原文
     private var mainY = 0                      // 回到結果頁時捲回原本的位置
 
@@ -98,9 +94,16 @@ class ReportActivity : AppCompatActivity() {
         box.orientation = LinearLayout.VERTICAL
         box.setPadding(pad, pad, pad, pad)
         scroll = ScrollView(this)
-        scroll.fitsSystemWindows = true
         scroll.addView(box)
-        setContentView(scroll)
+        tabBar = com.google.android.material.tabs.TabLayout(this)
+        tabBar.tabMode = com.google.android.material.tabs.TabLayout.MODE_SCROLLABLE
+        tabBar.visibility = View.GONE
+        val root = LinearLayout(this)
+        root.orientation = LinearLayout.VERTICAL
+        root.fitsSystemWindows = true
+        root.addView(tabBar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+        root.addView(scroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+        setContentView(root)
         title = "檢測結果"
 
         // 返回鍵：在原文就回清單，在清單就回結果頁，在結果頁就離開
@@ -181,140 +184,340 @@ class ReportActivity : AppCompatActivity() {
         return if (f.exists()) f.readText().trim() else ""
     }
 
-    // 某一頁的內容：去掉第一行的「==== 標題 ====」；
-    // 「※」開頭的是白話說明，一般模式不顯示，專業模式用灰色小一點的字
-    private fun pageText(n: Int): CharSequence {
-        val lines = read("p$n.txt").lines()
-        val rest = if (lines.isNotEmpty() && lines[0].contains("====")) lines.drop(1) else lines
-        val sb = SpannableStringBuilder()
-        for (line in rest) {
-            val isNote = line.trimStart().startsWith("※")
-            if (isNote && mode != 2) continue
-            if (sb.isEmpty() && line.isBlank()) continue
-            val s = sb.length
-            sb.append(line).append('\n')
-            if (isNote) {
-                sb.setSpan(ForegroundColorSpan(0xFF5F6368.toInt()), s, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                sb.setSpan(RelativeSizeSpan(0.92f), s, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    // ================= 結果頁：上方分頁（像 DevCheck），每頁是一張張卡片 =================
+
+    // 分頁 → 裡面放哪些分類（名稱對應 C 程式 menu.txt）；沒列到的分類放進「專業」
+    private val tabDefs = listOf(
+        "總覽" to listOf(),
+        "硬體" to listOf("處理器與螢幕", "零件與規格", "官方規格", "記憶體", "儲存空間"),
+        "系統" to listOf("系統", "安全檢查", "設定狀態"),
+        "電池" to listOf("電池", "充電紀錄", "耗電分析", "溫度"),
+        "網路" to listOf("網路", "藍牙", "定位 (GPS)"),
+        "App" to listOf("應用程式", "使用時間", "權限使用", "通知與相機"),
+        "感測器" to listOf("感測器", "音訊與震動"),
+        "穩定性" to listOf("穩定性", "錯誤訊息", "歷史紀錄", "背景凍結"),
+        "專業" to listOf("效能", "進階數據", "原始資料")
+    )
+
+    private class Cat(val name: String, val state: String, val page: Int, val pro: Boolean)
+    private val cats = ArrayList<Cat>()
+    private val tabs = ArrayList<Pair<String, List<Cat>>>()     // 目前模式下看得到的分頁
+    private val cardOf = HashMap<String, View>()                // 分類名稱 → 卡片（跳過去用）
+
+    private fun attrColor(id: Int): Int {
+        val tv = android.util.TypedValue()
+        theme.resolveAttribute(id, tv, true)
+        return if (tv.resourceId != 0) getColor(tv.resourceId) else tv.data
+    }
+    private val grey by lazy { attrColor(android.R.attr.textColorSecondary) }
+    private val RED = 0xFFD93025.toInt()
+    private val GREEN = 0xFF188038.toInt()
+
+    private fun loadCats() {
+        cats.clear()
+        read("menu.txt").lines().filter { it.isNotBlank() }.forEachIndexed { i, line ->
+            val f = line.split("\t")
+            cats.add(Cat(f[0], f.getOrElse(1) { "" }, i + 1, f.getOrElse(2) { "1" } == "2"))
+        }
+        tabs.clear()
+        val used = HashSet<String>()
+        for ((tab, names) in tabDefs) {
+            val list = ArrayList<Cat>()
+            for (n in names) cats.find { it.name == n }?.let { used.add(n); if (!it.pro || mode == 2) list.add(it) }
+            if (tab == "專業") for (c in cats) if (c.name !in used && c.name != "總覽" && (!c.pro || mode == 2)) list.add(c)
+            if (tab == "總覽" || list.isNotEmpty()) tabs.add(Pair(tab, list))
+        }
+    }
+
+    private fun buildAll() {
+        screen = 0
+        title = read("head.txt").lines().firstOrNull()?.ifBlank { null } ?: "檢測結果"
+        loadCats()
+        tabBar.visibility = View.VISIBLE
+        tabBar.clearOnTabSelectedListeners()
+        tabBar.removeAllTabs()
+        for ((name, list) in tabs) {
+            val warn = list.any { it.state.contains("注意") }
+            tabBar.addTab(tabBar.newTab().setText(if (warn) "$name ●" else name))
+        }
+        if (curTab >= tabs.size) curTab = 0
+        tabBar.getTabAt(curTab)?.select()
+        tabBar.addOnTabSelectedListener(object : com.google.android.material.tabs.TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(t: com.google.android.material.tabs.TabLayout.Tab) { curTab = t.position; showTab(curTab, null) }
+            override fun onTabUnselected(t: com.google.android.material.tabs.TabLayout.Tab) {}
+            override fun onTabReselected(t: com.google.android.material.tabs.TabLayout.Tab) { scroll.smoothScrollTo(0, 0) }
+        })
+        showTab(curTab, null)
+        invalidateOptionsMenu()
+    }
+
+    // 顯示某個分頁；jump 不是 null 就捲到那個分類的卡片
+    private fun showTab(i: Int, jump: String?) {
+        box.removeAllViews()
+        cardOf.clear()
+        val (name, list) = tabs[i]
+        if (name == "總覽") buildDashboard()
+        else for (c in list) box.addView(categoryCard(c))
+        scroll.post {
+            val v = if (jump != null) cardOf[jump] else null
+            scroll.scrollTo(0, if (v != null) maxOf(0, v.top - dp(8)) else 0)
+        }
+    }
+
+    private fun jumpTo(catName: String) {
+        val t = tabs.indexOfFirst { (_, l) -> l.any { it.name == catName } }
+        if (t < 0) return
+        curTab = t
+        tabBar.getTabAt(t)?.select()      // 會觸發 showTab
+        showTab(t, catName)
+    }
+
+    // 一張卡片
+    private fun card(): LinearLayout {
+        val cv = com.google.android.material.card.MaterialCardView(this)
+        val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        lp.bottomMargin = dp(12)
+        cv.layoutParams = lp
+        cv.radius = dp(14).toFloat()
+        cv.cardElevation = dp(1).toFloat()
+        cv.useCompatPadding = false
+        val inner = LinearLayout(this)
+        inner.orientation = LinearLayout.VERTICAL
+        inner.setPadding(dp(16), dp(14), dp(16), dp(14))
+        cv.addView(inner)
+        cv.tag = inner
+        return inner
+    }
+    private fun LinearLayout.cardView(): View = this.parent as View
+
+    private fun tv(text: CharSequence, size: Float, color: Int? = null, bold: Boolean = false): TextView {
+        val t = TextView(this)
+        t.text = text
+        t.textSize = size
+        if (color != null) t.setTextColor(color)
+        if (bold) t.setTypeface(null, Typeface.BOLD)
+        t.setTextIsSelectable(false)
+        return t
+    }
+
+    private fun stateColor(s: String): Int? = when {
+        s.contains("注意") -> RED
+        s.contains("正常") -> GREEN
+        else -> null
+    }
+
+    // 把「[注意]」「[正常]」換成符號並上色
+    private fun colorize(s: String): CharSequence {
+        val t = s.replace("[注意]", "⚠ 注意").replace("[正常]", "✓ 正常")
+        val sb = SpannableStringBuilder(t)
+        for ((word, col) in listOf("⚠ 注意" to RED, "✓ 正常" to GREEN)) {
+            var k = t.indexOf(word)
+            while (k >= 0) {
+                sb.setSpan(ForegroundColorSpan(col), k, k + word.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                k = t.indexOf(word, k + 1)
             }
         }
-        while (sb.isNotEmpty() && sb[sb.length - 1] == '\n') sb.delete(sb.length - 1, sb.length)
         return sb
     }
 
-    // 整頁：型號 → 模式切換 → 分類目錄 → 每個分類的標題和內容
-    private fun buildAll() {
-        screen = 0
-        title = "檢測結果"
-        box.removeAllViews()
-        heads.clear(); bodies.clear(); names.clear(); states.clear()
+    private val rowRe = Regex("^ (\\S.{0,14}?)\\s{2,}(\\S.*)$")
+    private val specRe = Regex("^ ([^ ：]{1,8})：(.+)$")
+    private val subRe = Regex("^\\s*-{2,}\\s*(.+?)\\s*-{2,}\\s*$")
 
-        val head = TextView(this)
-        head.textSize = 16f
-        head.text = read("head.txt")
-        box.addView(head)
+    // 一行「標籤　值」
+    private fun row(parent: LinearLayout, label: String, value: String) {
+        val r = LinearLayout(this)
+        r.orientation = LinearLayout.HORIZONTAL
+        r.setPadding(0, dp(5), 0, dp(5))
+        val l = tv(label, 14f, grey)
+        l.layoutParams = LinearLayout.LayoutParams(dp(104), LinearLayout.LayoutParams.WRAP_CONTENT)
+        val v = tv(colorize(value), 14.5f)
+        v.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        v.setTextIsSelectable(true)
+        r.addView(l); r.addView(v)
+        parent.addView(r)
+    }
 
-        // 資料庫還沒收錄的型號 → 回報按鈕
+    // 分類卡片：把 C 程式的文字頁轉成一行行的「標籤／值」
+    private fun categoryCard(c: Cat): View {
+        val inner = card()
+        cardOf[c.name] = inner.cardView()
+        val head = LinearLayout(this)
+        head.orientation = LinearLayout.HORIZONTAL
+        val title = tv(c.name, 18f, bold = true)
+        title.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        head.addView(title)
+        if (c.state.isNotEmpty()) {
+            val st = tv(c.state.replace("[", "").replace("]", ""), 13f, stateColor(c.state) ?: grey, bold = true)
+            head.addView(st)
+        }
+        inner.addView(head)
+
+        val lines = read("p${c.page}.txt").lines()
+        val rest = if (lines.isNotEmpty() && lines[0].contains("====")) lines.drop(1) else lines
+        var lastBlank = true
+        for (raw in rest) {
+            val line = raw.trimEnd()
+            if (line.isBlank()) { lastBlank = true; continue }
+            val trimmed = line.trimStart()
+            val indent = line.length - trimmed.length
+            when {
+                trimmed.startsWith("※") -> {
+                    if (mode != 2) continue
+                    val n = tv("ⓘ " + trimmed.removePrefix("※").trim(), 12.5f, grey)
+                    n.setPadding(0, dp(3), 0, dp(3))
+                    inner.addView(n)
+                }
+                subRe.matches(line) -> {
+                    val t = tv(subRe.find(line)!!.groupValues[1], 15f, attrColor(androidx.appcompat.R.attr.colorPrimary), bold = true)
+                    t.setPadding(0, dp(14), 0, dp(4))
+                    inner.addView(t)
+                }
+                indent == 1 && specRe.matches(line) -> {
+                    val m = specRe.find(line)!!
+                    row(inner, m.groupValues[1], m.groupValues[2])
+                }
+                indent == 1 && rowRe.matches(line) -> {
+                    val m = rowRe.find(line)!!
+                    row(inner, m.groupValues[1].trim(), m.groupValues[2].trim())
+                }
+                indent >= 6 -> {      // 接在上一行後面的補充（例如鏡頭規格、說明）
+                    val t = tv(colorize(trimmed), 13.5f, grey)
+                    t.setPadding(dp(104), 0, 0, dp(3))
+                    t.setTextIsSelectable(true)
+                    inner.addView(t)
+                }
+                else -> {
+                    val t = tv(colorize(trimmed), 14f)
+                    t.setPadding(if (indent >= 2) dp(4) else 0, dp(if (lastBlank) 6 else 3), 0, dp(3))
+                    t.setTextIsSelectable(true)
+                    inner.addView(t)
+                }
+            }
+            lastBlank = false
+        }
+        if (c.name == "原始資料") {
+            val open = Button(this)
+            open.isAllCaps = false
+            open.text = "打開原始資料清單"
+            open.setOnClickListener { mainY = scroll.scrollY; showRawList() }
+            inner.addView(open)
+        }
+        return inner.cardView()
+    }
+
+    // 從某一頁找「標籤  值」的值
+    private fun pick(catName: String, label: String): String? {
+        val c = cats.find { it.name == catName } ?: return null
+        for (line in read("p${c.page}.txt").lines()) {
+            val t = line.trim()
+            if (t.startsWith(label)) {
+                val v = t.removePrefix(label).trim()
+                if (v.isNotEmpty() && line.startsWith(" " + label)) return v
+            }
+        }
+        return null
+    }
+
+    // 總覽：手機名稱、幾個大數字、要注意的事
+    private fun buildDashboard() {
+        val head = read("head.txt").lines()
+        val top = card()
+        top.addView(tv(head.getOrElse(0) { "" }, 22f, bold = true))
+        top.addView(tv(head.drop(1).joinToString("  ·  "), 13.5f, grey))
+        pick("處理器與螢幕", "處理器")?.let { top.addView(tv(it, 14f).also { v -> v.setPadding(0, dp(8), 0, 0) }) }
+        box.addView(top.cardView())
+
+        // 大數字：兩個一排
+        val tiles = ArrayList<Triple<String, String, String?>>()   // 標題、數字、分類（點了跳過去）
+        pick("電池", "健康度")?.let { tiles.add(Triple("電池健康度", it.substringBefore(" ").trim(), "電池")) }
+        pick("電池", "充放電次數")?.let { tiles.add(Triple("充放電次數", it.substringBefore("[").trim(), "電池")) }
+        pick("儲存空間", "剩餘空間")?.let { tiles.add(Triple("儲存剩餘", it, "儲存空間")) }
+        pick("記憶體", "總量")?.let { tiles.add(Triple("記憶體", it.substringBefore("(").trim(), "記憶體")) }
+        pick("溫度", "處理器")?.let { tiles.add(Triple("處理器溫度", it, "溫度")) }
+        pick("穩定性", "App 閃退")?.let { tiles.add(Triple("App 閃退", it.substringBefore("[").trim(), "穩定性")) }
+        var rowLay: LinearLayout? = null
+        tiles.forEachIndexed { k, (label, value, cat) ->
+            if (k % 2 == 0) {
+                rowLay = LinearLayout(this)
+                rowLay!!.orientation = LinearLayout.HORIZONTAL
+                box.addView(rowLay)
+            }
+            val inner = card()
+            inner.addView(tv(label, 13f, grey))
+            inner.addView(tv(colorize(value), 20f, bold = true))
+            val cv = inner.cardView()
+            val lp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            lp.bottomMargin = dp(12)
+            if (k % 2 == 0) lp.rightMargin = dp(6) else lp.leftMargin = dp(6)
+            cv.layoutParams = lp
+            if (cat != null) cv.setOnClickListener { jumpTo(cat) }
+            rowLay!!.addView(cv)
+        }
+        if (tiles.size % 2 == 1) {
+            val filler = View(this)
+            filler.layoutParams = LinearLayout.LayoutParams(0, 1, 1f).also { it.leftMargin = dp(6) }
+            rowLay?.addView(filler)
+        }
+
+        // 要注意的事（來自總覽頁的 [注意] 行）
+        val warns = cats.find { it.name == "總覽" }?.let { c ->
+            read("p${c.page}.txt").lines().filter { it.contains("[注意]") }
+        } ?: emptyList()
+        val w = card()
+        if (warns.isEmpty()) {
+            w.addView(tv("✓ 全部正常", 18f, GREEN, bold = true))
+        } else {
+            w.addView(tv("⚠ 要注意的 ${warns.size} 件事", 18f, RED, bold = true))
+            for (line in warns) {
+                val t = line.replace("[注意]", "").trim()
+                val cat = t.split(Regex("\\s{2,}|\\s+")).firstOrNull() ?: ""
+                val detail = t.removePrefix(cat).trim()
+                val item = tv("• $cat：$detail", 15f)
+                item.setPadding(0, dp(10), 0, 0)
+                item.setOnClickListener { jumpTo(cat) }
+                w.addView(item)
+            }
+            w.addView(tv("點一下可以跳到那個分類看詳細", 12f, grey).also { it.setPadding(0, dp(8), 0, 0) })
+        }
+        box.addView(w.cardView())
+
+        // 資料庫還沒收錄的型號
         val unknown = read("unknown.txt").lines().filter { it.isNotBlank() }
         if (unknown.isNotEmpty()) {
-            val rep = Button(this)
-            rep.isAllCaps = false
-            rep.text = "回報 ${unknown.size} 個資料庫還沒收錄的型號（幫忙補資料）"
-            rep.setOnClickListener { reportUnknown(unknown) }
-            box.addView(rep)
+            val u = card()
+            u.addView(tv("有 ${unknown.size} 個型號資料庫還沒收錄", 15f, bold = true))
+            u.addView(tv("回報後每天晚上會自動上網查規格補上", 13f, grey))
+            val b = Button(this)
+            b.isAllCaps = false
+            b.text = "回報"
+            b.setOnClickListener { reportUnknown(unknown) }
+            u.addView(b)
+            box.addView(u.cardView())
         }
 
-        // 切換模式
-        val modeBtn = Button(this)
-        modeBtn.isAllCaps = false
-        modeBtn.text = if (mode == 2) "目前：專業模式（點這裡換成一般模式）" else "目前：一般模式（點這裡換成專業模式）"
-        modeBtn.setOnClickListener {
+        // 模式說明
+        box.addView(tv(if (mode == 2) "目前是專業模式：全部分類＋白話說明。右上角 ⋮ 可以切換。"
+                       else "目前是一般模式：只有常用分類。右上角 ⋮ 可以換成專業模式。", 12.5f, grey))
+    }
+
+    // 右上角選單：切換模式
+    override fun onCreateOptionsMenu(menu: android.view.Menu): Boolean {
+        if (screen == 0 && done) {
+            menu.add(0, 1, 0, if (mode == 2) "切換到一般模式" else "切換到專業模式")
+        }
+        return true
+    }
+    override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
+        if (item.itemId == 1) {
+            val name = tabs.getOrNull(curTab)?.first
             mode = if (mode == 2) 1 else 2
+            loadCats()
+            curTab = maxOf(0, tabs.indexOfFirst { it.first == name })
             buildAll()
+            return true
         }
-        box.addView(modeBtn)
-
-        // 目錄：點一下就跳到那個分類
-        val chips = LinearLayout(this)
-        chips.orientation = LinearLayout.HORIZONTAL
-        val chipScroll = HorizontalScrollView(this)
-        chipScroll.addView(chips)
-        box.addView(chipScroll)
-
-        // 全部收合 / 全部展開
-        val toggle = Button(this)
-        toggle.text = "全部收合"
-        box.addView(toggle)
-
-        read("menu.txt").lines().filter { it.isNotBlank() }.forEachIndexed { i, line ->
-            val parts = line.split("\t")
-            val name = parts[0]
-            val state = parts.getOrElse(1) { "" }
-            val level = parts.getOrElse(2) { "1" }
-            if (level == "2" && mode != 2) return@forEachIndexed     // 一般模式不顯示專業分類
-            val warn = state.contains("注意")
-            val idx = names.size
-            names.add(name)
-            states.add(state)
-
-            val h = TextView(this)
-            h.textSize = 17f
-            h.setTypeface(null, Typeface.BOLD)
-            h.setPadding(dp(12), dp(10), dp(12), dp(10))
-            h.setBackgroundColor(if (warn) 0xFFFDECEA.toInt() else 0xFFE8EAED.toInt())
-            h.setTextColor(if (warn) 0xFFB3261E.toInt() else 0xFF202124.toInt())
-            val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-            lp.topMargin = dp(16)
-            h.layoutParams = lp
-
-            val body = LinearLayout(this)
-            body.orientation = LinearLayout.VERTICAL
-            val text = TextView(this)
-            text.typeface = Typeface.MONOSPACE
-            text.textSize = 13f
-            text.setTextIsSelectable(true)
-            text.setPadding(dp(4), dp(8), dp(4), 0)
-            text.text = pageText(i + 1)
-            body.addView(text)
-            if (name == "原始資料") {
-                val open = Button(this)
-                open.text = "打開原始資料清單"
-                open.setOnClickListener { mainY = scroll.scrollY; showRawList() }
-                body.addView(open)
-            }
-
-            heads.add(h)
-            bodies.add(body)
-            setHead(idx)
-            h.setOnClickListener {
-                body.visibility = if (body.visibility == View.VISIBLE) View.GONE else View.VISIBLE
-                setHead(idx)
-            }
-            box.addView(h)
-            box.addView(body)
-
-            val c = Button(this)
-            c.text = if (warn) "$name !" else name
-            c.isAllCaps = false
-            c.textSize = 13f
-            c.minWidth = 0
-            c.minimumWidth = 0
-            c.setOnClickListener {
-                body.visibility = View.VISIBLE
-                setHead(idx)
-                scroll.post { scroll.smoothScrollTo(0, h.top) }
-            }
-            chips.addView(c)
-        }
-
-        toggle.setOnClickListener {
-            val anyOpen = bodies.any { it.visibility == View.VISIBLE }
-            for (k in bodies.indices) {
-                bodies[k].visibility = if (anyOpen) View.GONE else View.VISIBLE
-                setHead(k)
-            }
-            toggle.text = if (anyOpen) "全部展開" else "全部收合"
-        }
+        return super.onOptionsItemSelected(item)
     }
 
     // 打開瀏覽器到 GitHub 的「新問題」頁，內容已經填好；只有型號和零件代號，沒有個人資料
@@ -346,13 +549,6 @@ class ReportActivity : AppCompatActivity() {
             }
             .setNegativeButton("取消", null)
             .show()
-    }
-
-    // 標題：▼ 打開、▶ 收起來，後面接 [正常] / [注意]
-    private fun setHead(i: Int) {
-        val open = bodies[i].visibility == View.VISIBLE
-        val st = if (states[i].isEmpty()) "" else "   " + states[i]
-        heads[i].text = (if (open) "▼ " else "▶ ") + names[i] + st
     }
 
     // ---------------- 原始資料 ----------------
@@ -388,6 +584,8 @@ class ReportActivity : AppCompatActivity() {
     private fun showRawList() {
         screen = 1
         title = "原始資料"
+        tabBar.visibility = View.GONE
+        invalidateOptionsMenu()
         loadSections()
         box.removeAllViews()
 
@@ -489,6 +687,7 @@ class ReportActivity : AppCompatActivity() {
     companion object {
         var done = false
         var mode = 0          // 0 還沒選、1 一般模式、2 專業模式
+        var curTab = 0        // 目前在哪個分頁
         init {
             System.loadLibrary("ov")
         }
