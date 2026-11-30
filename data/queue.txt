@@ -158,3 +158,165 @@ iQOO Neo10 Pro | 中國版
 iQOO Neo10 Pro+ | 中國版
 iQOO Z9 Turbo | 中國版
 iQOO Z10 Turbo | 中國版
+
+# ---------- 小米 ----------
+Xiaomi 17 Max | 中國版
+Xiaomi 18 | 中國版
+Xiaomi 18 Pro | 中國版
+Xiaomi 18 Pro Max | 中國版
+Xiaomi 18 Ultra | 中國版
+Xiaomi 17T | 國際版
+Xiaomi 17T Pro | 國際版
+
+# ---------- 紅米 ----------
+Redmi K90 Max | 中國版
+Redmi Turbo 5 | 中國版
+Redmi Turbo 5 Pro | 中國版
+Redmi K100 | 中國版
+Redmi K100 Pro | 中國版
+Redmi K100 Pro Max | 中國版
+
+# ---------- POCO ----------
+POCO F8 | 國際版
+POCO F8 Pro | 國際版
+POCO F8 Ultra | 國際版
+POCO X8 | 國際版
+POCO X8 Pro | 國際版
+POCO F9 Pro | 國際版
+POCO F9 Ultra | 國際版
+
+# ---------- OPPO ----------
+OPPO Find X9s Pro | 中國版
+OPPO Find N6 | 中國版
+OPPO Find X10 | 中國版
+OPPO Find X10 Pro | 中國版
+OPPO Find X10 Pro Max | 中國版
+
+# ---------- 一加 ----------
+OnePlus 15T | 中國版
+OnePlus Ace 5 競速版 | 中國版
+OnePlus Ace 6 | 中國版
+OnePlus Ace 6 Pro | 中國版
+OnePlus 15R | 國際版
+OnePlus 16 | 國際版、中國版
+
+# ---------- realme ----------
+realme GT 7 Pro 競速版 | 中國版
+realme Neo7 SE | 中國版
+realme Neo7 Turbo | 中國版
+realme 14 Pro | 國際版
+realme GT 9 | 中國版
+realme GT 9 Pro | 中國版
+
+# ---------- vivo ----------
+vivo V50 Pro | 國際版
+vivo V50e | 國際版
+vivo X300s | 中國版
+vivo X Fold6 | 中國版
+vivo X500 | 中國版
+vivo X500 Pro | 中國版
+vivo X500 Pro Max | 中國版
+
+# ---------- iQOO ----------
+iQOO Neo9S Pro+ | 中國版
+iQOO Z10 Turbo Pro | 中國版
+iQOO Neo10R | 國際版
+iQOO 15 Ultra | 國際版、中國版
+iQOO Neo11 | 中國版
+iQOO Neo11 Pro | 中國版
+iQOO 16 | 中國版
+iQOO 16 Pro | 中國版
+
+# ---------- 榮耀 ----------
+HONOR Magic7 | 國際版、中國版
+HONOR Magic7 Pro | 國際版、中國版
+HONOR Magic7 RSR | 國際版、中國版
+HONOR Magic V5 | 國際版、中國版
+HONOR Magic V Flip 2 | 中國版
+HONOR GT | 中國版
+HONOR GT Pro | 中國版
+HONOR 400 | 國際版、中國版
+HONOR 400 Pro | 國際版、中國版
+HONOR 400 Lite | 國際版
+HONOR Magic7 Lite | 國際版
+HONOR Power | 中國版
+HONOR Magic8 | 中國版
+HONOR Magic8 Pro | 中國版
+HONOR Magic8 RSR | 中國版
+HONOR Magic V6 | 中國版
+HONOR Magic9 | 中國版
+HONOR Magic9 超能版 | 中國版
+HONOR Magic9 Pro Max | 中國版
+
+# ---------- 紅魔 ----------
+RedMagic 10 Pro | 國際版、中國版
+RedMagic 10 Pro+ | 中國版
+RedMagic 10 Air | 國際版、中國版
+RedMagic 10S Pro | 國際版、中國版
+RedMagic 10S Pro+ | 中國版
+RedMagic 11 Pro | 中國版
+RedMagic 11 Pro+ | 中國版
+RedMagic 12 Pro | 中國版
+RedMagic 12 Pro+ | 中國版
+
+# ---------- 努比亞 ----------
+nubia Z70 Ultra | 國際版、中國版
+nubia Z70S Ultra | 國際版、中國版
+nubia Flip 2 5G | 國際版
+nubia Z80 Ultra | 中國版
+nubia Z90 Ultra | 中國版
+
+# ---------- Google ----------
+Pixel 9a | 國際版
+Pixel 10 | 國際版
+Pixel 10 Pro | 國際版
+Pixel 10 Pro XL | 國際版
+Pixel 10 Pro Fold | 國際版
+Pixel 10a | 國際版
+Pixel 11 | 國際版
+Pixel 11 Pro | 國際版
+Pixel 11 Pro XL | 國際版
+Pixel 11 Pro Fold | 國際版
+
+# ---------- Sony ----------
+Xperia 1 VII | 國際版
+Xperia 10 VII | 國際版
+Xperia 1 VIII | 國際版
+
+# ---------- ASUS ----------
+ROG Phone 9 | 國際版、中國版
+ROG Phone 9 Pro | 國際版、中國版
+ROG Phone 9 FE | 國際版
+Zenfone 12 Ultra | 國際版
+ROG Phone 10 | 國際版
+ROG Phone 10 Pro | 國際版
+
+# ---------- Motorola ----------
+Motorola Razr 60 | 國際版、中國版
+Motorola Razr 60 Ultra | 國際版、中國版
+Motorola Razr 60 Pro | 中國版
+Motorola Edge 60s | 中國版
+Motorola Edge 60 | 國際版、中國版
+Motorola Edge 60 Pro | 國際版、中國版
+Motorola Edge 60 Fusion | 國際版
+Motorola Edge 60 Stylus | 國際版
+Motorola Razr 70 Ultra | 國際版
+
+# ---------- 魅族 ----------
+Meizu 22 | 中國版
+Meizu Note 16 Pro | 中國版
+
+# ---------- Nothing ----------
+Nothing Phone (3) | 國際版
+Nothing Phone (3a) | 國際版
+Nothing Phone (3a) Pro | 國際版
+CMF Phone 2 Pro | 國際版
+
+# ---------- Sharp ----------
+Sharp Aquos R10 | 國際版
+
+# ---------- Fairphone ----------
+Fairphone 6 | 國際版
+
+# ---------- HMD ----------
+HMD Skyline 2 | 國際版

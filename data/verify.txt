@@ -1,6 +1,7 @@
 # 待查證清單：使用者提供的整理文件裡的零件說法（文件沒有附資料來源，不能直接當事實）
 # 每行用 TAB 隔開：機型<TAB>項目<TAB>待查證的說法
 # 只有另外查到可靠來源（官方、拆機文章）才可以寫進 devices.txt／parts.tsv；查完的行刪掉
+# 還沒收錄進 devices.txt 的機型，等收錄那天再一起查證；同一款同一項只留一份
 
 vivo X200 Ultra	喇叭	上 瑞聲 1210D；下 歌爾 1511P
 vivo X200 Ultra	功放晶片	高通 WSA8845（和現有資料庫的艾為 AW882xx 不一致）
@@ -40,3 +41,239 @@ Redmi K80	喇叭、功放晶片、震動馬達	瑞聲 1014B＋歌爾 1115D；高
 Redmi K80 Pro	喇叭、功放晶片、震動馬達	瑞聲 1014B＋歌爾 1115D；高通 WSA8845／WSA8835；ESA0809
 Redmi K90 Pro Max	主鏡頭感光元件	光影獵人 950 是 OV50Q 定制版
 Redmi K90 Pro Max	喇叭、震動馬達	瑞聲 1115F × 2＋背面 1620 低音單元；0815 馬達
+vivo X200	感光元件	主鏡 IMX921；超廣角 JN1；長焦 IMX882；前鏡頭 S5KKD1
+vivo X200	喇叭、功放晶片、震動馬達	上 瑞聲1012；下 瑞聲1115E／歌爾1116B；功放 艾為AW88394／Cirrus；馬達 瑞聲ESA0809（驅動 AW86927）
+vivo X200 Pro	感光元件	主鏡 LYT-818；超廣角 JN1；長焦 HP9；前鏡頭 S5KKD1
+vivo X200 Pro	喇叭、功放晶片、震動馬達	上 瑞聲1012；下 瑞聲1115E／歌爾1116B；功放 艾為AW88394／Cirrus；馬達 瑞聲ESA0809（驅動 AW86927）
+vivo X200 Pro mini	感光元件	主鏡 LYT-818；超廣角 JN1；長焦 IMX882；前鏡頭 S5KKD1
+vivo X200 Pro mini	喇叭、功放晶片、震動馬達	上 瑞聲1012；下 瑞聲1115E／歌爾1116B；功放 艾為AW88394／Cirrus；馬達 瑞聲ESA0809（驅動 AW86927）
+vivo X200 Ultra	感光元件	主鏡 LYT-818；超廣角 LYT-818；長焦 HP9；前鏡頭 JN1
+vivo X200s	感光元件	主鏡 IMX921；超廣角 JN1；長焦 IMX882
+vivo X200s	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；馬達 ESA0809
+vivo X200 FE	感光元件	主鏡 IMX921；長焦 IMX882；前鏡頭 JN1
+vivo X200 FE	喇叭、功放晶片、震動馬達	震動馬達 瑞聲0809
+vivo S30 Pro mini	感光元件	主鏡 IMX921；長焦 IMX882；前鏡頭 JN1
+vivo S30 Pro mini	喇叭、功放晶片、震動馬達	震動馬達 瑞聲0809
+vivo X Fold5	感光元件	主鏡 IMX921；超廣角 JN1；長焦 IMX882；前鏡頭 OV20B
+vivo X100 Pro	喇叭、功放晶片、震動馬達	震動馬達 9595（文中僅作前代對比）
+vivo X300	感光元件	主鏡 HPB；超廣角 JN1；長焦 LYT-600；前鏡頭 JN1
+vivo X300	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；功放 艾為AW88394／Cirrus
+vivo X300 Pro	感光元件	主鏡 LYT-818；超廣角 JN1／JN5；長焦 HP9；前鏡頭 JN1／JN5
+vivo X300 Pro	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；功放 AW88394／Cirrus；馬達 瑞聲ESA7514A
+vivo X300 Ultra	感光元件	主鏡 LYT-901；超廣角 LYT-818；長焦 HP03（HPE）
+vivo X300 Ultra	喇叭、功放晶片、震動馬達	上 歌爾1697；下 歌爾／瑞聲1115；功放 WSA8845；馬達 瑞聲ESA7514A
+vivo X500 Pro Max	感光元件	主鏡 藍圖光御900；長焦 HP0
+iQOO 13	感光元件	主鏡 IMX921；超廣角 JN1；長焦 IMX816；前鏡頭 GC32E1／S5KKD1
+iQOO 13	喇叭、功放晶片、震動馬達	瑞聲1115E×2；功放 WSA8845×2；馬達 瑞聲CSA+ 1016H
+iQOO Neo10	感光元件	主鏡 IMX921；超廣角 OV08D10；前鏡頭 S5K3P9／OV16A1Q
+iQOO Neo10	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；功放 AW88394／WSA8835；馬達 瑞聲ESA0809
+iQOO Neo10 Pro	感光元件	主鏡 IMX921；超廣角 JN1；前鏡頭 S5K3P9／OV16A1Q
+iQOO Neo10 Pro	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；功放 AW88394／WSA8835；馬達 瑞聲ESA0809
+iQOO Neo10 Pro+	感光元件	主鏡 IMX921；超廣角 OV08D10；前鏡頭 S5K3P9／OV16A1Q
+iQOO Neo10 Pro+	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；功放 AW88394／WSA8835；馬達 瑞聲ESA0809
+iQOO Neo9S Pro+	喇叭、功放晶片、震動馬達	震動馬達 9595（文中僅作前代對比）
+iQOO Z10 Turbo	感光元件	主鏡 LYT-600；景深 GC02M1
+iQOO Z10 Turbo	喇叭、功放晶片、震動馬達	1012＋1115；馬達 瑞聲ESA0809
+iQOO Z10 Turbo Pro	感光元件	主鏡 LYT-600；超廣角 OV08D10
+iQOO Z10 Turbo Pro	喇叭、功放晶片、震動馬達	1012＋1115；馬達 瑞聲ESA0809
+iQOO 15	感光元件	主鏡 IMX921；超廣角 JN1；長焦 IMX882；前鏡頭 GC32E1／S5KKD1
+iQOO 15	喇叭、功放晶片、震動馬達	瑞聲1511／1115E×2；馬達 瑞聲0916（X+Z雙軸）
+iQOO 15 Ultra	喇叭、功放晶片、震動馬達	瑞聲1115同軸×2；馬達 瑞聲091640
+iQOO 16	感光元件	主鏡 OV50Q；長焦 IMX882
+iQOO 16	喇叭、功放晶片、震動馬達	瑞聲1115系列×2；馬達 瑞聲0916
+OPPO Find X8	感光元件	主鏡 LYT-700；超廣角 JN5；長焦 LYT-600；前鏡頭 IMX615
+OPPO Find X8	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；功放 艾為AW88394／TFA9874；馬達 瑞聲ESA0809
+OPPO Find X8 Pro	感光元件	主鏡 LYT-808；超廣角 JN5；長焦 LYT-600、IMX858；前鏡頭 IMX615
+OPPO Find X8 Ultra	感光元件	主鏡 LYT-900；超廣角 JN5；長焦 LYT-700、LYT-600；前鏡頭 IMX615
+OPPO Find X8 Ultra	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；功放 WSA8845×2；馬達 瑞聲CSA+ 0916B
+OPPO Find X8s	感光元件	主鏡 LYT-700；超廣角 JN5；長焦 JN5
+OPPO Find X8s	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；馬達 瑞聲ESA0809
+OPPO Find X8s+	感光元件	主鏡 LYT-700；超廣角 JN5；長焦 LYT-600
+OPPO Find X8s+	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；馬達 瑞聲ESA0809
+OPPO Find N5	感光元件	主鏡 LYT-700；超廣角 OV08D10／三星8MP；長焦 JN5；前鏡頭 OV08A10
+OPPO Reno13	感光元件	主鏡 IMX882
+OPPO Reno13	喇叭、功放晶片、震動馬達	震動馬達 瑞聲ESA0809
+OPPO Reno14	感光元件	主鏡 IMX882；長焦 JN5
+OPPO Reno14	喇叭、功放晶片、震動馬達	震動馬達 瑞聲ESA0809
+OPPO Reno13 Pro	感光元件	主鏡 IMX890／OV50E；長焦 JN5
+OPPO Reno13 Pro	喇叭、功放晶片、震動馬達	震動馬達 瑞聲ESA0809
+OPPO Reno14 Pro	感光元件	主鏡 IMX890／OV50E；長焦 JN5
+OPPO Reno14 Pro	喇叭、功放晶片、震動馬達	震動馬達 瑞聲ESA0809
+OPPO Find X9	感光元件	主鏡 LYT-808；超廣角 JN5；長焦 LYT-600
+OPPO Find X9	喇叭、功放晶片、震動馬達	功放 WSA8845×2（系列併述）
+OPPO Find X9 Pro	感光元件	主鏡 LYT-818；超廣角 JN5；長焦 HP5／HP9；前鏡頭 JN5
+OPPO Find X9 Pro	喇叭、功放晶片、震動馬達	功放 WSA8845×2；馬達 瑞聲ESA0816
+OPPO Find X9 Ultra	感光元件	主鏡 LYT-901；超廣角 JN5；長焦 OV52A、LYT-600／IMX858；前鏡頭 JN5
+OPPO Find X9 Ultra	喇叭、功放晶片、震動馬達	瑞聲1510X×2；功放 WSA8845×2；馬達 瑞聲ESA0816
+OPPO Find X10	感光元件	超廣角 JN5；長焦 HP5
+OPPO Find X10	喇叭、功放晶片、震動馬達	震動馬達 瑞聲ESA0816
+OPPO Find X10 Pro Max	喇叭、功放晶片、震動馬達	震動馬達 瑞聲ESA0816
+OnePlus 13	感光元件	主鏡 LYT-808；超廣角 JN5；長焦 LYT-600；前鏡頭 IMX615
+OnePlus 13	喇叭、功放晶片、震動馬達	瑞聲1012H＋1115E；功放 WSA8845×2；馬達 瑞聲CSA+ 0916B
+OnePlus 13T	感光元件	主鏡 IMX906；長焦 JN5；前鏡頭 S5K3P9
+OnePlus 13T	喇叭、功放晶片、震動馬達	瑞聲1012H＋1115E；功放 WSA8845；馬達 瑞聲ESA0809
+OnePlus 13s	感光元件	主鏡 IMX906；長焦 JN5
+OnePlus 13s	喇叭、功放晶片、震動馬達	瑞聲1012H＋1115E；功放 WSA8845；馬達 瑞聲ESA0809
+OnePlus Ace 5	感光元件	主鏡 IMX906；超廣角 OV08D10／SC820CS；微距 OV02B10；前鏡頭 S5K3P9
+OnePlus Ace 5	喇叭、功放晶片、震動馬達	瑞聲1012H＋1115E；馬達 瑞聲ESA0809
+OnePlus Ace 5 Pro	感光元件	主鏡 IMX906；超廣角 OV08D10／SC820CS；微距 OV02B10；前鏡頭 S5K3P9
+OnePlus Ace 5 Pro	喇叭、功放晶片、震動馬達	瑞聲1012H＋1115E；馬達 瑞聲ESA0809
+OnePlus 13R	感光元件	主鏡 IMX906；超廣角 OV08D10／SC820CS；長焦 JN5
+OnePlus 13R	喇叭、功放晶片、震動馬達	瑞聲1012H＋1115E；馬達 瑞聲ESA0809
+OnePlus Ace 5 至尊版	感光元件	主鏡 IMX906
+OnePlus Ace 5 至尊版	喇叭、功放晶片、震動馬達	震動馬達 瑞聲0809
+OnePlus 15	感光元件	主鏡 IMX906；超廣角 OV50D40；長焦 LYT-600／JN5；前鏡頭 IMX709
+OnePlus 15	喇叭、功放晶片、震動馬達	瑞聲1115／1510級×2＋低音單元；馬達 瑞聲ESA0816
+OnePlus Ace 6	感光元件	主鏡 IMX906
+OnePlus Ace 6	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；馬達 0809／0816
+OnePlus 15R	感光元件	主鏡 IMX906
+OnePlus 15R	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；馬達 0809／0816
+realme GT 7 Pro	感光元件	主鏡 IMX906；超廣角 IMX355／OV08D10；長焦 IMX882；前鏡頭 IMX480／S5K3P9
+realme GT 7 Pro	喇叭、功放晶片、震動馬達	瑞聲1012H＋1115E；功放 WSA8845；馬達 瑞聲ESA0809
+realme GT 7 Pro 競速版	感光元件	主鏡 IMX906；超廣角 IMX355／OV08D10；前鏡頭 IMX480／S5K3P9
+realme GT 7 Pro 競速版	喇叭、功放晶片、震動馬達	瑞聲1012H＋1115E；功放 WSA8845；馬達 瑞聲ESA0809
+realme GT 7	感光元件	主鏡 中IMX896／國際IMX906；超廣角 OV08D10（中）；長焦 JN5（國際）；前鏡頭 IMX615（國際）
+realme GT 7	喇叭、功放晶片、震動馬達	瑞聲1012＋1115；馬達 瑞聲ESA0809（中國版段落）
+realme Neo7	感光元件	主鏡 IMX882
+realme Neo7	喇叭、功放晶片、震動馬達	瑞聲1012＋1115；馬達 瑞聲ESA0809
+realme Neo7 SE	感光元件	主鏡 IMX882
+realme Neo7 SE	喇叭、功放晶片、震動馬達	瑞聲1012＋1115；馬達 瑞聲ESA0809
+realme Neo7 Turbo	感光元件	主鏡 IMX882
+realme Neo7 Turbo	喇叭、功放晶片、震動馬達	瑞聲1012＋1115；馬達 瑞聲ESA0809
+realme GT 8	感光元件	主鏡 LYT-700／LYT-808；長焦 HP5
+realme GT 8	喇叭、功放晶片、震動馬達	瑞聲1115E×2；馬達 瑞聲ESA0816
+realme GT 8 Pro	感光元件	主鏡 LYT-700／LYT-808；長焦 HP5
+realme GT 8 Pro	喇叭、功放晶片、震動馬達	瑞聲1115E×2；馬達 瑞聲ESA0816
+realme GT 9	喇叭、功放晶片、震動馬達	瑞聲1115E×2；馬達 瑞聲ESA0816
+realme GT 9 Pro	感光元件	長焦 HP5／HP9
+realme GT 9 Pro	喇叭、功放晶片、震動馬達	瑞聲1115E×2；馬達 瑞聲ESA0816
+Xiaomi 15	感光元件	主鏡 OV50H；超廣角 JN1；長焦 JN5；前鏡頭 OV32B40
+Xiaomi 15 Pro	感光元件	主鏡 OV50H；超廣角 JN1；長焦 IMX858；前鏡頭 OV32B40
+Xiaomi 15S Pro	感光元件	主鏡 OV50H；超廣角 JN1；長焦 IMX858；前鏡頭 OV32B40
+Xiaomi Civi 5 Pro	感光元件	主鏡 OV50E；長焦 JN5；前鏡頭 JNP
+Xiaomi 15T Pro	感光元件	主鏡 OV50E；超廣角 OV13B10；長焦 JN5；前鏡頭 S5KKD1／OV32B
+Xiaomi 17 Pro	感光元件	主鏡 光影獵人950L（OmniVision）；超廣角 OV50M；長焦 JN5；前鏡頭 OV50M
+Xiaomi 17 Pro Max	感光元件	主鏡 光影獵人950L（OmniVision）；超廣角 OV50M；長焦 GN8；前鏡頭 OV50M
+Xiaomi 17 Ultra	喇叭、功放晶片、震動馬達	1014E＋1115X；功放 WSA8845；馬達 ESA0809E（總表併列）
+Xiaomi 17 Max	喇叭、功放晶片、震動馬達	喇叭 1115X×2
+Xiaomi 18 Pro	感光元件	主鏡 光影獵人960／960L；超廣角 OV50M；長焦 HP5
+Xiaomi 18 Pro	喇叭、功放晶片、震動馬達	1014E＋1115X；馬達 瑞聲ESA7514
+Xiaomi 18 Pro Max	感光元件	主鏡 光影獵人960／960L；超廣角 OV50M；長焦 HP5
+Xiaomi 18 Pro Max	喇叭、功放晶片、震動馬達	1115X×2＋隱私通話單元；馬達 瑞聲CSA0916C
+Redmi K80 Pro	感光元件	主鏡 OV50E定製；超廣角 S5KKD1；長焦 JN5；前鏡頭 OV20B40
+POCO F7 Pro	感光元件	主鏡 OV50E定製；超廣角 OV08D10／Hi-846；前鏡頭 OV20B40
+POCO F7 Pro	喇叭、功放晶片、震動馬達	瑞聲1014B＋歌爾1115D；功放 WSA8845／WSA8835；馬達 瑞聲ESA0809
+POCO F7 Ultra	感光元件	主鏡 OV50E定製；超廣角 S5KKD1；長焦 JN5
+POCO F7 Ultra	喇叭、功放晶片、震動馬達	瑞聲1014B＋歌爾1115D；功放 WSA8845／WSA8835；馬達 瑞聲ESA0809
+Redmi Turbo 4	感光元件	主鏡 LYT-600；超廣角 SC820CS／OV08D10；前鏡頭 OV20B
+Redmi Turbo 4	喇叭、功放晶片、震動馬達	上 瑞聲1014；下 歌爾1115；馬達 瑞聲ESA0809
+POCO X7 Pro	感光元件	主鏡 LYT-600；超廣角 SC820CS／OV08D10；前鏡頭 OV20B
+POCO X7 Pro	喇叭、功放晶片、震動馬達	上 瑞聲1014；下 歌爾1115；馬達 瑞聲ESA0809
+Redmi Turbo 4 Pro	感光元件	主鏡 LYT-600；超廣角 OV08D10；前鏡頭 OV20B
+Redmi Turbo 4 Pro	喇叭、功放晶片、震動馬達	喇叭 1014＋1115；馬達 瑞聲ESA0809
+POCO F7	感光元件	主鏡 LYT-600；超廣角 OV08D10；前鏡頭 OV20B
+POCO F7	喇叭、功放晶片、震動馬達	喇叭 1014＋1115；馬達 瑞聲ESA0809
+Redmi Note 15	喇叭、功放晶片、震動馬達	瑞聲1012＋1115；馬達 瑞聲ESA0809
+Redmi Note 15 Pro	感光元件	主鏡 HP3（國際版）
+Redmi Note 15 Pro	喇叭、功放晶片、震動馬達	瑞聲1012＋1115；馬達 瑞聲ESA0809
+Redmi Note 15 Pro+	感光元件	主鏡 中OV50E／國際HP3；超廣角 OV08D10（中）；長焦 JN5（中）
+Redmi Note 15 Pro+	喇叭、功放晶片、震動馬達	瑞聲1012＋1115；馬達 瑞聲ESA0809
+POCO F8 Ultra	感光元件	主鏡 OV50Q定製；超廣角 OV50M；長焦 JN5
+POCO F8 Ultra	喇叭、功放晶片、震動馬達	瑞聲1115F×2＋1620低音單元；馬達 瑞聲SLA0815
+Redmi K90 Max	喇叭、功放晶片、震動馬達	喇叭 1115X×2
+Redmi K100	喇叭、功放晶片、震動馬達	瑞聲／歌爾1115X×2；馬達 瑞聲SLA0815
+Redmi K100 Pro Max	喇叭、功放晶片、震動馬達	1115F／1115X×2＋低音單元；馬達 瑞聲0815
+HONOR Magic7	感光元件	主鏡 OV50H；超廣角 OV50D40；長焦 IMX856；前鏡頭 IMX816
+HONOR Magic7	喇叭、功放晶片、震動馬達	震動馬達 瑞聲ESA0809／0809B
+HONOR Magic7 Pro	感光元件	主鏡 OV50H；超廣角 OV50D40；長焦 HP3；前鏡頭 IMX816
+HONOR Magic7 Pro	喇叭、功放晶片、震動馬達	瑞聲1216×2；馬達 瑞聲ESA0809／0809B
+HONOR Magic7 RSR	感光元件	主鏡 OV50K；超廣角 OV50D40；長焦 HP3；前鏡頭 IMX816
+HONOR Magic7 RSR	喇叭、功放晶片、震動馬達	瑞聲1216×2；馬達 瑞聲ESA0809／0809B
+HONOR GT Pro	感光元件	主鏡 IMX906；超廣角 OV50D；長焦 IMX856
+HONOR GT Pro	喇叭、功放晶片、震動馬達	瑞聲1216×2（型號依總述）；馬達 瑞聲ESA0809
+HONOR 400	感光元件	主鏡 HP3
+HONOR 400 Pro	感光元件	主鏡 HP3；長焦 IMX856
+HONOR Magic V5	感光元件	主鏡 OV50E；超廣角 OV50D；長焦 OV64B
+HONOR Magic8	感光元件	主鏡 OV50H／OV50K；超廣角 OV50D；長焦 HP3／HP9；前鏡頭 IMX816
+HONOR Magic8	喇叭、功放晶片、震動馬達	瑞聲1216×2；馬達 瑞聲ESA0809／0816
+HONOR Magic8 Pro	感光元件	主鏡 OV50H／OV50K；超廣角 OV50D；長焦 HP3／HP9；前鏡頭 IMX816
+HONOR Magic8 Pro	喇叭、功放晶片、震動馬達	瑞聲1216×2；馬達 瑞聲ESA0809／0816
+HONOR Magic8 RSR	感光元件	主鏡 OV50H／OV50K；超廣角 OV50D；長焦 HP3／HP9；前鏡頭 IMX816
+HONOR Magic8 RSR	喇叭、功放晶片、震動馬達	瑞聲1216×2；馬達 瑞聲ESA0809／0816
+HONOR Magic9 Pro Max	感光元件	長焦 HP9／HP0
+HONOR Magic9 Pro Max	喇叭、功放晶片、震動馬達	瑞聲1216×2；馬達 瑞聲ESA7514A
+RedMagic 10 Pro	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q
+RedMagic 10 Pro	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815
+RedMagic 10 Pro+	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q
+RedMagic 10 Pro+	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815
+RedMagic 10 Air	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q
+RedMagic 10 Air	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815
+RedMagic 10S Pro	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q
+RedMagic 10S Pro	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815
+RedMagic 10S Pro+	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q
+RedMagic 10S Pro+	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815
+RedMagic 11 Pro	感光元件	主鏡 OV50E40；超廣角 OV50D40；前鏡頭 OV16E1Q
+RedMagic 11 Pro	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845；馬達 瑞聲SLA0815
+RedMagic 11 Pro+	感光元件	主鏡 OV50E40；超廣角 OV50D40；前鏡頭 OV16E1Q
+RedMagic 11 Pro+	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845；馬達 瑞聲SLA0815
+RedMagic 12 Pro	喇叭、功放晶片、震動馬達	瑞聲1115K×2；馬達 瑞聲0815
+RedMagic 12 Pro+	喇叭、功放晶片、震動馬達	瑞聲1115K×2；馬達 瑞聲0815
+nubia Z70 Ultra	感光元件	主鏡 IMX906；超廣角 OV50D40；長焦 OV64B；前鏡頭 OV16E1Q
+nubia Z70 Ultra	喇叭、功放晶片、震動馬達	瑞聲1012＋1115K；功放 WSA8845；馬達 瑞聲SLA0815
+nubia Z70S Ultra	感光元件	主鏡 OV50H定製；超廣角 OV50D40；長焦 OV64B；前鏡頭 OV16E1Q
+nubia Z70S Ultra	喇叭、功放晶片、震動馬達	瑞聲1012＋1115K；功放 WSA8845；馬達 瑞聲SLA0815
+nubia Z80 Ultra	感光元件	主鏡 OV50H／IMX906；超廣角 OV50D；長焦 OV64B
+nubia Z80 Ultra	喇叭、功放晶片、震動馬達	瑞聲1012＋1115K；馬達 瑞聲SLA0815
+ROG Phone 9	感光元件	主鏡 LYT-700；超廣角 OV13B10；微距 OV05A10；前鏡頭 OV32C
+ROG Phone 9	喇叭、功放晶片、震動馬達	瑞聲1216×2；功放 CS35L45×2；馬達 瑞聲SLA0815／0816
+ROG Phone 9 Pro	感光元件	主鏡 LYT-700；超廣角 OV13B10；長焦 OV32C；前鏡頭 OV32C
+ROG Phone 9 Pro	喇叭、功放晶片、震動馬達	瑞聲1216×2；功放 CS35L45×2；馬達 瑞聲SLA0815／0816
+ROG Phone 10	感光元件	主鏡 LYT-700
+ROG Phone 10	喇叭、功放晶片、震動馬達	瑞聲1216×2；功放 CS35L45×2；馬達 瑞聲0816
+ROG Phone 10 Pro	喇叭、功放晶片、震動馬達	瑞聲1216×2；功放 CS35L45×2（系列併述）
+Galaxy S25	感光元件	主鏡 GN3；超廣角 IMX564；長焦 S5K3K1；前鏡頭 S5K3LU
+Galaxy S25	喇叭、功放晶片、震動馬達	下 瑞聲1115級；功放 CS35L41／CS35L45×2；馬達驅動 CS40L26
+Galaxy S25+	感光元件	主鏡 GN3；超廣角 IMX564；長焦 S5K3K1；前鏡頭 S5K3LU
+Galaxy S25+	喇叭、功放晶片、震動馬達	下 瑞聲1115級；功放 CS35L41／CS35L45×2；馬達驅動 CS40L26
+Galaxy S25 Ultra	感光元件	主鏡 HP2；超廣角 JN3；長焦 IMX754、IMX854；前鏡頭 S5K3LU
+Galaxy S25 Ultra	喇叭、功放晶片、震動馬達	下 瑞聲1115級；功放 CS35L41／CS35L45×2；馬達驅動 CS40L26
+Galaxy S26	感光元件	主鏡 GN3；長焦 S5K3LD／S5K3K1；前鏡頭 IMX874
+Galaxy S26	喇叭、功放晶片、震動馬達	功放 CS35L45×2；馬達驅動 CS40L26
+Galaxy S26+	感光元件	主鏡 GN3；長焦 S5K3LD／S5K3K1；前鏡頭 IMX874
+Galaxy S26+	喇叭、功放晶片、震動馬達	功放 CS35L45×2；馬達驅動 CS40L26
+Galaxy S26 Ultra	感光元件	主鏡 HP2；超廣角 JN3；長焦 S5K3LD、IMX854；前鏡頭 IMX874
+Galaxy S26 Ultra	喇叭、功放晶片、震動馬達	功放 CS35L45×2；馬達驅動 CS40L26
+Galaxy Z Fold7	感光元件	主鏡 HP2；超廣角 IMX564；長焦 S5K3K1
+Galaxy Z Fold7	喇叭、功放晶片、震動馬達	功放 CS35L45×2；馬達驅動 CS40L26
+Galaxy Z Flip7	感光元件	主鏡 GN3
+Galaxy Z Fold8	感光元件	主鏡 HP2
+Galaxy Z Flip8	感光元件	主鏡 GN3
+Galaxy A56 5G	感光元件	主鏡 IMX906；超廣角 IMX258；前鏡頭 S5K3LC
+Pixel 9a	感光元件	主鏡 GN8；超廣角 IMX712；前鏡頭 IMX712
+Pixel 9a	喇叭、功放晶片、震動馬達	功放 CS35L41；馬達驅動 CS40L26
+Pixel 10	感光元件	主鏡 GN8；超廣角 IMX712；長焦 S5K3J1；前鏡頭 S5K3J1
+Pixel 10	喇叭、功放晶片、震動馬達	功放 CS35L41／CS35L43×2；馬達驅動 CS40L26
+Pixel 10 Pro	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858
+Pixel 10 Pro	喇叭、功放晶片、震動馬達	功放 CS35L41／CS35L43×2；馬達驅動 CS40L26
+Pixel 10 Pro XL	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858
+Pixel 10 Pro XL	喇叭、功放晶片、震動馬達	功放 CS35L41／CS35L43×2；馬達驅動 CS40L26
+Pixel 10 Pro Fold	感光元件	主鏡 GN8；超廣角 S5K3J1；長焦 S5K3J1；前鏡頭 S5K3K1
+Pixel 10 Pro Fold	喇叭、功放晶片、震動馬達	功放 CS35L41／CS35L43×2；馬達驅動 CS40L26
+Pixel 11	感光元件	主鏡 GN系列定製版；超廣角 IMX712；長焦 S5K3J1；前鏡頭 S5K3J1
+Pixel 11	喇叭、功放晶片、震動馬達	功放 CS35L43×2；馬達驅動 CS40L26
+Pixel 11 Pro	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858
+Pixel 11 Pro	喇叭、功放晶片、震動馬達	功放 CS35L43×2；馬達驅動 CS40L26
+Pixel 11 Pro XL	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858
+Pixel 11 Pro XL	喇叭、功放晶片、震動馬達	功放 CS35L43×2；馬達驅動 CS40L26
+Xperia 1 VII	感光元件	主鏡 IMX888；超廣角 LYT-700；長焦 IMX650；前鏡頭 IMX663
+Xperia 1 VII	喇叭、功放晶片、震動馬達	功放 WSA8845
+Xperia 1 VIII	感光元件	主鏡 IMX888；超廣角 IMX906；長焦 IMX906；前鏡頭 IMX663
+Xperia 1 VIII	喇叭、功放晶片、震動馬達	功放 WSA8845
+Motorola Razr 60 Ultra	感光元件	主鏡 LYT-700；超廣角 JN1；前鏡頭 JNS
+Meizu 22	感光元件	主鏡 OV50H；長焦 IMX882
+Nothing Phone (3)	感光元件	主鏡 OV50H；超廣角 JN1；長焦 JN5；前鏡頭 JN1
+Nothing Phone (3a)	感光元件	主鏡 GN9；超廣角 IMX355；長焦 JN5
+Nothing Phone (3a) Pro	感光元件	主鏡 GN9；超廣角 IMX355；長焦 LYT-600；前鏡頭 JN1
+CMF Phone 2 Pro	感光元件	主鏡 GN9；長焦 OV50D
+Sharp Aquos R10	感光元件	主鏡 OV50H；超廣角 IMX858／JN系列
+Fairphone 6	感光元件	主鏡 LYT-700C
