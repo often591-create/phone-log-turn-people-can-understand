@@ -3755,7 +3755,8 @@ void page_system(void)
 void page_cpu(void)
 {
     printf("\n======== 處理器與螢幕 ========\n");
-    printf(" 處理器       %s %s %s (%d 核)\n", g_soc_maker, or_none(g_soc), soc_name(g_soc), g_cores);
+    if (g_cores > 0) printf(" 處理器       %s %s %s (%d 核)\n", g_soc_maker, or_none(g_soc), soc_name(g_soc), g_cores);
+    else             printf(" 處理器       %s %s %s\n", g_soc_maker, or_none(g_soc), soc_name(g_soc));
     if (g_freq_max > 0) {
         printf(" 頻率範圍     %ld MHz ～ %.1f GHz (第一組核心)\n", g_freq_min / 1000, g_freq_max / 1000000.0);
         printf(" 休息時間     %ld%% 的時間在低頻率 %s\n", g_time_min * 100 / g_time_total, status(1));
@@ -3765,11 +3766,16 @@ void page_cpu(void)
         printf(" 螢幕         %s %d x %d\n", g_oled ? "OLED" : "", g_pan_w, g_pan_h);
         printf(" 目前解析度   %d x %d（設定裡調低了，比較省電）\n", g_w, g_h);
     } else {
-        printf(" 螢幕         %s %d x %d\n", g_oled ? "OLED" : "", g_pan_w > 0 ? g_pan_w : g_w, g_pan_w > 0 ? g_pan_h : g_h);
+        if (g_pan_w > 0 || g_w > 0)
+            printf(" 螢幕         %s %d x %d\n", g_oled ? "OLED" : "", g_pan_w > 0 ? g_pan_w : g_w, g_pan_w > 0 ? g_pan_h : g_h);
+        else
+            printf(" 螢幕         未記錄\n");
     }
-    printf(" 更新率       最高 %.0f Hz", g_max_hz);
-    if (g_hz_setting[0]) printf("，目前設定 %s", g_hz_setting);
-    printf("\n");
+    if (g_max_hz > 0) {
+        printf(" 更新率       最高 %.0f Hz", g_max_hz);
+        if (g_hz_setting[0]) printf("，目前設定 %s", g_hz_setting);
+        printf("\n");
+    } else printf(" 更新率       未記錄\n");
     ex_cpu_more();
 }
 
