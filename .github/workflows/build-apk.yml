@@ -30,6 +30,16 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           ./gradlew assembleRelease --stacktrace
 
+      - name: 列出建置結果（除錯用）
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          find android/app/build/outputs > outlist.txt 2>&1 || true
+          find android/app/build -name "*.apk" >> outlist.txt 2>&1 || true
+          gh release delete build-debug -y --cleanup-tag || true
+          gh release create build-debug outlist.txt --prerelease --title "建置除錯" --notes "除錯用" || true
+
       - name: 整理檔名
         run: find android/app/build/outputs -name "*.apk" -exec ls -la {} \;
           F=$(find android/app/build/outputs -name "*release*.apk" | grep -v unsigned | head -1)
