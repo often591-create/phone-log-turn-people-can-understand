@@ -41,7 +41,8 @@ jobs:
           gh release create build-debug outlist.txt --prerelease --title "建置除錯" --notes "除錯用" || true
 
       - name: 整理檔名
-        run: find android/app/build/outputs -name "*.apk" -exec ls -la {} \;
+        run: |
+          find android/app/build/outputs -name "*.apk" -exec ls -la {} \;
           F=$(find android/app/build/outputs -name "*release*.apk" | grep -v unsigned | head -1)
           [ -z "$F" ] && F=$(find android/app/build/outputs -name "*.apk" | head -1)
           cp "$F" phonelog-analyzer.apk
