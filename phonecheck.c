@@ -3689,6 +3689,13 @@ void page_official(void)
                     q = strchr(p, '|');
                     if (q != NULL) *q = '\0';
                     db_norm(p, a, sizeof(a));
+                    /* 中文別名（例如「紅米 K80 至尊版」）去掉中文後太短，會對錯手機，不拿來比對 */
+                    {
+                        const unsigned char *u = (const unsigned char *)p;
+                        int ascii = 1;
+                        for (; *u; u++) if (*u >= 0x80) { ascii = 0; break; }
+                        if (!ascii || strlen(a) < 4) a[0] = '\0';
+                    }
                     for (k = 0; k < 3; k++) if (a[0] && strcmp(a, keys[k]) == 0) found = 1;
                     p = (q != NULL) ? q + 1 : NULL;
                 }
