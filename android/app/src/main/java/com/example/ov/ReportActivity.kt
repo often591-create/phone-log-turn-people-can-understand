@@ -850,12 +850,24 @@ class ReportActivity : AppCompatActivity() {
         more.text = "再載入 200 KB"
         box.addView(more)
 
+        // 讀檔、遮個資、加中文註解比較花時間，放到背景做，畫面不會卡住
         fun load() {
             val len = minOf(chunk, sec.end - pos)
             if (len <= 0) { more.visibility = View.GONE; return }
-            text.append(Glossary.annotate(maskPrivate(readChunk(pos, len), maskWords)))
-            pos += len
-            if (pos >= sec.end) more.visibility = View.GONE
+            more.isEnabled = false
+            more.text = "載入中…"
+            val from = pos
+            Thread {
+                val shown = Glossary.annotate(maskPrivate(readChunk(from, len), maskWords))
+                runOnUiThread {
+                    if (screen != 2 || isDestroyed) return@runOnUiThread     // 已經離開這個畫面了
+                    text.append(shown)
+                    pos = from + len
+                    more.isEnabled = true
+                    more.text = "再載入 200 KB"
+                    if (pos >= sec.end) more.visibility = View.GONE
+                }
+            }.start()
         }
         more.setOnClickListener { load() }
         load()
