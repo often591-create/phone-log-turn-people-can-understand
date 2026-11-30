@@ -270,7 +270,7 @@ class ReportActivity : AppCompatActivity() {
         }
     }
 
-    // 左右滑動換分頁：只看左右移動的距離，斜著滑也算（往左 → 下一頁，往右 → 上一頁）
+    // 左右滑動換分頁：往左滑 → 下一頁，往右滑 → 上一頁
     private var downX = 0f
     private var downY = 0f
     private var swipeOk = false
@@ -287,9 +287,11 @@ class ReportActivity : AppCompatActivity() {
                 }
                 android.view.MotionEvent.ACTION_POINTER_DOWN -> swipeOk = false   // 兩指（例如縮放）不算
                 android.view.MotionEvent.ACTION_UP -> {
+                    // 只看方向：手指往左或往右移動一點點（40dp，大約 0.6 公分）就換頁
+                    // 為了上下捲動時不會一直誤換頁，左右移動要比上下移動的一半還多（斜 60 度以內都算）
                     val dx = ev.rawX - downX
-                    val need = resources.displayMetrics.widthPixels * 0.25f      // 左右移動超過螢幕寬度的 1/4 就換頁
-                    if (swipeOk && Math.abs(dx) >= need) {
+                    val dy = ev.rawY - downY
+                    if (swipeOk && Math.abs(dx) >= dp(40) && Math.abs(dx) >= Math.abs(dy) * 0.6f) {
                         val next = if (dx < 0) curTab + 1 else curTab - 1
                         if (next in tabs.indices) {
                             slideDir = if (dx < 0) 1 else -1
@@ -298,6 +300,7 @@ class ReportActivity : AppCompatActivity() {
                     }
                     swipeOk = false
                 }
+                android.view.MotionEvent.ACTION_CANCEL -> swipeOk = false
             }
         }
         return super.dispatchTouchEvent(ev)
