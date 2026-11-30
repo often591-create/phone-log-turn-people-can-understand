@@ -9,7 +9,6 @@ adb logcat -c
 # 1) 主畫面能不能開
 adb shell am start -W -n $P/.MainActivity
 sleep 5
-adb shell input keyevent KEYCODE_ENTER
 adb exec-out screencap -p > test-out/1-main.png
 # 2) 放假報告進 App 的資料夾，直接開分析畫面
 adb push .github/test/sample.txt /data/local/tmp/sample.txt
