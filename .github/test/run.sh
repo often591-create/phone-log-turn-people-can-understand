@@ -9,6 +9,7 @@ adb logcat -c
 # 1) 主畫面能不能開
 adb shell am start -W -n $P/.MainActivity
 sleep 5
+adb shell input keyevent KEYCODE_ENTER
 adb exec-out screencap -p > test-out/1-main.png
 # 2) 放假報告進 App 的資料夾，直接開分析畫面
 adb push .github/test/sample.txt /data/local/tmp/sample.txt
@@ -21,6 +22,13 @@ adb exec-out screencap -p > test-out/2-report.png
 adb shell input keyevent KEYCODE_DPAD_DOWN; adb shell input keyevent KEYCODE_DPAD_DOWN; adb shell input keyevent KEYCODE_ENTER
 sleep 5
 adb exec-out screencap -p > test-out/3-pro.png
+# 4) 往左滑換到下一個分頁（測試左右滑動），每頁截圖
+W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f1); H=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f2)
+for k in 1 2 3; do
+  adb shell input swipe $((W*3/4)) $((H/2)) $((W/4)) $((H/2+H/20)) 200
+  sleep 2
+  adb exec-out screencap -p > test-out/4-tab$k.png
+done
 adb logcat -d > test-out/logcat.txt
 adb logcat -d -b crash > test-out/crash.txt
 adb shell ls -la /data/user/0/$P/cache/out > test-out/out-files.txt 2>&1
