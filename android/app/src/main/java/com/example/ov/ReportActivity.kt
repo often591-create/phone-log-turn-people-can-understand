@@ -270,29 +270,36 @@ class ReportActivity : AppCompatActivity() {
         }
     }
 
-    // 左右滑動換分頁：往左滑 → 下一頁，往右滑 → 上一頁
-    private val swipe by lazy {
-        android.view.GestureDetector(this, object : android.view.GestureDetector.SimpleOnGestureListener() {
-            override fun onFling(e1: android.view.MotionEvent?, e2: android.view.MotionEvent, vx: Float, vy: Float): Boolean {
-                if (e1 == null || screen != 0 || tabs.isEmpty()) return false
-                val loc = IntArray(2)
-                tabBar.getLocationOnScreen(loc)
-                if (e1.rawY < loc[1] + tabBar.height) return false          // 在分頁列上滑是捲動分頁列，不算
-                val dx = e2.rawX - e1.rawX
-                val dy = e2.rawY - e1.rawY
-                if (Math.abs(dx) < dp(80) || Math.abs(dx) < Math.abs(dy) * 2 || Math.abs(vx) < Math.abs(vy)) return false
-                val next = if (dx < 0) curTab + 1 else curTab - 1
-                if (next !in tabs.indices) return false
-                slideDir = if (dx < 0) 1 else -1
-                tabBar.getTabAt(next)?.select()          // 會呼叫 showTab
-                return true
-            }
-        })
-    }
+    // 左右滑動換分頁：只看左右移動的距離，斜著滑也算（往左 → 下一頁，往右 → 上一頁）
+    private var downX = 0f
+    private var downY = 0f
+    private var swipeOk = false
     private var slideDir = 0
 
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
-        if (screen == 0) swipe.onTouchEvent(ev)
+        if (screen == 0 && tabs.isNotEmpty()) {
+            when (ev.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> {
+                    downX = ev.rawX; downY = ev.rawY
+                    val loc = IntArray(2)
+                    tabBar.getLocationOnScreen(loc)
+                    swipeOk = ev.rawY > loc[1] + tabBar.height      // 在分頁列上滑是捲動分頁列，不算
+                }
+                android.view.MotionEvent.ACTION_POINTER_DOWN -> swipeOk = false   // 兩指（例如縮放）不算
+                android.view.MotionEvent.ACTION_UP -> {
+                    val dx = ev.rawX - downX
+                    val need = resources.displayMetrics.widthPixels * 0.25f      // 左右移動超過螢幕寬度的 1/4 就換頁
+                    if (swipeOk && Math.abs(dx) >= need) {
+                        val next = if (dx < 0) curTab + 1 else curTab - 1
+                        if (next in tabs.indices) {
+                            slideDir = if (dx < 0) 1 else -1
+                            tabBar.getTabAt(next)?.select()        // 會呼叫 showTab
+                        }
+                    }
+                    swipeOk = false
+                }
+            }
+        }
         return super.dispatchTouchEvent(ev)
     }
 
