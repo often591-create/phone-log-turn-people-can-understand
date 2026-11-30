@@ -1,4 +1,5 @@
 # 待收錄清單：每晚的自動排程會從最上面拿 30 款去查規格，查完就從這裡刪掉
+# 不收低端入門機（例如紅米數字系列、Galaxy A0x/A1x/A2x、vivo Y、realme C），只收中階以上
 # 一行一款；「|」後面是補充（地區、別名），可以沒有
 # 清單用完後，排程會自己上網找各品牌新發表的機型加進來
 
@@ -37,25 +38,15 @@ Redmi K90 Pro Max | 中國版
 Redmi Turbo 3 | 中國版
 Redmi Turbo 4 | 中國版
 Redmi Turbo 4 Pro | 中國版
-Redmi Note 13 4G | 國際版
 Redmi Note 13 5G | 國際版、中國版
 Redmi Note 13 Pro 5G | 國際版、中國版
 Redmi Note 13 Pro+ 5G | 國際版、中國版
-Redmi Note 14 4G | 國際版
 Redmi Note 14 5G | 國際版、中國版
 Redmi Note 14 Pro 5G | 國際版、中國版
 Redmi Note 14 Pro+ 5G | 國際版、中國版
-Redmi Note 14S | 國際版
 Redmi Note 15 | 中國版、國際版
 Redmi Note 15 Pro | 中國版、國際版
 Redmi Note 15 Pro+ | 中國版、國際版
-Redmi 13 | 國際版
-Redmi 13C | 國際版
-Redmi 14C | 國際版
-Redmi 15 | 國際版
-Redmi 15C | 國際版
-Redmi A3 | 國際版
-Redmi A5 | 國際版
 
 # ---------- POCO ----------
 POCO F6 | 國際版
@@ -67,9 +58,6 @@ POCO X6 Pro | 國際版
 POCO X6 | 國際版
 POCO X7 Pro | 國際版
 POCO X7 | 國際版
-POCO M6 Pro | 國際版
-POCO M7 Pro | 國際版
-POCO C75 | 國際版
 
 # ---------- 三星 ----------
 Galaxy S24 | 國際版
@@ -93,19 +81,12 @@ Galaxy Z TriFold | 國際版
 Galaxy Z Fold8 | 國際版
 Galaxy Z Fold8 Ultra | 國際版
 Galaxy Z Flip8 | 國際版
-Galaxy A15 5G | 國際版
-Galaxy A16 5G | 國際版
-Galaxy A17 5G | 國際版
-Galaxy A25 5G | 國際版
-Galaxy A26 5G | 國際版
 Galaxy A35 5G | 國際版
 Galaxy A36 5G | 國際版
 Galaxy A37 | 國際版
 Galaxy A55 5G | 國際版
 Galaxy A56 5G | 國際版
 Galaxy A57 | 國際版
-Galaxy A06 | 國際版
-Galaxy M56 | 國際版
 
 # ---------- OPPO ----------
 OPPO Find X7 | 中國版
@@ -129,8 +110,6 @@ OPPO Reno14 Pro | 國際版、中國版
 OPPO Reno14 F | 國際版
 OPPO Reno15 | 中國版、國際版
 OPPO Reno15 Pro | 中國版、國際版
-OPPO A3 Pro | 中國版、國際版
-OPPO A5 Pro | 中國版、國際版
 OPPO K12 | 中國版
 OPPO K13 | 中國版
 OPPO K13 Turbo | 中國版
@@ -145,8 +124,6 @@ OnePlus 13T | 中國版
 OnePlus 15 | 國際版、中國版
 OnePlus Nord 4 | 國際版
 OnePlus Nord 5 | 國際版
-OnePlus Nord CE4 | 國際版
-OnePlus Nord CE5 | 國際版
 OnePlus Ace 3 | 中國版
 OnePlus Ace 3 Pro | 中國版
 OnePlus Ace 3V | 中國版
@@ -169,7 +146,6 @@ realme 13 Pro+ | 國際版
 realme 14 Pro+ | 國際版
 realme 15 Pro | 國際版
 realme P3 Ultra | 國際版
-realme C75 | 國際版
 
 # ---------- vivo ----------
 vivo X100 | 國際版、中國版
@@ -202,8 +178,6 @@ vivo S30 | 中國版
 vivo S30 Pro mini | 中國版
 vivo T3 Ultra | 印度版
 vivo T4 Ultra | 印度版
-vivo Y29 | 國際版
-vivo Y39 | 國際版
 
 # ---------- iQOO ----------
 iQOO 12 | 國際版、中國版
@@ -216,5 +190,3 @@ iQOO Neo10 Pro | 中國版
 iQOO Neo10 Pro+ | 中國版
 iQOO Z9 Turbo | 中國版
 iQOO Z10 Turbo | 中國版
-iQOO Z9 | 國際版
-iQOO Z10 | 國際版
