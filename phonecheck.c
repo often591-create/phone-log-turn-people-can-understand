@@ -428,6 +428,7 @@ int g_w = 0, g_h = 0;
 double g_max_hz = 0;
 int g_pan_w = 0, g_pan_h = 0;                 /* 面板最高解析度（畫面合成器的顯示模式） */
 double g_pan_dpi = 0;                         /* 面板實際像素密度 */
+int g_ltpo = 0, g_ltpo_min = 0;               /* LTPO 可變更新率、最低可以降到幾 Hz */
 int g_oled = 0;
 char g_hz_setting[48] = "";                  /* 例如「120 Hz」或「自動調整」 */
 
@@ -3314,6 +3315,19 @@ long read_file(const char *path)
                 g_pan_dpi = (q != NULL) ? atof(q + 4) : 0;
             }
         }
+        /* vivo 的 LTPO：writeKernelNode 20-20-10-10-3-3-1 into sys/lcm/ltpo_mode（各檔位的更新率，最小的就是最低可以降到幾 Hz） */
+        if (strstr(line, "ltpo_mode") != NULL && ((p = strstr(line, "writeKernelNode ")) != NULL || (p = strstr(line, "value=")) != NULL)) {
+            p = strchr(p, p[0] == 'w' ? ' ' : '=') + 1;
+            if (isdigit((unsigned char)*p) && strchr(p, '-') != NULL && strchr(p, '-') < p + 6) {
+                while (isdigit((unsigned char)*p)) {
+                    int v = atoi(p);
+                    if (v > 0 && (g_ltpo_min == 0 || v < g_ltpo_min)) g_ltpo_min = v;
+                    while (isdigit((unsigned char)*p)) p++;
+                    if (*p == '-') p++; else break;
+                }
+                g_ltpo = 1;
+            }
+        }
         if (g_w == 0 && (p = strstr(line, "supportedRefreshRates [")) != NULL) {
             char *q;
             sscanf(p + 23, "%lf", &g_max_hz);
@@ -4091,6 +4105,51 @@ void ex_system_more(void)
     if (x_slot[0])   printf(" 系統分割區   A/B 雙分割區，目前使用 %c 槽\n", toupper((unsigned char)x_slot[strlen(x_slot) - 1]));
 }
 
+/* 從 data/devices.txt 找這款手機的某一項（例如「螢幕」），找到回傳 1 */
+int official_field(const char *label, char *out, int size)
+{
+    char path[1100], line[600], keys[3][64], a[64], *p, *q, *tab;
+    int found = 0, k, n = (int)strlen(label);
+    FILE *in;
+    out[0] = '\0';
+    db_norm(g_model, keys[0], 64);
+    db_norm(g_model_code, keys[1], 64);
+    db_norm(g_device, keys[2], 64);
+    snprintf(path, sizeof(path), "%s%sdevices.txt", g_datadir, SEP);
+    in = fopen(path, "r");
+    if (in == NULL) return 0;
+    while (fgets(line, sizeof(line), in) != NULL) {
+        line[strcspn(line, "\r\n")] = '\0';
+        if (line[0] == '@') {
+            if (found) break;
+            p = line + 1;
+            while (p != NULL && !found) {
+                q = strchr(p, '|');
+                if (q != NULL) *q = '\0';
+                db_norm(p, a, sizeof(a));
+                {
+                    const unsigned char *u = (const unsigned char *)p;
+                    int ascii = 1;
+                    for (; *u; u++) if (*u >= 0x80) { ascii = 0; break; }
+                    if (!ascii || strlen(a) < 4) a[0] = '\0';
+                }
+                for (k = 0; k < 3; k++) if (a[0] && strcmp(a, keys[k]) == 0) found = 1;
+                p = (q != NULL) ? q + 1 : NULL;
+            }
+            continue;
+        }
+        if (found && strncmp(line, label, n) == 0 && line[n] == '\t') {
+            tab = line + n + 1;
+            strncpy(out, tab, size - 1);
+            out[size - 1] = '\0';
+            fclose(in);
+            return 1;
+        }
+    }
+    fclose(in);
+    return 0;
+}
+
 /* 處理器與螢幕頁加上的項目 */
 void ex_cpu_more(void)
 {
@@ -4103,6 +4162,22 @@ void ex_cpu_more(void)
         printf(" 可用更新率  ");
         for (i = 0; i < xdp_nrates; i++) printf(" %.0f", xdp_rates[i] + 0.0001);
         printf(" Hz\n");
+    }
+    /* LTPO：vivo 紀錄裡的檔位、系統清單最低到 20 Hz 以下、或官方規格寫 LTPO */
+    {
+        char spec[600];
+        int list_low = xdp_nrates > 0 && xdp_rates[xdp_nrates - 1] <= 20.5;
+        int official = official_field("螢幕", spec, sizeof(spec)) && strstr(spec, "LTPO") != NULL;
+        if (g_ltpo || list_low || official) {
+            if (g_ltpo_min > 0)
+                printf(" LTPO         有，靜止畫面時螢幕會自己降到最低 %d Hz 省電\n", g_ltpo_min);
+            else if (list_low)
+                printf(" LTPO         有，系統清單最低到 %.0f Hz（螢幕硬體自己還可能降得更低）\n", xdp_rates[xdp_nrates - 1] + 0.0001);
+            else
+                printf(" LTPO         有（官方規格），靜止畫面時螢幕會自己降低更新率省電\n");
+            note("LTPO 螢幕會依畫面自動調整更新率：滑動時用高更新率比較順，看靜止畫面時降到很低省電");
+            note("很低的更新率（例如 1～10 Hz）通常是螢幕硬體自己切換的，不一定會列在上面的「可用更新率」清單裡");
+        }
     }
     if (g_pan_dpi > 0 && g_pan_dpi > xdp_dpi + 5) printf(" 像素密度     %.0f ppi（目前解析度下是 %.0f ppi；系統顯示密度 %d dpi）\n", g_pan_dpi, xdp_dpi, xdp_density);
     else if (xdp_density > 0) printf(" 像素密度     %.0f ppi (系統顯示密度 %d dpi)\n", xdp_dpi, xdp_density);
