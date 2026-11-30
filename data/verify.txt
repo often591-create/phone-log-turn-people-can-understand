@@ -1,0 +1,42 @@
+# 待查證清單：使用者提供的整理文件裡的零件說法（文件沒有附資料來源，不能直接當事實）
+# 每行用 TAB 隔開：機型<TAB>項目<TAB>待查證的說法
+# 只有另外查到可靠來源（官方、拆機文章）才可以寫進 devices.txt／parts.tsv；查完的行刪掉
+
+vivo X200 Ultra	喇叭	上 瑞聲 1210D；下 歌爾 1511P
+vivo X200 Ultra	功放晶片	高通 WSA8845（和現有資料庫的艾為 AW882xx 不一致）
+vivo X200 Ultra	震動馬達	橫店東磁 9593
+OPPO Find X8 Pro	喇叭	上 瑞聲 1012；下 瑞聲 1115E
+OPPO Find X8 Pro	功放晶片	艾為 AW88394 或 NXP TFA9874（和現有資料庫的 SIA91xx 不一致）
+OPPO Find X8 Pro	震動馬達	瑞聲 ESA0809
+Redmi K80 Ultra	主鏡頭感光元件	豪威 OV50E（和現有資料庫的 OVX8000 寫法不同）
+Redmi K80 Ultra	超廣角感光元件	OV08D10（現有資料庫是 OV08F10）
+Redmi K80 Ultra	喇叭	瑞聲 1115 同軸雙揚聲器 × 2
+Redmi K80 Ultra	震動馬達	瑞聲 CSA 0916C
+Xiaomi 15	喇叭	上 瑞聲 1014B／1014E；下 歌爾 1115D
+Xiaomi 15	功放晶片	高通 WSA8845 × 2
+Xiaomi 15	震動馬達	瑞聲 ESA0809
+Xiaomi 15 Pro	喇叭	上 瑞聲 1014B／1014E；下 歌爾 1115D
+Xiaomi 15 Pro	功放晶片	高通 WSA8845 × 2
+Xiaomi 15 Pro	震動馬達	瑞聲 ESA0809B
+Xiaomi 15 Ultra	超廣角感光元件	三星 JN5
+Xiaomi 15 Ultra	喇叭	上 瑞聲 1014E；下 歌爾 1115D
+Xiaomi 15 Ultra	功放晶片	高通 WSA8845 × 2
+Xiaomi 15 Ultra	震動馬達	瑞聲 ESA0809B
+Xiaomi 15S Pro	喇叭	上 瑞聲 1014E；下 瑞聲 1115 同軸雙單元
+Xiaomi 15S Pro	震動馬達	瑞聲 ESA0809B
+Xiaomi MIX Flip 2	超廣角、前鏡頭感光元件	超廣角 OV50M；前鏡頭 OV32B
+Xiaomi MIX Flip 2	喇叭、震動馬達	瑞聲 1012＋1115；0809 馬達
+Xiaomi Civi 5 Pro	震動馬達	0809
+Xiaomi 15T	感光元件	超廣角 OV13B10；長焦 JN5；前鏡頭 S5KKD1 或 OV32B；主鏡 OV50E
+Xiaomi 15T	喇叭、功放晶片、震動馬達	瑞聲 1014＋歌爾 1115；艾為 AW88394；ESA0809
+Xiaomi 15T Pro	喇叭、功放晶片、震動馬達	瑞聲 1014＋歌爾 1115；艾為 AW88394；ESA0809
+Xiaomi 17	主鏡頭、超廣角、前鏡頭感光元件	主鏡 OV50Q 定制；超廣角 OV50M；前鏡頭 OV50M 或 JN1
+Xiaomi 17	喇叭、功放晶片、震動馬達	1014E＋1115X；高通 WSA8845 × 2；ESA0809E
+Xiaomi 17 Pro	喇叭、功放晶片、震動馬達	1014E＋1115X；高通 WSA8845 × 2；ESA0809E
+Xiaomi 17 Pro Max	喇叭、功放晶片、震動馬達	1014E＋1115X；高通 WSA8845 × 2；ESA0809E
+Xiaomi 17 Ultra	超廣角、前鏡頭感光元件	超廣角 JN2 或 JN5；前鏡頭 OV50M
+Redmi K80	主鏡頭感光元件	光影獵人 800 是 OV50E 定制版（現有資料庫是 OVX8000）
+Redmi K80	喇叭、功放晶片、震動馬達	瑞聲 1014B＋歌爾 1115D；高通 WSA8845／WSA8835；ESA0809
+Redmi K80 Pro	喇叭、功放晶片、震動馬達	瑞聲 1014B＋歌爾 1115D；高通 WSA8845／WSA8835；ESA0809
+Redmi K90 Pro Max	主鏡頭感光元件	光影獵人 950 是 OV50Q 定制版
+Redmi K90 Pro Max	喇叭、震動馬達	瑞聲 1115F × 2＋背面 1620 低音單元；0815 馬達
