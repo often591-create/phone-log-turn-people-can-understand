@@ -74,12 +74,43 @@ class MainActivity : AppCompatActivity() {
         binding.pickButton.setOnClickListener {
             pickFile.launch(arrayOf("*/*"))
         }
+
+        if (savedInstanceState == null) handleShare(intent)
+    }
+
+    // App 已經開著，又從別的地方分享檔案進來
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleShare(intent)
+    }
+
+    // 從通知、檔案管理「分享」或「開啟」進來的檔案
+    private fun handleShare(i: Intent?) {
+        if (i == null) return
+        val uri: Uri? = when (i.action) {
+            Intent.ACTION_SEND -> i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+            Intent.ACTION_VIEW -> i.data
+            else -> null
+        }
+        if (uri != null && binding.pickButton.isEnabled) prepare(uri)
+    }
+
+    // 看檔案開頭是不是 zip（PK 開頭），不只看檔名，有些分享進來的檔案沒有副檔名
+    private fun looksLikeZip(uri: Uri, name: String): Boolean {
+        if (name.lowercase().endsWith(".zip")) return true
+        return try {
+            contentResolver.openInputStream(uri)!!.use { s ->
+                val b = ByteArray(4)
+                s.read(b) == 4 && b[0] == 'P'.code.toByte() && b[1] == 'K'.code.toByte() && b[2] == 3.toByte() && b[3] == 4.toByte()
+            }
+        } catch (e: Exception) { false }
     }
 
     // 把選到的檔案放進 App 自己的資料夾：zip 就解壓縮，txt 就複製，然後打開結果畫面
     private fun prepare(uri: Uri) {
         val (name, size) = fileInfo(uri)
-        val isZip = name.lowercase().endsWith(".zip")
+        val isZip = looksLikeZip(uri, name)
         val title = if (isZip) "正在解壓縮" else "正在複製"
         val start = System.currentTimeMillis()
         counter = null

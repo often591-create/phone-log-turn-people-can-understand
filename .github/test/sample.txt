@@ -51,3 +51,43 @@ Data-Free: 100000K / 200000K total = 50% free
 ------ SYSTEM LOG (logcat -v threadtime -v printable -v uid -d *:v) ------
 11-27 12:00:00.000  1000  1000  1000 I test: hello
 
+------ TEST SECTION 0 (echo 0) ------
+line 0
+------ TEST SECTION 1 (echo 1) ------
+line 1
+------ TEST SECTION 2 (echo 2) ------
+line 2
+------ TEST SECTION 3 (echo 3) ------
+line 3
+------ TEST SECTION 4 (echo 4) ------
+line 4
+------ TEST SECTION 5 (echo 5) ------
+line 5
+------ TEST SECTION 6 (echo 6) ------
+line 6
+------ TEST SECTION 7 (echo 7) ------
+line 7
+------ TEST SECTION 8 (echo 8) ------
+line 8
+------ TEST SECTION 9 (echo 9) ------
+line 9
+------ TEST SECTION 10 (echo 10) ------
+line 10
+------ TEST SECTION 11 (echo 11) ------
+line 11
+------ TEST SECTION 12 (echo 12) ------
+line 12
+------ TEST SECTION 13 (echo 13) ------
+line 13
+------ TEST SECTION 14 (echo 14) ------
+line 14
+------ TEST SECTION 15 (echo 15) ------
+line 15
+------ TEST SECTION 16 (echo 16) ------
+line 16
+------ TEST SECTION 17 (echo 17) ------
+line 17
+------ TEST SECTION 18 (echo 18) ------
+line 18
+------ TEST SECTION 19 (echo 19) ------
+line 19

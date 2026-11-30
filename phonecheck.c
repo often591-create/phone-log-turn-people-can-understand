@@ -5026,6 +5026,12 @@ Java_com_example_ov_ReportActivity_analyze(JNIEnv *env, jobject thiz, jstring jp
     print_to("p28.txt"); page_advanced();
     print_to("p29.txt"); page_raw_summary();
 
+    /* 不像完整的錯誤報告（例如選到 dumpstate_log.txt、別的檔案）→ App 會提醒使用者重選 */
+    if (rs_n < 15) {
+        print_to("notreport.txt");
+        printf("%d\n", rs_n);
+    }
+
     /* 資料庫還沒收錄的型號（App 用來讓使用者回報） */
     print_to("unknown.txt");
     for (i = 0; i < unk_n; i++) printf("%s\n", unk[i]);

@@ -119,6 +119,7 @@ class ReportActivity : AppCompatActivity() {
 
         out = File(cacheDir, "out")
         if (done) { if (mode == 0) askMode() else buildAll(); return }   // 已經分析過了（例如畫面重建）
+        if (mode == 0) mode = prefs().getInt("mode", 0)      // 上次選的模式，選過就不再問
 
         val msg = TextView(this)
         msg.textSize = 16f
@@ -157,14 +158,32 @@ class ReportActivity : AppCompatActivity() {
                 scroll.removeCallbacks(ticker)
                 if (!isDestroyed) {
                     if (!ok) msg.text = "分析失敗\n\n" + read("log.txt")
-                    else if (mode == 0) askMode()
-                    else buildAll()
+                    else afterAnalyze()
                 }
             }
         }, "analyze", 64L * 1024 * 1024).start()
     }
 
-    // 分析完先問要用哪一種模式
+    private fun prefs() = getSharedPreferences("settings", MODE_PRIVATE)
+    private fun saveMode() = prefs().edit().putInt("mode", mode).apply()
+
+    // 分析完：先檢查是不是完整報告，再看要不要問模式
+    private fun afterAnalyze() {
+        val next = { if (mode == 0) askMode() else buildAll() }
+        if (!File(out, "notreport.txt").exists()) { next(); return }
+        AlertDialog.Builder(this)
+            .setTitle("這好像不是完整的錯誤報告")
+            .setMessage("這個檔案裡幾乎沒有手機的資料，結果會大多顯示「未記錄」。\n\n" +
+                "請選手機產生的錯誤報告壓縮檔（檔名 bugreport-…zip），" +
+                "或壓縮檔裡「最大的那個」bugreport-….txt。\n\n" +
+                "常見選錯：dumpstate_log.txt、main_entry.txt、version.txt 都只是附帶的小檔案。")
+            .setPositiveButton("回去重選") { _, _ -> finish() }
+            .setNegativeButton("還是看結果") { _, _ -> next() }
+            .setCancelable(false)
+            .show()
+    }
+
+    // 分析完先問要用哪一種模式（第一次才問，之後記住）
     private fun askMode() {
         AlertDialog.Builder(this)
             .setTitle("要用哪一種模式看？")
@@ -173,6 +192,7 @@ class ReportActivity : AppCompatActivity() {
                 "專業模式\n全部分類、專業數據、白話說明，還可以看原始資料"
             )) { _, which ->
                 mode = which + 1
+                saveMode()
                 buildAll()
             }
             .setCancelable(false)
@@ -539,7 +559,8 @@ class ReportActivity : AppCompatActivity() {
             menu.add(1, 1, 0, "一般模式").isChecked = mode != 2
             menu.add(1, 2, 1, "專業模式").isChecked = mode == 2
             menu.setGroupCheckable(1, true, true)
-            menu.add(0, 3, 2, "回報新型號給資料庫")
+            menu.add(0, 4, 2, "分享檢測摘要")
+            menu.add(0, 3, 3, "回報新型號給資料庫")
         }
         return true
     }
@@ -550,11 +571,13 @@ class ReportActivity : AppCompatActivity() {
                 if (want == mode) return true
                 val name = tabs.getOrNull(curTab)?.first
                 mode = want
+                saveMode()
                 loadCats()
                 curTab = maxOf(0, tabs.indexOfFirst { it.first == name })
                 buildAll()
                 return true
             }
+            4 -> { shareSummary(); return true }
             3 -> {
                 val unknown = read("unknown.txt").lines().filter { it.isNotBlank() }
                 if (unknown.isEmpty()) {
@@ -568,6 +591,33 @@ class ReportActivity : AppCompatActivity() {
             }
         }
         return super.onOptionsItemSelected(item)
+    }
+
+    // 分享檢測摘要（純文字，可以貼到 LINE、訊息）：手機、幾個大數字、要注意的事
+    private fun shareSummary() {
+        val sb = StringBuilder()
+        val head = read("head.txt").lines()
+        sb.append("【手機檢測摘要】").append(head.getOrElse(0) { "" }).append('\n')
+        sb.append(head.drop(1).joinToString("　")).append("\n\n")
+        val items = listOf(
+            Triple("電池", "健康度", "電池健康度"), Triple("電池", "充放電次數", "充放電次數"),
+            Triple("儲存空間", "剩餘空間", "儲存剩餘"), Triple("記憶體", "總量", "記憶體"),
+            Triple("溫度", "處理器", "處理器溫度"), Triple("穩定性", "App 閃退", "App 閃退"))
+        for ((cat, label, show) in items) {
+            pick(cat, label)?.let { sb.append(show).append("：").append(it.replace("[正常]", "").replace("[注意]", "（注意）").trim()).append('\n') }
+        }
+        val warns = cats.find { it.name == "總覽" }?.let { c -> read("p${c.page}.txt").lines().filter { it.contains("[注意]") } } ?: emptyList()
+        sb.append('\n')
+        if (warns.isEmpty()) sb.append("全部正常\n")
+        else {
+            sb.append("要注意的事：\n")
+            for (w in warns) sb.append("・").append(w.replace("[注意]", "").trim().replace(Regex("\\s{2,}"), "：")).append('\n')
+        }
+        sb.append("\n（星米OV手機日誌分析）")
+        val i = android.content.Intent(android.content.Intent.ACTION_SEND)
+        i.type = "text/plain"
+        i.putExtra(android.content.Intent.EXTRA_TEXT, sb.toString())
+        startActivity(android.content.Intent.createChooser(i, "分享檢測摘要"))
     }
 
     // 打開瀏覽器到 GitHub 的「新問題」頁，內容已經填好；只有型號和零件代號，沒有個人資料
