@@ -1,0 +1,220 @@
+# 待收錄清單：每晚的自動排程會從最上面拿 30 款去查規格，查完就從這裡刪掉
+# 一行一款；「|」後面是補充（地區、別名），可以沒有
+# 清單用完後，排程會自己上網找各品牌新發表的機型加進來
+
+# ---------- 小米 ----------
+Xiaomi 14 | 國際版、中國版
+Xiaomi 14 Pro | 中國版
+Xiaomi 14 Ultra | 國際版、中國版
+Xiaomi 14T | 國際版
+Xiaomi 14T Pro | 國際版
+Xiaomi Civi 4 Pro | 中國版
+Xiaomi 14 Civi | 印度版
+Xiaomi MIX Fold 4 | 中國版
+Xiaomi MIX Flip | 國際版、中國版
+Xiaomi 15 | 國際版、中國版
+Xiaomi 15 Pro | 中國版
+Xiaomi 15 Ultra | 國際版、中國版
+Xiaomi 15S Pro | 中國版
+Xiaomi Civi 5 Pro | 中國版
+Xiaomi MIX Flip 2 | 中國版
+Xiaomi 15T | 國際版
+Xiaomi 15T Pro | 國際版
+Xiaomi 17 | 中國版、國際版
+Xiaomi 17 Pro | 中國版
+Xiaomi 17 Pro Max | 中國版
+Xiaomi 17 Ultra | 中國版、國際版
+
+# ---------- 紅米 ----------
+Redmi K70 | 中國版
+Redmi K70 Pro | 中國版
+Redmi K70E | 中國版
+Redmi K70 Ultra | 中國版
+Redmi K80 | 中國版
+Redmi K80 Pro | 中國版
+Redmi K90 | 中國版
+Redmi K90 Pro Max | 中國版
+Redmi Turbo 3 | 中國版
+Redmi Turbo 4 | 中國版
+Redmi Turbo 4 Pro | 中國版
+Redmi Note 13 4G | 國際版
+Redmi Note 13 5G | 國際版、中國版
+Redmi Note 13 Pro 5G | 國際版、中國版
+Redmi Note 13 Pro+ 5G | 國際版、中國版
+Redmi Note 14 4G | 國際版
+Redmi Note 14 5G | 國際版、中國版
+Redmi Note 14 Pro 5G | 國際版、中國版
+Redmi Note 14 Pro+ 5G | 國際版、中國版
+Redmi Note 14S | 國際版
+Redmi Note 15 | 中國版、國際版
+Redmi Note 15 Pro | 中國版、國際版
+Redmi Note 15 Pro+ | 中國版、國際版
+Redmi 13 | 國際版
+Redmi 13C | 國際版
+Redmi 14C | 國際版
+Redmi 15 | 國際版
+Redmi 15C | 國際版
+Redmi A3 | 國際版
+Redmi A5 | 國際版
+
+# ---------- POCO ----------
+POCO F6 | 國際版
+POCO F6 Pro | 國際版
+POCO F7 | 國際版
+POCO F7 Pro | 國際版
+POCO F7 Ultra | 國際版
+POCO X6 Pro | 國際版
+POCO X6 | 國際版
+POCO X7 Pro | 國際版
+POCO X7 | 國際版
+POCO M6 Pro | 國際版
+POCO M7 Pro | 國際版
+POCO C75 | 國際版
+
+# ---------- 三星 ----------
+Galaxy S24 | 國際版
+Galaxy S24+ | 國際版
+Galaxy S24 Ultra | 國際版
+Galaxy S24 FE | 國際版
+Galaxy S25 | 國際版
+Galaxy S25+ | 國際版
+Galaxy S25 Ultra | 國際版
+Galaxy S25 Edge | 國際版
+Galaxy S25 FE | 國際版
+Galaxy S26 | 國際版
+Galaxy S26+ | 國際版
+Galaxy S26 Ultra | 國際版
+Galaxy Z Fold6 | 國際版
+Galaxy Z Flip6 | 國際版
+Galaxy Z Fold7 | 國際版
+Galaxy Z Flip7 | 國際版
+Galaxy Z Flip7 FE | 國際版
+Galaxy Z TriFold | 國際版
+Galaxy Z Fold8 | 國際版
+Galaxy Z Fold8 Ultra | 國際版
+Galaxy Z Flip8 | 國際版
+Galaxy A15 5G | 國際版
+Galaxy A16 5G | 國際版
+Galaxy A17 5G | 國際版
+Galaxy A25 5G | 國際版
+Galaxy A26 5G | 國際版
+Galaxy A35 5G | 國際版
+Galaxy A36 5G | 國際版
+Galaxy A37 | 國際版
+Galaxy A55 5G | 國際版
+Galaxy A56 5G | 國際版
+Galaxy A57 | 國際版
+Galaxy A06 | 國際版
+Galaxy M56 | 國際版
+
+# ---------- OPPO ----------
+OPPO Find X7 | 中國版
+OPPO Find X7 Ultra | 中國版
+OPPO Find X8 | 國際版、中國版
+OPPO Find X8 Ultra | 中國版
+OPPO Find X8s | 中國版
+OPPO Find X8s+ | 中國版
+OPPO Find N5 | 國際版、中國版
+OPPO Find X9 | 國際版、中國版
+OPPO Find X9 Pro | 國際版、中國版
+OPPO Find X9 Ultra | 中國版、國際版
+OPPO Reno12 | 國際版、中國版
+OPPO Reno12 Pro | 國際版、中國版
+OPPO Reno12 F | 國際版
+OPPO Reno13 | 國際版、中國版
+OPPO Reno13 Pro | 國際版、中國版
+OPPO Reno13 F | 國際版
+OPPO Reno14 | 國際版、中國版
+OPPO Reno14 Pro | 國際版、中國版
+OPPO Reno14 F | 國際版
+OPPO Reno15 | 中國版、國際版
+OPPO Reno15 Pro | 中國版、國際版
+OPPO A3 Pro | 中國版、國際版
+OPPO A5 Pro | 中國版、國際版
+OPPO K12 | 中國版
+OPPO K13 | 中國版
+OPPO K13 Turbo | 中國版
+
+# ---------- 一加 ----------
+OnePlus 12 | 國際版、中國版
+OnePlus 12R | 國際版
+OnePlus 13 | 國際版、中國版
+OnePlus 13R | 國際版
+OnePlus 13s | 國際版
+OnePlus 13T | 中國版
+OnePlus 15 | 國際版、中國版
+OnePlus Nord 4 | 國際版
+OnePlus Nord 5 | 國際版
+OnePlus Nord CE4 | 國際版
+OnePlus Nord CE5 | 國際版
+OnePlus Ace 3 | 中國版
+OnePlus Ace 3 Pro | 中國版
+OnePlus Ace 3V | 中國版
+OnePlus Ace 5 | 中國版
+OnePlus Ace 5 Pro | 中國版
+OnePlus Ace 5 Ultra | 中國版
+OnePlus Ace 5 至尊版 | 中國版
+
+# ---------- realme ----------
+realme GT 6 | 國際版
+realme GT 6T | 國際版
+realme GT 7 | 國際版
+realme GT 7 Pro | 國際版、中國版
+realme GT 7T | 國際版
+realme GT 8 | 中國版
+realme GT 8 Pro | 中國版、國際版
+realme GT Neo6 | 中國版
+realme Neo7 | 中國版
+realme 13 Pro+ | 國際版
+realme 14 Pro+ | 國際版
+realme 15 Pro | 國際版
+realme P3 Ultra | 國際版
+realme C75 | 國際版
+
+# ---------- vivo ----------
+vivo X100 | 國際版、中國版
+vivo X100 Pro | 國際版、中國版
+vivo X100 Ultra | 中國版
+vivo X100s | 中國版
+vivo X100s Pro | 中國版
+vivo X200 | 國際版、中國版
+vivo X200 Pro | 國際版、中國版
+vivo X200 Pro mini | 中國版
+vivo X200 FE | 國際版
+vivo X200s | 中國版
+vivo X Fold3 | 中國版
+vivo X Fold3 Pro | 國際版、中國版
+vivo X Fold5 | 國際版、中國版
+vivo X300 | 國際版、中國版
+vivo X300 Pro | 國際版、中國版
+vivo X300 Ultra | 中國版、國際版
+vivo V30 | 國際版
+vivo V30 Pro | 國際版
+vivo V40 | 國際版
+vivo V40 Pro | 國際版
+vivo V50 | 國際版
+vivo V60 | 國際版
+vivo S19 | 中國版
+vivo S19 Pro | 中國版
+vivo S20 | 中國版
+vivo S20 Pro | 中國版
+vivo S30 | 中國版
+vivo S30 Pro mini | 中國版
+vivo T3 Ultra | 印度版
+vivo T4 Ultra | 印度版
+vivo Y29 | 國際版
+vivo Y39 | 國際版
+
+# ---------- iQOO ----------
+iQOO 12 | 國際版、中國版
+iQOO 13 | 國際版、中國版
+iQOO 15 | 中國版、國際版
+iQOO Neo9 | 中國版
+iQOO Neo9 Pro | 中國版、國際版
+iQOO Neo10 | 中國版、國際版
+iQOO Neo10 Pro | 中國版
+iQOO Neo10 Pro+ | 中國版
+iQOO Z9 Turbo | 中國版
+iQOO Z10 Turbo | 中國版
+iQOO Z9 | 國際版
+iQOO Z10 | 國際版
