@@ -44,8 +44,8 @@ jobs:
         run: |
           gh release delete latest -y --cleanup-tag || true
           gh release create latest phonelog-analyzer.apk \
-            --title "最新版 APK" \
-            --notes "每次更新程式碼後 GitHub 自動產生。下載 phonelog-analyzer.apk 直接安裝即可。（版本 ${GITHUB_SHA::7}）"
+            --title "最新版 APK（版本 1.${GITHUB_RUN_NUMBER}）" \
+            --notes "每次更新程式碼後 GitHub 自動產生。下載 phonelog-analyzer.apk 直接安裝即可。（版本 1.${GITHUB_RUN_NUMBER}，程式碼 ${GITHUB_SHA::7}）"
 
   # 在模擬器上實際跑一次，檢查會不會閃退（用 .github/test/sample.txt 這個假報告）
   test:

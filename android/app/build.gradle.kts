@@ -12,8 +12,10 @@ android {
         applicationId = "com.example.ov"
         minSdk = 36
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        // 版本號：GitHub 每做一次 APK 就自動 +1（本機用 Android Studio 做的固定是 1.0）
+        val runNo = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()
+        versionCode = runNo ?: 1
+        versionName = if (runNo != null) "1.$runNo" else "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

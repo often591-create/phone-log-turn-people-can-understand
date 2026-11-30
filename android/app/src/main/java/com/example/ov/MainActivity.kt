@@ -48,6 +48,9 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         CrashLog.install(this, "主畫面")
+        try {   // 標題後面顯示版本號，方便確認有沒有更新到新版
+            title = getString(R.string.app_name) + "  v" + packageManager.getPackageInfo(packageName, 0).versionName
+        } catch (_: Exception) {}
 
         // 背景更新規格資料庫（網路慢或沒網路就算了，不影響使用）
         Thread { DataSync.update(applicationContext) }.start()
