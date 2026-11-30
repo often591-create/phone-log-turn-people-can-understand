@@ -482,40 +482,48 @@ class ReportActivity : AppCompatActivity() {
         }
         box.addView(w.cardView())
 
-        // 資料庫還沒收錄的型號
-        val unknown = read("unknown.txt").lines().filter { it.isNotBlank() }
-        if (unknown.isNotEmpty()) {
-            val u = card()
-            u.addView(tv("有 ${unknown.size} 個型號資料庫還沒收錄", 15f, bold = true))
-            u.addView(tv("回報後每天晚上會自動上網查規格補上", 13f, grey))
-            val b = Button(this)
-            b.isAllCaps = false
-            b.text = "回報"
-            b.setOnClickListener { reportUnknown(unknown) }
-            u.addView(b)
-            box.addView(u.cardView())
-        }
+        // 資料庫還沒收錄的型號：只提示一行，回報在右上角 ⋮
+        val unknownN = read("unknown.txt").lines().count { it.isNotBlank() }
+        if (unknownN > 0) box.addView(tv("有 $unknownN 個型號資料庫還沒收錄，可以從右上角 ⋮ →「回報新型號給資料庫」幫忙補資料", 12.5f, grey).also { it.setPadding(0, 0, 0, dp(8)) })
 
         // 模式說明
-        box.addView(tv(if (mode == 2) "目前是專業模式：全部分類＋白話說明。右上角 ⋮ 可以切換。"
+        box.addView(tv(if (mode == 2) "目前是專業模式：全部分類＋白話說明。右上角 ⋮ 可以換成一般模式。"
                        else "目前是一般模式：只有常用分類。右上角 ⋮ 可以換成專業模式。", 12.5f, grey))
     }
 
-    // 右上角選單：切換模式
+    // 右上角 ⋮ 選單：一般模式／專業模式（並排二選一）、回報新型號
     override fun onCreateOptionsMenu(menu: android.view.Menu): Boolean {
-        if (screen == 0 && done) {
-            menu.add(0, 1, 0, if (mode == 2) "切換到一般模式" else "切換到專業模式")
+        if (screen == 0 && done && mode != 0) {
+            menu.add(1, 1, 0, "一般模式").isChecked = mode != 2
+            menu.add(1, 2, 1, "專業模式").isChecked = mode == 2
+            menu.setGroupCheckable(1, true, true)
+            menu.add(0, 3, 2, "回報新型號給資料庫")
         }
         return true
     }
     override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
-        if (item.itemId == 1) {
-            val name = tabs.getOrNull(curTab)?.first
-            mode = if (mode == 2) 1 else 2
-            loadCats()
-            curTab = maxOf(0, tabs.indexOfFirst { it.first == name })
-            buildAll()
-            return true
+        when (item.itemId) {
+            1, 2 -> {
+                val want = item.itemId
+                if (want == mode) return true
+                val name = tabs.getOrNull(curTab)?.first
+                mode = want
+                loadCats()
+                curTab = maxOf(0, tabs.indexOfFirst { it.first == name })
+                buildAll()
+                return true
+            }
+            3 -> {
+                val unknown = read("unknown.txt").lines().filter { it.isNotBlank() }
+                if (unknown.isEmpty()) {
+                    AlertDialog.Builder(this)
+                        .setTitle("回報新型號")
+                        .setMessage("這份報告裡的手機和零件型號，資料庫都已經收錄了，不用回報。")
+                        .setPositiveButton("好", null)
+                        .show()
+                } else reportUnknown(unknown)
+                return true
+            }
         }
         return super.onOptionsItemSelected(item)
     }
