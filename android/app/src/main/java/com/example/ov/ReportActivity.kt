@@ -118,8 +118,10 @@ class ReportActivity : AppCompatActivity() {
         })
 
         out = File(cacheDir, "out")
-        if (done) { if (mode == 0) askMode() else buildAll(); return }   // 已經分析過了（例如畫面重建）
         if (mode == 0) mode = prefs().getInt("mode", 0)      // 上次選的模式，選過就不再問
+        // 主畫面按「看上次的結果」：直接用上次分析好的檔案，不用重新分析
+        if (intent.getBooleanExtra("reopen", false) && File(out, "menu.txt").exists()) done = true
+        if (done) { if (mode == 0) askMode() else buildAll(); return }   // 已經分析過了（例如畫面重建）
 
         val msg = TextView(this)
         msg.textSize = 16f

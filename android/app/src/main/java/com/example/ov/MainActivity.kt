@@ -75,7 +75,32 @@ class MainActivity : AppCompatActivity() {
             pickFile.launch(arrayOf("*/*"))
         }
 
+        // 看上次的結果（不用重新分析）
+        binding.lastButton.setOnClickListener {
+            startActivity(Intent(this, ReportActivity::class.java).putExtra("reopen", true))
+        }
+
+        // 教學：點標題展開／收起
+        binding.helpText.text = HELP
+        binding.helpTitle.setOnClickListener {
+            val open = binding.helpText.visibility != View.VISIBLE
+            binding.helpText.visibility = if (open) View.VISIBLE else View.GONE
+            binding.helpTitle.text = (if (open) "▼" else "▶") + " 怎麼抓錯誤報告？"
+        }
+
         if (savedInstanceState == null) handleShare(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // 上一次分析成功的結果還在，就顯示「看上次的結果」
+        val head = File(File(cacheDir, "out"), "head.txt")
+        val ok = File(File(cacheDir, "out"), "menu.txt").exists() && head.exists()
+        binding.lastButton.visibility = if (ok && binding.pickButton.isEnabled) View.VISIBLE else View.GONE
+        if (ok) {
+            val h = head.readLines()
+            binding.lastButton.text = "看上次的結果（" + h.getOrElse(0) { "" } + "）"
+        }
     }
 
     // App 已經開著，又從別的地方分享檔案進來
@@ -115,6 +140,7 @@ class MainActivity : AppCompatActivity() {
         val start = System.currentTimeMillis()
         counter = null
         binding.pickButton.isEnabled = false
+        binding.lastButton.visibility = View.GONE
         binding.progress.progress = 0
         binding.progress.visibility = View.VISIBLE
 
@@ -201,5 +227,24 @@ class MainActivity : AppCompatActivity() {
             }
         }
         return Pair(name, size)
+    }
+
+    companion object {
+        // 怎麼抓錯誤報告（每家手機的設定名稱可能有點不一樣）
+        const val HELP = """一、先打開「開發人員選項」（只要做一次）
+・到「設定 → 關於手機」，找到「版本號碼」（小米是「OS 版本」，vivo 是「軟體版本號」），連續點 7 下，輸入螢幕鎖密碼。
+・看到「你已經是開發人員」就完成了。
+
+二、產生錯誤報告
+・到「設定 → 系統 → 開發人員選項」（小米在「更多設定」，vivo 在「系統管理」，OPPO、一加、realme 在「其他設定」或「系統設定」，三星在設定最下面），點「錯誤報告」→ 選「完整報告」或「互動式報告」。
+・等 2～5 分鐘，手機震動、通知欄出現「錯誤報告已擷取」就好了。
+
+三、交給這個 App 分析（兩種方法選一種）
+・最簡單：點通知 →「分享」→ 選這個 App，會自動開始分析。
+・或是：先把報告存到「下載」資料夾，再回來按上面的「選擇檢測報告」，選那個 bugreport-…zip 壓縮檔，不用解壓縮。
+
+小提醒
+・選 zip 壓縮檔就好。如果已經解壓縮了，要選裡面「最大的」bugreport-….txt，不要選 dumpstate_log.txt 這類小檔。
+・報告裡有很多個人資料，App 只在你的手機上分析，不會上傳；但不要把報告檔案隨便傳給別人。"""
     }
 }

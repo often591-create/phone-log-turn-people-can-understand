@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:fitsSystemWindows="true"
     android:padding="16dp">
 
     <Button
@@ -11,6 +15,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="選擇檢測報告" />
+
+    <!-- 上一次分析的結果還在的話才顯示 -->
+    <Button
+        android:id="@+id/lastButton"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:text="看上次的結果" />
 
     <ProgressBar
         android:id="@+id/progress"
@@ -29,4 +42,25 @@
         android:textSize="16sp"
         android:text="還沒選擇檔案" />
 
+    <!-- 教學：怎麼抓錯誤報告 -->
+    <TextView
+        android:id="@+id/helpTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:text="▶ 怎麼抓錯誤報告？" />
+
+    <TextView
+        android:id="@+id/helpText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="15sp"
+        android:lineSpacingMultiplier="1.15"
+        android:textIsSelectable="true"
+        android:visibility="gone" />
+
 </LinearLayout>
+</ScrollView>
