@@ -480,6 +480,8 @@ struct Problem probs[MAX_LIST];
 int g_nprob = 0, g_ncrash = 0, g_nnative = 0, g_nanr = 0, g_nsys = 0;
 int g_wait_process = 0;
 char g_crash_time[16] = "";
+char g_box_time[16] = "";
+int g_box_wait = 0;
 char g_last_anr_file[64] = "", g_last_anr_name[128] = "";
 int g_wait_subject = 0;
 
@@ -3323,6 +3325,22 @@ long read_file(const char *path)
             copy_until(line + 20, ' ', tmp, sizeof(tmp));
             add_problem(t, "系統崩潰", tmp);
             g_nsys++;
+        }
+
+        /* 系統錯誤箱裡的 App 閃退（有些閃退只記在這裡，系統紀錄裡沒有） */
+        if (starts_with(section, "DROPBOX") && starts_with(line, "20") &&
+            (strstr(line, " system_app_crash ") != NULL || strstr(line, " data_app_crash ") != NULL)) {
+            strncpy(g_box_time, line + 5, 11); g_box_time[11] = '\0';
+            g_box_wait = 1;
+        }
+        if (g_box_wait && starts_with(section, "DROPBOX") && starts_with(line, "Process: ")) {
+            int k, dup = 0;
+            copy_until(line + 9, '\n', tmp, sizeof(tmp));
+            trim(tmp);
+            for (k = 0; k < g_nprob; k++)          /* 系統紀錄已經算過同一次就不重複算 */
+                if (strcmp(probs[k].kind, "閃退") == 0 && strcmp(probs[k].time, g_box_time) == 0 && strcmp(probs[k].name, tmp) == 0) dup = 1;
+            if (!dup) { add_problem(g_box_time, "閃退", tmp); g_ncrash++; }
+            g_box_wait = 0;
         }
 
         if (is_log_line(line)) {
