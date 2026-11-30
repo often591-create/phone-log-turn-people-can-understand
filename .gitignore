@@ -13,3 +13,8 @@ build/
 .idea/
 local.properties
 android/app/src/main/assets/
+.github/test/c/pc_test
+.github/test/c/cases/
+.github/test/c/out/
+.github/test/c/data/
+.github/test/c/log.txt

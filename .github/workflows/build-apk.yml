@@ -15,7 +15,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # C 分析程式：記憶體檢查＋各種奇怪檔案，有問題就不做 APK
+  c-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 測試 C 分析程式
+        run: bash .github/test/c/run.sh
+
   build:
+    needs: c-test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
