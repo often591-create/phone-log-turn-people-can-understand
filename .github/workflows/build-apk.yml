@@ -9,6 +9,11 @@ on:
 permissions:
   contents: write
 
+# 連續推好幾次時，只留最新的那次建置，舊的自動取消（避免舊版蓋掉新版）
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
