@@ -39,7 +39,7 @@ android {
         release {
             signingConfig = signingConfigs.getByName("debug")   // 跟以前同一把簽名，可以直接覆蓋更新
             optimization {
-                enable = true
+                enable = false   // 開了會讓 App 一打開就閃退（測試抓到的），先關掉
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }

@@ -30,16 +30,6 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           ./gradlew assembleRelease --stacktrace
 
-      - name: 列出建置結果（除錯用）
-        if: always()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          find android/app/build/outputs > outlist.txt 2>&1 || true
-          find android/app/build -name "*.apk" >> outlist.txt 2>&1 || true
-          gh release delete build-debug -y --cleanup-tag || true
-          gh release create build-debug outlist.txt --prerelease --title "建置除錯" --notes "除錯用" || true
-
       - name: 整理檔名
         run: |
           find android/app/build/outputs -name "*.apk" -exec ls -la {} \;
@@ -52,27 +42,6 @@ jobs:
         with:
           name: phonelog-analyzer-apk
           path: phonelog-analyzer.apk
-
-      - name: 放到 Releases（最新版）
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release delete latest -y --cleanup-tag || true
-          gh release create latest phonelog-analyzer.apk \
-            --title "最新版 APK（版本 1.${GITHUB_RUN_NUMBER}）" \
-            --notes "每次更新程式碼後 GitHub 自動產生。GitHub 下載很慢的話，改用鏡像：https://cdn.jsdelivr.net/gh/often591-create/phone-log-turn-people-can-understand@apk/phonelog-analyzer.apk 。下載 phonelog-analyzer.apk 直接安裝即可。（版本 1.${GITHUB_RUN_NUMBER}，程式碼 ${GITHUB_SHA::7}）"
-
-      - name: 放到鏡像（jsDelivr，GitHub 慢的時候用）
-        run: |
-          mkdir mirror && cp phonelog-analyzer.apk mirror/ && cd mirror
-          git init -q -b apk
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git add phonelog-analyzer.apk
-          git commit -qm "APK 版本 1.${GITHUB_RUN_NUMBER}"
-          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" apk
-          sleep 5
-          curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@apk/phonelog-analyzer.apk" || true
 
   # 在模擬器上實際跑一次，檢查會不會閃退（用 .github/test/sample.txt 這個假報告）
   test:
@@ -109,3 +78,25 @@ jobs:
           gh release delete test-result -y --cleanup-tag || true
           find test-out -type f -empty -delete
           gh release create test-result test-out/* --prerelease --title "模擬器測試結果" --notes "自動測試用，不用下載"
+
+      # ↓ 測試通過才發布（沒通過前面就停了）
+      - name: 放到 Releases（最新版）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest phonelog-analyzer.apk \
+            --title "最新版 APK（版本 1.${GITHUB_RUN_NUMBER}）" \
+            --notes "每次更新程式碼後 GitHub 自動產生。GitHub 下載很慢的話，改用鏡像：https://cdn.jsdelivr.net/gh/often591-create/phone-log-turn-people-can-understand@apk/phonelog-analyzer.apk 。下載 phonelog-analyzer.apk 直接安裝即可。（版本 1.${GITHUB_RUN_NUMBER}，程式碼 ${GITHUB_SHA::7}）"
+
+      - name: 放到鏡像（jsDelivr，GitHub 慢的時候用）
+        run: |
+          mkdir mirror && cp phonelog-analyzer.apk mirror/ && cd mirror
+          git init -q -b apk
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add phonelog-analyzer.apk
+          git commit -qm "APK 版本 1.${GITHUB_RUN_NUMBER}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" apk
+          sleep 5
+          curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@apk/phonelog-analyzer.apk" || true
