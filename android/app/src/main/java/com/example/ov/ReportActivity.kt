@@ -262,6 +262,38 @@ class ReportActivity : AppCompatActivity() {
             val v = if (jump != null) cardOf[jump] else null
             scroll.scrollTo(0, if (v != null) maxOf(0, v.top - dp(8)) else 0)
         }
+        if (slideDir != 0) {              // 滑過來的：內容從旁邊滑進來
+            box.translationX = slideDir * dp(60).toFloat()
+            box.alpha = 0.3f
+            box.animate().translationX(0f).alpha(1f).setDuration(180).start()
+            slideDir = 0
+        }
+    }
+
+    // 左右滑動換分頁：往左滑 → 下一頁，往右滑 → 上一頁
+    private val swipe by lazy {
+        android.view.GestureDetector(this, object : android.view.GestureDetector.SimpleOnGestureListener() {
+            override fun onFling(e1: android.view.MotionEvent?, e2: android.view.MotionEvent, vx: Float, vy: Float): Boolean {
+                if (e1 == null || screen != 0 || tabs.isEmpty()) return false
+                val loc = IntArray(2)
+                tabBar.getLocationOnScreen(loc)
+                if (e1.rawY < loc[1] + tabBar.height) return false          // 在分頁列上滑是捲動分頁列，不算
+                val dx = e2.rawX - e1.rawX
+                val dy = e2.rawY - e1.rawY
+                if (Math.abs(dx) < dp(80) || Math.abs(dx) < Math.abs(dy) * 2 || Math.abs(vx) < Math.abs(vy)) return false
+                val next = if (dx < 0) curTab + 1 else curTab - 1
+                if (next !in tabs.indices) return false
+                slideDir = if (dx < 0) 1 else -1
+                tabBar.getTabAt(next)?.select()          // 會呼叫 showTab
+                return true
+            }
+        })
+    }
+    private var slideDir = 0
+
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
+        if (screen == 0) swipe.onTouchEvent(ev)
+        return super.dispatchTouchEvent(ev)
     }
 
     private fun jumpTo(catName: String) {
