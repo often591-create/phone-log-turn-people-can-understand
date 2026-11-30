@@ -3,39 +3,7 @@
 # 一行一款；「|」後面是補充（地區、別名），可以沒有
 # 清單用完後，排程會自己上網找各品牌新發表的機型加進來
 
-# ---------- 小米 ----------
-Xiaomi 14 | 國際版、中國版
-Xiaomi 14 Pro | 中國版
-Xiaomi 14 Ultra | 國際版、中國版
-Xiaomi 14T | 國際版
-Xiaomi 14T Pro | 國際版
-Xiaomi Civi 4 Pro | 中國版
-Xiaomi 14 Civi | 印度版
-Xiaomi MIX Fold 4 | 中國版
-Xiaomi MIX Flip | 國際版、中國版
-Xiaomi 15 | 國際版、中國版
-Xiaomi 15 Pro | 中國版
-Xiaomi 15 Ultra | 國際版、中國版
-Xiaomi 15S Pro | 中國版
-Xiaomi Civi 5 Pro | 中國版
-Xiaomi MIX Flip 2 | 中國版
-Xiaomi 15T | 國際版
-Xiaomi 15T Pro | 國際版
-Xiaomi 17 | 中國版、國際版
-Xiaomi 17 Pro | 中國版
-Xiaomi 17 Pro Max | 中國版
-Xiaomi 17 Ultra | 中國版、國際版
-
 # ---------- 紅米 ----------
-Redmi K70 | 中國版
-Redmi K70 Pro | 中國版
-Redmi K70E | 中國版
-Redmi K70 Ultra | 中國版
-Redmi K80 | 中國版
-Redmi K80 Pro | 中國版
-Redmi K90 | 中國版
-Redmi K90 Pro Max | 中國版
-Redmi Turbo 3 | 中國版
 Redmi Turbo 4 | 中國版
 Redmi Turbo 4 Pro | 中國版
 Redmi Note 13 5G | 國際版、中國版

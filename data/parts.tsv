@@ -4,9 +4,9 @@
 #   soc	處理器代號	名稱
 #   amp	喇叭/震動晶片型號(部分)	說明
 #   panel	品牌	螢幕代號	廠商
-cam	OVX8000	5000 萬畫素 · 1/1.55 吋（REDMI K80 至尊版主鏡頭）
+cam	OVX8000	5000 萬畫素 · 1/1.55 吋；小米、紅米機型對外稱 光影獵人 800；定制合作方與差異未確認（Xiaomi 14 Civi、MIX Flip、REDMI K80 系列主鏡頭）
 cam	OV08F	800 萬畫素 · 1/4 吋
-cam	OV20B	2000 萬畫素 · 1/2 吋
+cam	OV20B	2000 萬畫素（感光元件尺寸各來源不一，未確認）
 panel	xiaomi	36	天馬
 panel	xiaomi	37	深超光電
 panel	xiaomi	38	三星顯示
@@ -15,3 +15,23 @@ panel	xiaomi	42	華星光電
 panel	xiaomi	43	JDI
 cam	IMX06C	5000 萬畫素 · 1/1.28 吋；對外型號 Sony LYT-818；vivo（藍圖影像）與索尼聯合定制，官方稱 22 奈米製程、功耗更低（vivo X200 Ultra 主鏡頭／超廣角）
 panel	vivo	pd2454_cpd2378	京東方 BOE
+cam	OVX9000	5000 萬畫素 · 1/1.31 吋；對外型號 光影獵人 900；快科技報導由小米與豪威聯合定制，官方宣稱雙原生 ISO、單幀 13.5 檔動態範圍；晶片型號依 GSMArena 評測（Xiaomi 14 主鏡頭）
+cam	OV50H	5000 萬畫素 · 1/1.31 吋
+cam	OV50E	5000 萬畫素 · 1/1.55 吋
+cam	OV50X	5000 萬畫素 · 1 吋
+cam	OV50M	5000 萬畫素 · 1/2.88 吋
+cam	OV64B	6400 萬畫素 · 1/2 吋
+cam	OV32B	3200 萬畫素 · 1/3.14 吋
+cam	OV13B	1300 萬畫素 · 1/3.06 吋
+cam	LYT-900	5000 萬畫素 · 1 吋
+cam	IMX858	5000 萬畫素 · 1/2.51 吋
+cam	IMX906	5000 萬畫素 · 1/1.56 吋
+cam	IMX882	5000 萬畫素 · 1/1.95 吋
+cam	IMX355	800 萬畫素 · 1/4 吋
+cam	S5KJN1	5000 萬畫素 · 1/2.76 吋
+cam	S5KJN5	5000 萬畫素 · 1/2.76 吋
+cam	S5KGN8	5000 萬畫素 · 1/1.95 吋
+cam	S5KHP9	2 億畫素 · 1/1.4 吋
+cam	S5KHPE	2 億畫素 · 1/1.4 吋
+cam	S5KKD1	3200 萬畫素 · 1/3.44 吋
+cam	S5KGD2	3200 萬畫素 · 1/2.8 吋
