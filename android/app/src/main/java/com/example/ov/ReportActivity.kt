@@ -388,6 +388,19 @@ class ReportActivity : AppCompatActivity() {
     private val specRe = Regex("^ ([^ ：]{1,8})：(.+)$")
     private val subRe = Regex("^\\s*-{2,}\\s*(.+?)\\s*-{2,}\\s*$")
 
+    // 報告裡只有套件名稱（例如 com.antutu.ABenchMark）的 App：如果這支手機也有裝，就向系統查中文名稱
+    private val labelCache = HashMap<String, String?>()
+    private val bareRe = Regex("(?<![\\w.(/])([a-z][a-z0-9_]*(?:\\.[A-Za-z][A-Za-z0-9_]*)+)(?![\\w.)/])")
+    private fun appLabel(pkg: String): String? = labelCache.getOrPut(pkg) {
+        try {
+            val ai = packageManager.getApplicationInfo(pkg, 0)
+            val l = packageManager.getApplicationLabel(ai).toString().trim()
+            if (l.isEmpty() || l == pkg) null else l
+        } catch (e: Exception) { null }
+    }
+    private fun labelize(t: String): String =
+        if (!t.contains('.')) t else bareRe.replace(t) { m -> appLabel(m.value)?.let { "$it (${m.value})" } ?: m.value }
+
     // 一行「標籤　值」
     private fun row(parent: LinearLayout, label: String, value: String) {
         val r = LinearLayout(this)
@@ -395,7 +408,7 @@ class ReportActivity : AppCompatActivity() {
         r.setPadding(0, dp(5), 0, dp(5))
         val l = tv(label, 14f, grey)
         l.layoutParams = LinearLayout.LayoutParams(dp(104), LinearLayout.LayoutParams.WRAP_CONTENT)
-        val v = tv(colorize(value), 14.5f)
+        val v = tv(colorize(labelize(value)), 14.5f)
         v.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         v.setTextIsSelectable(true)
         r.addView(l); r.addView(v)
@@ -446,13 +459,13 @@ class ReportActivity : AppCompatActivity() {
                     row(inner, m.groupValues[1].trim(), m.groupValues[2].trim())
                 }
                 indent >= 6 -> {      // 接在上一行後面的補充（例如鏡頭規格、說明）
-                    val t = tv(colorize(trimmed), 13.5f, grey)
+                    val t = tv(colorize(labelize(trimmed)), 13.5f, grey)
                     t.setPadding(dp(104), 0, 0, dp(3))
                     t.setTextIsSelectable(true)
                     inner.addView(t)
                 }
                 else -> {
-                    val t = tv(colorize(trimmed), 14f)
+                    val t = tv(colorize(labelize(trimmed)), 14f)
                     t.setPadding(if (indent >= 2) dp(4) else 0, dp(if (lastBlank) 6 else 3), 0, dp(3))
                     t.setTextIsSelectable(true)
                     inner.addView(t)

@@ -4,6 +4,9 @@
 
     <!-- 下載最新的規格資料庫 -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 把報告裡的 App 套件名稱換成中文名稱（只在手機上查，不會上傳） -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
 
     <application
         android:allowBackup="true"
