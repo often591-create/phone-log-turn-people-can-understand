@@ -3,51 +3,44 @@
 # 只有另外查到可靠來源（官方、拆機文章）才可以寫進 devices.txt／parts.tsv；查完的行刪掉
 # 還沒收錄進 devices.txt 的機型，等收錄那天再一起查證；同一款同一項只留一份
 
-vivo X200 Ultra	喇叭	上 瑞聲 1210D；下 歌爾 1511P
-vivo X200 Ultra	功放晶片	高通 WSA8845（和現有資料庫的艾為 AW882xx 不一致）
-vivo X200 Ultra	震動馬達	橫店東磁 9593
-OPPO Find X8 Pro	喇叭	上 瑞聲 1012；下 瑞聲 1115E
-OPPO Find X8 Pro	功放晶片	艾為 AW88394 或 NXP TFA9874（和現有資料庫的 SIA91xx 不一致）
-OPPO Find X8 Pro	震動馬達	瑞聲 ESA0809
-Redmi K80 Ultra	主鏡頭感光元件	豪威 OV50E（和現有資料庫的 OVX8000 寫法不同）
-Redmi K80 Ultra	超廣角感光元件	OV08D10（現有資料庫是 OV08F10）
-Redmi K80 Ultra	喇叭	瑞聲 1115 同軸雙揚聲器 × 2
-Redmi K80 Ultra	震動馬達	瑞聲 CSA 0916C
-Xiaomi 15	喇叭	上 瑞聲 1014B／1014E；下 歌爾 1115D
-Xiaomi 15	功放晶片	高通 WSA8845 × 2
-Xiaomi 15	震動馬達	瑞聲 ESA0809
-Xiaomi 15 Pro	喇叭	上 瑞聲 1014B／1014E；下 歌爾 1115D
-Xiaomi 15 Pro	功放晶片	高通 WSA8845 × 2
-Xiaomi 15 Pro	震動馬達	瑞聲 ESA0809B
-Xiaomi 15 Ultra	超廣角感光元件	三星 JN5
-Xiaomi 15 Ultra	喇叭	上 瑞聲 1014E；下 歌爾 1115D
-Xiaomi 15 Ultra	功放晶片	高通 WSA8845 × 2
-Xiaomi 15 Ultra	震動馬達	瑞聲 ESA0809B
-Xiaomi 15S Pro	喇叭	上 瑞聲 1014E；下 瑞聲 1115 同軸雙單元
-Xiaomi 15S Pro	震動馬達	瑞聲 ESA0809B
-Xiaomi MIX Flip 2	超廣角、前鏡頭感光元件	超廣角 OV50M；前鏡頭 OV32B
-Xiaomi MIX Flip 2	喇叭、震動馬達	瑞聲 1012＋1115；0809 馬達
-Xiaomi Civi 5 Pro	震動馬達	0809
-Xiaomi 15T	感光元件	超廣角 OV13B10；長焦 JN5；前鏡頭 S5KKD1 或 OV32B；主鏡 OV50E
-Xiaomi 15T	喇叭、功放晶片、震動馬達	瑞聲 1014＋歌爾 1115；艾為 AW88394；ESA0809
-Xiaomi 15T Pro	喇叭、功放晶片、震動馬達	瑞聲 1014＋歌爾 1115；艾為 AW88394；ESA0809
-Xiaomi 17	主鏡頭、超廣角、前鏡頭感光元件	主鏡 OV50Q 定制；超廣角 OV50M；前鏡頭 OV50M 或 JN1
-Xiaomi 17	喇叭、功放晶片、震動馬達	1014E＋1115X；高通 WSA8845 × 2；ESA0809E
-Xiaomi 17 Pro	喇叭、功放晶片、震動馬達	1014E＋1115X；高通 WSA8845 × 2；ESA0809E
-Xiaomi 17 Pro Max	喇叭、功放晶片、震動馬達	1014E＋1115X；高通 WSA8845 × 2；ESA0809E
-Xiaomi 17 Ultra	超廣角、前鏡頭感光元件	超廣角 JN2 或 JN5；前鏡頭 OV50M
-Redmi K80	主鏡頭感光元件	光影獵人 800 是 OV50E 定制版（現有資料庫是 OVX8000）
-Redmi K80	喇叭、功放晶片、震動馬達	瑞聲 1014B＋歌爾 1115D；高通 WSA8845／WSA8835；ESA0809
-Redmi K80 Pro	喇叭、功放晶片、震動馬達	瑞聲 1014B＋歌爾 1115D；高通 WSA8845／WSA8835；ESA0809
-Redmi K90 Pro Max	主鏡頭感光元件	光影獵人 950 是 OV50Q 定制版
-Redmi K90 Pro Max	喇叭、震動馬達	瑞聲 1115F × 2＋背面 1620 低音單元；0815 馬達
+vivo X200 Ultra	喇叭	上 瑞聲 1210D；下 歌爾 1511P	查過一次
+vivo X200 Ultra	功放晶片	高通 WSA8845（和現有資料庫的艾為 AW882xx 不一致）	查過一次
+vivo X200 Ultra	震動馬達	橫店東磁 9593	查過一次
+OPPO Find X8 Pro	喇叭	上 瑞聲 1012；下 瑞聲 1115E	查過一次
+OPPO Find X8 Pro	功放晶片	艾為 AW88394 或 NXP TFA9874（和現有資料庫的 SIA91xx 不一致）	查過一次
+OPPO Find X8 Pro	震動馬達	瑞聲 ESA0809	查過一次
+Redmi K80 Ultra	主鏡頭感光元件	豪威 OV50E（和現有資料庫的 OVX8000 寫法不同）	查過一次
+Xiaomi 15	喇叭	上 瑞聲 1014B／1014E；下 歌爾 1115D	查過一次
+Xiaomi 15	功放晶片	高通 WSA8845 × 2	查過一次
+Xiaomi 15	震動馬達	瑞聲 ESA0809	查過一次
+Xiaomi 15 Pro	喇叭	上 瑞聲 1014B／1014E；下 歌爾 1115D	查過一次
+Xiaomi 15 Pro	功放晶片	高通 WSA8845 × 2	查過一次
+Xiaomi 15 Pro	震動馬達	瑞聲 ESA0809B	查過一次
+Xiaomi 15 Ultra	超廣角感光元件	三星 JN5	查過一次
+Xiaomi 15 Ultra	喇叭	上 瑞聲 1014E；下 歌爾 1115D	查過一次
+Xiaomi 15 Ultra	功放晶片	高通 WSA8845 × 2	查過一次
+Xiaomi 15 Ultra	震動馬達	瑞聲 ESA0809B	查過一次
+Xiaomi MIX Flip 2	超廣角、前鏡頭感光元件	超廣角 OV50M；前鏡頭 OV32B	查過一次
+Xiaomi MIX Flip 2	喇叭、震動馬達	瑞聲 1012＋1115；0809 馬達	查過一次
+Xiaomi Civi 5 Pro	震動馬達	0809	查過一次
+Xiaomi 15T	感光元件	超廣角 OV13B10；長焦 JN5；前鏡頭 S5KKD1 或 OV32B；主鏡 OV50E	查過一次
+Xiaomi 15T	喇叭、功放晶片、震動馬達	瑞聲 1014＋歌爾 1115；艾為 AW88394；ESA0809	查過一次
+Xiaomi 15T Pro	喇叭、功放晶片、震動馬達	瑞聲 1014＋歌爾 1115；艾為 AW88394；ESA0809	查過一次
+Xiaomi 17	喇叭、功放晶片、震動馬達	1014E＋1115X；高通 WSA8845 × 2；ESA0809E	查過一次
+Xiaomi 17 Pro	喇叭、功放晶片、震動馬達	1014E＋1115X；高通 WSA8845 × 2；ESA0809E	查過一次
+Xiaomi 17 Pro Max	喇叭、功放晶片、震動馬達	1014E＋1115X；高通 WSA8845 × 2；ESA0809E	查過一次
+Redmi K80	主鏡頭感光元件	光影獵人 800 是 OV50E 定制版（現有資料庫是 OVX8000）	查過一次
+Redmi K80	喇叭、功放晶片、震動馬達	瑞聲 1014B＋歌爾 1115D；高通 WSA8845／WSA8835；ESA0809	查過一次
+Redmi K80 Pro	喇叭、功放晶片、震動馬達	瑞聲 1014B＋歌爾 1115D；高通 WSA8845／WSA8835；ESA0809	查過一次
+Redmi K90 Pro Max	主鏡頭感光元件	光影獵人 950 是 OV50Q 定制版	查過一次
+Redmi K90 Pro Max	喇叭、震動馬達	瑞聲 1115F × 2＋背面 1620 低音單元；0815 馬達	查過一次
 vivo X200	感光元件	主鏡 IMX921；超廣角 JN1；長焦 IMX882；前鏡頭 S5KKD1
 vivo X200	喇叭、功放晶片、震動馬達	上 瑞聲1012；下 瑞聲1115E／歌爾1116B；功放 艾為AW88394／Cirrus；馬達 瑞聲ESA0809（驅動 AW86927）
 vivo X200 Pro	感光元件	主鏡 LYT-818；超廣角 JN1；長焦 HP9；前鏡頭 S5KKD1
 vivo X200 Pro	喇叭、功放晶片、震動馬達	上 瑞聲1012；下 瑞聲1115E／歌爾1116B；功放 艾為AW88394／Cirrus；馬達 瑞聲ESA0809（驅動 AW86927）
 vivo X200 Pro mini	感光元件	主鏡 LYT-818；超廣角 JN1；長焦 IMX882；前鏡頭 S5KKD1
 vivo X200 Pro mini	喇叭、功放晶片、震動馬達	上 瑞聲1012；下 瑞聲1115E／歌爾1116B；功放 艾為AW88394／Cirrus；馬達 瑞聲ESA0809（驅動 AW86927）
-vivo X200 Ultra	感光元件	主鏡 LYT-818；超廣角 LYT-818；長焦 HP9；前鏡頭 JN1
+vivo X200 Ultra	感光元件	主鏡 LYT-818；超廣角 LYT-818；長焦 HP9；前鏡頭 JN1	查過一次
 vivo X200s	感光元件	主鏡 IMX921；超廣角 JN1；長焦 IMX882
 vivo X200s	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；馬達 ESA0809
 vivo X200 FE	感光元件	主鏡 IMX921；長焦 IMX882；前鏡頭 JN1
@@ -83,7 +76,6 @@ iQOO 16	感光元件	主鏡 OV50Q；長焦 IMX882
 iQOO 16	喇叭、功放晶片、震動馬達	瑞聲1115系列×2；馬達 瑞聲0916
 OPPO Find X8	感光元件	主鏡 LYT-700；超廣角 JN5；長焦 LYT-600；前鏡頭 IMX615
 OPPO Find X8	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；功放 艾為AW88394／TFA9874；馬達 瑞聲ESA0809
-OPPO Find X8 Pro	感光元件	主鏡 LYT-808；超廣角 JN5；長焦 LYT-600、IMX858；前鏡頭 IMX615
 OPPO Find X8 Ultra	感光元件	主鏡 LYT-900；超廣角 JN5；長焦 LYT-700、LYT-600；前鏡頭 IMX615
 OPPO Find X8 Ultra	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；功放 WSA8845×2；馬達 瑞聲CSA+ 0916B
 OPPO Find X8s	感光元件	主鏡 LYT-700；超廣角 JN5；長焦 JN5
@@ -147,20 +139,19 @@ realme GT 8 Pro	喇叭、功放晶片、震動馬達	瑞聲1115E×2；馬達 瑞
 realme GT 9	喇叭、功放晶片、震動馬達	瑞聲1115E×2；馬達 瑞聲ESA0816
 realme GT 9 Pro	感光元件	長焦 HP5／HP9
 realme GT 9 Pro	喇叭、功放晶片、震動馬達	瑞聲1115E×2；馬達 瑞聲ESA0816
-Xiaomi 15	感光元件	主鏡 OV50H；超廣角 JN1；長焦 JN5；前鏡頭 OV32B40
-Xiaomi 15 Pro	感光元件	主鏡 OV50H；超廣角 JN1；長焦 IMX858；前鏡頭 OV32B40
-Xiaomi 15S Pro	感光元件	主鏡 OV50H；超廣角 JN1；長焦 IMX858；前鏡頭 OV32B40
-Xiaomi Civi 5 Pro	感光元件	主鏡 OV50E；長焦 JN5；前鏡頭 JNP
-Xiaomi 15T Pro	感光元件	主鏡 OV50E；超廣角 OV13B10；長焦 JN5；前鏡頭 S5KKD1／OV32B
-Xiaomi 17 Pro	感光元件	主鏡 光影獵人950L（OmniVision）；超廣角 OV50M；長焦 JN5；前鏡頭 OV50M
-Xiaomi 17 Pro Max	感光元件	主鏡 光影獵人950L（OmniVision）；超廣角 OV50M；長焦 GN8；前鏡頭 OV50M
-Xiaomi 17 Ultra	喇叭、功放晶片、震動馬達	1014E＋1115X；功放 WSA8845；馬達 ESA0809E（總表併列）
+Xiaomi 15	感光元件	主鏡 OV50H；超廣角 JN1；長焦 JN5；前鏡頭 OV32B40	查過一次
+Xiaomi 15 Pro	感光元件	主鏡 OV50H；超廣角 JN1；長焦 IMX858；前鏡頭 OV32B40	查過一次
+Xiaomi 15S Pro	感光元件	主鏡 OV50H；超廣角 JN1；長焦 IMX858；前鏡頭 OV32B40	查過一次
+Xiaomi Civi 5 Pro	感光元件	主鏡 OV50E；長焦 JN5；前鏡頭 JNP	查過一次
+Xiaomi 17 Pro	感光元件	主鏡 光影獵人950L（OmniVision）；超廣角 OV50M；長焦 JN5；前鏡頭 OV50M	查過一次
+Xiaomi 17 Pro Max	感光元件	主鏡 光影獵人950L（OmniVision）；超廣角 OV50M；長焦 GN8；前鏡頭 OV50M	查過一次
+Xiaomi 17 Ultra	喇叭、功放晶片、震動馬達	1014E＋1115X；功放 WSA8845；馬達 ESA0809E（總表併列）	查過一次
 Xiaomi 17 Max	喇叭、功放晶片、震動馬達	喇叭 1115X×2
 Xiaomi 18 Pro	感光元件	主鏡 光影獵人960／960L；超廣角 OV50M；長焦 HP5
 Xiaomi 18 Pro	喇叭、功放晶片、震動馬達	1014E＋1115X；馬達 瑞聲ESA7514
 Xiaomi 18 Pro Max	感光元件	主鏡 光影獵人960／960L；超廣角 OV50M；長焦 HP5
 Xiaomi 18 Pro Max	喇叭、功放晶片、震動馬達	1115X×2＋隱私通話單元；馬達 瑞聲CSA0916C
-Redmi K80 Pro	感光元件	主鏡 OV50E定製；超廣角 S5KKD1；長焦 JN5；前鏡頭 OV20B40
+Redmi K80 Pro	感光元件	主鏡 OV50E定製；超廣角 S5KKD1；長焦 JN5；前鏡頭 OV20B40	查過一次
 POCO F7 Pro	感光元件	主鏡 OV50E定製；超廣角 OV08D10／Hi-846；前鏡頭 OV20B40
 POCO F7 Pro	喇叭、功放晶片、震動馬達	瑞聲1014B＋歌爾1115D；功放 WSA8845／WSA8835；馬達 瑞聲ESA0809
 POCO F7 Ultra	感光元件	主鏡 OV50E定製；超廣角 S5KKD1；長焦 JN5
