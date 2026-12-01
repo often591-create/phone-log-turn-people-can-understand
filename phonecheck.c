@@ -1896,6 +1896,7 @@ int mk_n = 0;
 /* 之後才定義的函式（在各分頁裡呼叫） */
 void ex_system_more(void);
 void ex_cpu_more(void);
+void learn_line(const char *section, const char *service);
 void ex_memory_more(void);
 void ex_storage_more(void);
 void ex_battery_now(void);
@@ -3194,6 +3195,7 @@ long read_file(const char *path)
         oppo_line(section, service);         /* 廠商 */
         vivo_line(section, service);         /* 廠商 */
         ex_line(section, service);           /* 更多資料（每家都有） */
+        learn_line(section, service);        /* 從回報學來的規則、硬體線索 */
 
         /* ---- 系統參數 ---- */
         if (line[0] == '[' && strcmp(section, "SYSTEM PROPERTIES") == 0) {
@@ -3793,6 +3795,172 @@ void page_cpu(void)
     ex_cpu_more();
 }
 
+/* ================= 從回報學來的規則（data/rules.tsv）和硬體線索（hints.txt） =================
+   不認識的品牌：App 把「硬體線索」（跟硬體有關的幾百行，不含個人資料）給使用者看過後回報，
+   每晚的排程從線索學會「這家把螢幕、功放、鏡頭寫在哪裡」，寫成規則放進資料庫，App 下載後就讀得到。
+   規則每行用 TAB 隔開：rule  品牌  種類  區段  一定要有的字  擷取開頭  擷取結束字元
+     品牌：ro.product.manufacturer 裡有這個字就套用（不分大小寫），* = 每家都套用
+     區段：報告區段或 dumpsys 服務名稱裡有這個字，* = 不限
+     擷取開頭：從這個字後面開始擷取，空白 = 從「一定要有的字」後面
+     擷取結束字元：碰到其中任何一個字元就停，空白 = 到行尾 */
+struct LearnRule { char brand[24], kind[16], sect[48], must[64], start[48], end[8]; };
+struct LearnRule lr[300];
+int lr_n = 0, lr_loaded = 0;
+struct Learned { char kind[16]; char val[96]; };
+struct Learned lv[60];
+char learn_brand[32] = "";
+int lv_n = 0;
+
+void learn_load(void)
+{
+    char path[1100], line2[512], *f[7], *p;
+    int n;
+    FILE *in;
+    if (lr_loaded) return;
+    lr_loaded = 1;
+    snprintf(path, sizeof(path), "%s%srules.tsv", g_datadir, SEP);
+    in = fopen(path, "r");
+    if (in == NULL) return;
+    while (fgets(line2, sizeof(line2), in) != NULL && lr_n < 300) {
+        if (strncmp(line2, "rule\t", 5) != 0) continue;
+        line2[strcspn(line2, "\r\n")] = '\0';
+        n = 0; p = line2 + 5;
+        f[n++] = p;
+        while (n < 7 && (p = strchr(p, '\t')) != NULL) { *p++ = '\0'; f[n++] = p; }
+        if (n < 4 || f[3][0] == '\0') continue;
+        while (n < 7) f[n++] = "";
+        strncpy(lr[lr_n].brand, f[0], 23); lr[lr_n].brand[23] = '\0';
+        strncpy(lr[lr_n].kind, f[1], 15);  lr[lr_n].kind[15] = '\0';
+        strncpy(lr[lr_n].sect, f[2], 47);  lr[lr_n].sect[47] = '\0';
+        strncpy(lr[lr_n].must, f[3], 63);  lr[lr_n].must[63] = '\0';
+        strncpy(lr[lr_n].start, f[4], 47); lr[lr_n].start[47] = '\0';
+        strncpy(lr[lr_n].end, f[5], 7);    lr[lr_n].end[7] = '\0';
+        { int k; for (k = 0; lr[lr_n].brand[k]; k++) lr[lr_n].brand[k] = (char)tolower((unsigned char)lr[lr_n].brand[k]); }
+        lr_n++;
+    }
+    fclose(in);
+}
+
+void learn_add(const char *kind, const char *val)
+{
+    int i;
+    if (val[0] == '\0') return;
+    for (i = 0; i < lv_n; i++) if (strcmp(lv[i].kind, kind) == 0 && strcmp(lv[i].val, val) == 0) return;
+    if (lv_n < 60) {
+        strncpy(lv[lv_n].kind, kind, 15); lv[lv_n].kind[15] = '\0';
+        strncpy(lv[lv_n].val, val, 95);   lv[lv_n].val[95] = '\0';
+        lv_n++;
+    }
+}
+
+/* 硬體線索：只看這些區段（不看系統紀錄、通訊紀錄這類可能有個人資料的） */
+const char *hint_sect[] = { "KERNEL LOG", "LAST KMSG", "SYSTEM PROPERTIES", "LSMOD", "media.camera", "SurfaceFlinger",
+    "display", "audio", "sensorservice", "vibrator", "diskstats", "storaged", "battery", "android.hardware", "vendor.",
+    "thermalservice", "fingerprint", "biometric", "UFS", "PL_LK" };
+/* 這些字出現就不要（視窗、App、程式編號，和硬體無關又可能透露用了哪些 App） */
+const char *hint_skip[] = { "window", "pid=", "uid=", "com.", "skia/", "egl_", "touchable", "activity", "package", "http" };
+const char *hint_key[] = { "panel", "lcd", "lcm", "dsi", "oled", "imx", "s5k", "ovx", "ov0", "ov1", "ov2", "ov3", "ov5",
+    "ov6", "ov8", "ov9", "lyt", "hi5", "hi8", "gc0", "gc5", "sc5", "sensor_name", "sensorname", "cs35l", "cs40l", "aw88",
+    "aw86", "aw87", "tfa98", "tas25", "sia81", "sia91", "max983", "fs16", "smartpa", "haptic", "vibrator", "ufs", "lpddr",
+    "dram", "ro.product.", "ro.soc", "ro.board", "ro.hardware", "ro.boot.hardware", "goodix", "fpc", "egis", "synaptics",
+    "focaltech", "novatek", "himax", "ilitek", "chipone", "touchscreen", "battery_type", "battery_id", "charger", "pmic",
+    "nfc", "adreno", "mali", "ltpo", "vendor=\"", "manufacturer" };
+#define HINT_KEYS (sizeof(hint_key) / sizeof(hint_key[0]))
+char hint_txt[400][200];
+char hint_sec[400][40];
+char hint_norm[400][64];
+int hint_n = 0, hint_cnt[HINT_KEYS];
+
+/* 每一行都會經過這裡：套用規則、收集硬體線索 */
+void learn_line(const char *section, const char *service)
+{
+    char low[320], norm[64], maker[32];
+    int i, j, k, n;
+    const char *where = service[0] ? service : section;
+    learn_load();
+
+    /* 報告最上面的「Build fingerprint: 'vivo/PD2454/...」比系統參數早出現，先用它判斷品牌 */
+    if (learn_brand[0] == '\0' && starts_with(line, "Build fingerprint: '"))
+        copy_until(line + 20, '/', learn_brand, sizeof(learn_brand));
+
+    /* 套用規則 */
+    if (lr_n > 0) {
+        const char *mk = g_maker[0] ? g_maker : learn_brand;
+        for (i = 0; mk[i] && i < 31; i++) maker[i] = (char)tolower((unsigned char)mk[i]);
+        maker[i] = '\0';
+        for (i = 0; i < lr_n; i++) {
+            const char *p, *q;
+            char val[96];
+            if (strcmp(lr[i].brand, "*") != 0 && (maker[0] == '\0' || strstr(maker, lr[i].brand) == NULL)) continue;
+            if (strcmp(lr[i].sect, "*") != 0 && strstr(where, lr[i].sect) == NULL) continue;
+            if ((p = strstr(line, lr[i].must)) == NULL) continue;
+            if (lr[i].start[0]) { if ((q = strstr(p, lr[i].start)) == NULL) continue; p = q + strlen(lr[i].start); }
+            else p += strlen(lr[i].must);
+            while (*p == ' ' || *p == '=' || *p == ':' || *p == '[') p++;
+            for (k = 0; p[k] && p[k] != '\n' && p[k] != '\r' && k < 95; k++) {
+                if (lr[i].end[0] && strchr(lr[i].end, p[k]) != NULL) break;
+                val[k] = p[k];
+            }
+            val[k] = '\0';
+            trim(val);
+            learn_add(lr[i].kind, val);
+        }
+    }
+
+    /* 收集硬體線索 */
+    if (hint_n >= 400) return;
+    for (i = 0; i < (int)(sizeof(hint_sect) / sizeof(hint_sect[0])); i++) if (strstr(where, hint_sect[i]) != NULL) break;
+    if (i == (int)(sizeof(hint_sect) / sizeof(hint_sect[0]))) return;
+    for (i = 0; line[i] && i < 319; i++) low[i] = (char)tolower((unsigned char)line[i]);
+    low[i] = '\0';
+    if (strchr(low, '@') != NULL || strstr(low, "ssid") != NULL || strstr(low, "account") != NULL || strstr(low, "imei") != NULL) return;
+    for (i = 0; i < (int)(sizeof(hint_skip) / sizeof(hint_skip[0])); i++) if (strstr(low, hint_skip[i]) != NULL) return;
+    for (k = 0; k < (int)HINT_KEYS; k++) if (strstr(low, hint_key[k]) != NULL) break;
+    if (k == (int)HINT_KEYS || hint_cnt[k] >= 25) return;
+    /* 去掉數字比較，同樣的訊息只留一行 */
+    for (i = 0, j = 0; low[i] && j < 63; i++) if (!isdigit((unsigned char)low[i]) && low[i] != ' ' && low[i] != '.' && low[i] != ':') norm[j++] = low[i];
+    norm[j] = '\0';
+    if (j < 4) return;
+    for (n = 0; n < hint_n; n++) if (strcmp(hint_norm[n], norm) == 0) return;
+    strcpy(hint_norm[hint_n], norm);
+    strncpy(hint_sec[hint_n], where, 39); hint_sec[hint_n][39] = '\0';
+    copy_until(line, '\n', hint_txt[hint_n], 200);
+    for (i = 0; hint_txt[hint_n][i]; i++) if (hint_txt[hint_n][i] == '\t' || hint_txt[hint_n][i] == '\r') hint_txt[hint_n][i] = ' ';
+    hint_cnt[k]++;
+    hint_n++;
+}
+
+const char *learn_kind_cn(const char *k)
+{
+    if (strcmp(k, "panel") == 0) return "螢幕面板";
+    if (strcmp(k, "amp") == 0) return "喇叭功放";
+    if (strcmp(k, "haptic") == 0) return "震動晶片";
+    if (strcmp(k, "cam") == 0) return "鏡頭";
+    if (strcmp(k, "ufs") == 0) return "儲存晶片";
+    if (strcmp(k, "ram") == 0) return "記憶體";
+    if (strcmp(k, "os") == 0) return "系統版本";
+    if (strcmp(k, "touch") == 0) return "觸控晶片";
+    if (strcmp(k, "fp") == 0) return "指紋晶片";
+    if (strcmp(k, "charger") == 0) return "充電晶片";
+    return k;
+}
+
+/* 零件頁最後：從回報學來的資料 */
+void learn_print(void)
+{
+    int i;
+    if (lv_n == 0) return;
+    printf("\n ---- 從回報學來的 ----\n");
+    for (i = 0; i < lv_n; i++) {
+        printf(" %s    %s\n", learn_kind_cn(lv[i].kind), lv[i].val);
+        if (strcmp(lv[i].kind, "cam") == 0) {
+            const char *sp = camera_spec(lv[i].val);
+            if (sp != NULL) printf("              → %s\n", sp);
+        }
+    }
+    note("這些是依照其他人回報的線索學會的讀法，偶爾可能抓錯；覺得不對可以回報");
+}
+
 /* 官方規格頁：從 data/devices.txt 找這款手機 */
 void page_official(void)
 {
@@ -3905,6 +4073,7 @@ void page_parts(void)
     }
 
     ex_amp_line();
+    learn_print();
     if (g_wifi_chip[0]) printf(" Wi-Fi/藍牙 聯發科 %s%s\n", g_wifi_chip, g_wifi7 ? " (Wi-Fi 7)" : "");
     note("LPDDR 是記憶體規格、UFS 是儲存規格，數字越大越新越快；HS-G 是儲存傳輸的速度檔位");
     note("鏡頭顯示的是感光元件型號，報告只會記錄用過的鏡頭，可能不完整");
@@ -5220,6 +5389,11 @@ Java_com_example_ov_ReportActivity_analyze(JNIEnv *env, jobject thiz, jstring jp
         print_to("notreport.txt");
         printf("%d\n", rs_n);
     }
+
+    /* 硬體線索（App 讓使用者看過後回報，教 App 認識新品牌） */
+    print_to("hints.txt");
+    printf("%s\t%s %s %s\n", "手機", g_maker, g_model, g_model_code);
+    for (i = 0; i < hint_n; i++) printf("%s\t%s\n", hint_sec[i], hint_txt[i]);
 
     /* 資料庫還沒收錄的型號（App 用來讓使用者回報） */
     print_to("unknown.txt");

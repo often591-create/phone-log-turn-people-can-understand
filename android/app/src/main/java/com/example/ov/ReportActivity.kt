@@ -588,6 +588,12 @@ class ReportActivity : AppCompatActivity() {
         val unknownN = read("unknown.txt").lines().count { it.isNotBlank() }
         if (unknownN > 0) box.addView(tv("有 $unknownN 個型號資料庫還沒收錄，可以從右上角 ⋮ →「回報新型號給資料庫」幫忙補資料", 12.5f, grey).also { it.setPadding(0, 0, 0, dp(8)) })
 
+        // 不是三星、小米、OPPO、vivo 的手機：提示可以回報硬體線索
+        val maker = read("hints.txt").lines().firstOrNull()?.substringAfter('\t')?.lowercase() ?: ""
+        val known = listOf("samsung", "xiaomi", "redmi", "poco", "oppo", "oneplus", "realme", "vivo", "iqoo")
+        if (maker.isNotBlank() && known.none { maker.contains(it) })
+            box.addView(tv("這個品牌 App 還不太熟，螢幕、喇叭、鏡頭的零件資料可能讀不到。可以從右上角 ⋮ →「回報硬體線索」幫忙，每晚會自動學會。", 12.5f, grey).also { it.setPadding(0, 0, 0, dp(8)) })
+
         // 模式說明
         box.addView(tv(if (mode == 2) "目前是專業模式：全部分類＋白話說明。右上角 ⋮ 可以換成一般模式。"
                        else "目前是一般模式：只有常用分類。右上角 ⋮ 可以換成專業模式。", 12.5f, grey))
@@ -602,6 +608,7 @@ class ReportActivity : AppCompatActivity() {
             menu.add(0, 5, 2, "搜尋")
             menu.add(0, 4, 3, "分享檢測摘要")
             menu.add(0, 3, 4, "回報新型號給資料庫")
+            menu.add(0, 6, 5, "回報硬體線索（教 App 認識這支手機）")
         }
         return true
     }
@@ -620,6 +627,7 @@ class ReportActivity : AppCompatActivity() {
             }
             4 -> { shareSummary(); return true }
             5 -> { askSearch(); return true }
+            6 -> { reportHints(); return true }
             3 -> {
                 val unknown = read("unknown.txt").lines().filter { it.isNotBlank() }
                 if (unknown.isEmpty()) {
@@ -678,6 +686,54 @@ class ReportActivity : AppCompatActivity() {
             .setTitle("「$q」找到 ${hits.size} 筆" + if (hits.size >= 80) "（只列前 80 筆）" else "")
             .setItems(items) { _, k -> jumpTo(hits[k].first) }
             .setNegativeButton("關閉", null)
+            .show()
+    }
+
+    // 硬體線索：報告裡跟硬體有關的幾百行（C 程式挑出來的），再遮一次個資，給使用者看過才回報
+    private fun reportHints() {
+        val raw = read("hints.txt").lines().filter { it.isNotBlank() }
+        if (raw.size <= 1) {
+            AlertDialog.Builder(this).setTitle("沒有硬體線索").setMessage("這份報告裡找不到跟硬體有關的資料。")
+                .setPositiveButton("好", null).show()
+            return
+        }
+        val phone = raw[0].substringAfter('\t')
+        val body = StringBuilder()
+        var last = ""
+        for (l in raw.drop(1)) {
+            val sec = l.substringBefore('\t')
+            if (sec != last) { body.append("## ").append(sec).append('\n'); last = sec }
+            body.append(l.substringAfter('\t')).append('\n')
+        }
+        if (maskWords.isEmpty()) maskWords = read("mask.txt").lines().filter { it.length >= 3 }.sortedByDescending { it.length }
+        val text = maskPrivate(body.toString(), maskWords).take(60000)
+        val tv = TextView(this)
+        tv.text = "以下是要回報的硬體線索（${raw.size - 1} 行），只有硬體相關的紀錄，個人資料已經遮掉。請看過確定沒問題再送出。\n\n" + text
+        tv.textSize = 11f
+        tv.typeface = Typeface.MONOSPACE
+        tv.setTextIsSelectable(true)
+        tv.setPadding(dp(16), dp(8), dp(16), dp(8))
+        val sv = ScrollView(this)
+        sv.addView(tv)
+        AlertDialog.Builder(this)
+            .setTitle("回報硬體線索：$phone")
+            .setView(sv)
+            .setPositiveButton("複製並打開回報頁") { _, _ ->
+                val cm = getSystemService(android.content.ClipboardManager::class.java)
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("硬體線索", "```\n$text```\n"))
+                val title = "線索：$phone"
+                val hint = "App 已經把硬體線索複製好了，請在這一行下面長按「貼上」，再按綠色的送出按鈕。\n\n"
+                val url = "https://github.com/often591-create/phone-log-turn-people-can-understand/issues/new?title=" +
+                    java.net.URLEncoder.encode(title, "UTF-8") + "&body=" + java.net.URLEncoder.encode(hint, "UTF-8")
+                AlertDialog.Builder(this)
+                    .setTitle("已經複製好了")
+                    .setMessage("接下來會打開 GitHub 的回報頁（要登入）。\n\n在內容欄長按 →「貼上」，再按綠色的送出按鈕。\n\n每晚的排程會從這些線索學會這支手機把螢幕、喇叭、鏡頭寫在哪裡，之後打開 App 就讀得到。")
+                    .setPositiveButton("打開") { _, _ ->
+                        try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) } catch (_: Exception) {}
+                    }
+                    .show()
+            }
+            .setNegativeButton("取消", null)
             .show()
     }
 

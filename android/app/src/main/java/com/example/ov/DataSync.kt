@@ -10,7 +10,7 @@ import java.net.URL
 object DataSync {
     private const val BASE =
         "https://raw.githubusercontent.com/often591-create/phone-log-turn-people-can-understand/main/data/"
-    private val FILES = listOf("devices.txt", "parts.tsv")
+    private val FILES = listOf("devices.txt", "parts.tsv", "rules.tsv")
 
     fun dir(ctx: Context) = File(ctx.cacheDir, "data")
 
@@ -30,7 +30,9 @@ object DataSync {
             val av = assetVersion(ctx)
             if (av > 0 && (av > localVersion(ctx) || FILES.any { !File(d, it).exists() })) {
                 for (f in FILES + "version.txt") {
-                    ctx.assets.open(f).use { i -> File(d, f).outputStream().use { o -> i.copyTo(o) } }
+                    try {
+                        ctx.assets.open(f).use { i -> File(d, f).outputStream().use { o -> i.copyTo(o) } }
+                    } catch (_: Exception) {}      // 舊版內建資料沒有這個檔案就算了
                 }
             }
         } catch (_: Exception) {}
