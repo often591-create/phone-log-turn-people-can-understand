@@ -4,55 +4,13 @@
 # 清單用完後，排程會自己上網找各品牌新發表的機型加進來
 # 不收小眾品牌：ROG、Zenfone、Xperia、Nothing、CMF、Sharp、Fairphone、HMD、魅族（自動找新機型時也不要加）
 
-# ---------- 小米 ----------
-Xiaomi 17T | 國際版
-Xiaomi 17T Pro | 國際版
 
-# ---------- 紅米 ----------
-Redmi K90 Max | 中國版
-Redmi Turbo 5 | 中國版
-Redmi Turbo 5 Pro | 中國版
-Redmi K100 | 中國版
-Redmi K100 Pro | 中國版
-Redmi K100 Pro Max | 中國版
 
-# ---------- POCO ----------
-POCO F8 | 國際版
-POCO F8 Pro | 國際版
-POCO F8 Ultra | 國際版
-POCO X8 | 國際版
-POCO X8 Pro | 國際版
-POCO F9 Pro | 國際版
-POCO F9 Ultra | 國際版
 
-# ---------- OPPO ----------
-OPPO Find X9s Pro | 中國版
-OPPO Find N6 | 中國版
-OPPO Find X10 | 中國版
-OPPO Find X10 Pro | 中國版
-OPPO Find X10 Pro Max | 中國版
 
-# ---------- 一加 ----------
-OnePlus 15T | 中國版
-OnePlus Ace 5 競速版 | 中國版
-OnePlus Ace 6 | 中國版
-OnePlus Ace 6 Pro | 中國版
-OnePlus 15R | 國際版
-OnePlus 16 | 國際版、中國版
 
-# ---------- realme ----------
-realme GT 7 Pro 競速版 | 中國版
-realme Neo7 SE | 中國版
-realme Neo7 Turbo | 中國版
-realme 14 Pro | 國際版
-realme GT 9 | 中國版
-realme GT 9 Pro | 中國版
 
 # ---------- vivo ----------
-vivo V50 Pro | 國際版
-vivo V50e | 國際版
-vivo X300s | 中國版
-vivo X Fold6 | 中國版
 vivo X500 | 中國版
 vivo X500 Pro | 中國版
 vivo X500 Pro Max | 中國版
@@ -128,5 +86,19 @@ Motorola Edge 60 Pro | 國際版、中國版
 Motorola Edge 60 Fusion | 國際版
 Motorola Edge 60 Stylus | 國際版
 Motorola Razr 70 Ultra | 國際版
+# ---------- 查資料時發現 ----------
+Redmi Turbo 5 Max | 中國版
+OnePlus Ace 6T | 中國版
+OnePlus Ace 6 至尊版 | 中國版
+OPPO Find X10 E | 中國版
+
 待確認：Xiaomi 18 | 中國版
 待確認：Xiaomi 18 Ultra | 中國版
+
+待確認：Redmi Turbo 5 Pro | 中國版
+待確認：POCO F8 | 國際版
+待確認：OPPO Find X10 Pro | 中國版
+待確認：OnePlus Ace 6 Pro | 中國版
+待確認：realme GT 9 | 中國版
+待確認：realme GT 9 Pro | 中國版
+待確認：vivo V50 Pro | 國際版
