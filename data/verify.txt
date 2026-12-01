@@ -3,23 +3,15 @@
 # 只有另外查到可靠來源（官方、拆機文章）才可以寫進 devices.txt／parts.tsv；查完的行刪掉
 # 還沒收錄進 devices.txt 的機型，等收錄那天再一起查證；同一款同一項只留一份
 
-vivo X200 Ultra	喇叭	上 瑞聲 1210D；下 歌爾 1511P	查過一次
-vivo X200 Ultra	功放晶片	高通 WSA8845（和現有資料庫的艾為 AW882xx 不一致）	查過一次
-vivo X200 Ultra	震動馬達	橫店東磁 9593	查過一次
 OPPO Find X8 Pro	喇叭	上 瑞聲 1012；下 瑞聲 1115E	查過一次
 OPPO Find X8 Pro	功放晶片	艾為 AW88394 或 NXP TFA9874（和現有資料庫的 SIA91xx 不一致）	查過一次
 OPPO Find X8 Pro	震動馬達	瑞聲 ESA0809	查過一次
 Redmi K80 Ultra	主鏡頭感光元件	豪威 OV50E（和現有資料庫的 OVX8000 寫法不同）	查過一次
 Xiaomi 15	喇叭	上 瑞聲 1014B／1014E；下 歌爾 1115D	查過一次
 Xiaomi 15	功放晶片	高通 WSA8845 × 2	查過一次
-Xiaomi 15	震動馬達	瑞聲 ESA0809	查過一次
 Xiaomi 15 Pro	喇叭	上 瑞聲 1014B／1014E；下 歌爾 1115D	查過一次
 Xiaomi 15 Pro	功放晶片	高通 WSA8845 × 2	查過一次
 Xiaomi 15 Pro	震動馬達	瑞聲 ESA0809B	查過一次
-Xiaomi 15 Ultra	超廣角感光元件	三星 JN5	查過一次
-Xiaomi 15 Ultra	喇叭	上 瑞聲 1014E；下 歌爾 1115D	查過一次
-Xiaomi 15 Ultra	功放晶片	高通 WSA8845 × 2	查過一次
-Xiaomi 15 Ultra	震動馬達	瑞聲 ESA0809B	查過一次
 Xiaomi MIX Flip 2	超廣角、前鏡頭感光元件	超廣角 OV50M；前鏡頭 OV32B	查過一次
 Xiaomi MIX Flip 2	喇叭、震動馬達	瑞聲 1012＋1115；0809 馬達	查過一次
 Xiaomi Civi 5 Pro	震動馬達	0809	查過一次
@@ -186,8 +178,8 @@ HONOR Magic8 RSR	感光元件	主鏡 OV50H／OV50K；超廣角 OV50D；長焦 HP
 HONOR Magic8 RSR	喇叭、功放晶片、震動馬達	瑞聲1216×2；馬達 瑞聲ESA0809／0816
 HONOR Magic9 Pro Max	感光元件	長焦 HP9／HP0
 HONOR Magic9 Pro Max	喇叭、功放晶片、震動馬達	瑞聲1216×2；馬達 瑞聲ESA7514A
-RedMagic 10 Pro	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q
-RedMagic 10 Pro	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815
+RedMagic 10 Pro	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q	查過一次
+RedMagic 10 Pro	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815	查過一次
 RedMagic 10 Pro+	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q
 RedMagic 10 Pro+	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815
 RedMagic 10 Air	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q
