@@ -17,9 +17,7 @@
 # ---------- 榮耀 ----------
 
 # ---------- 紅魔 ----------
-RedMagic 10 Pro+ | 中國版
 RedMagic 10 Air | 國際版、中國版
-RedMagic 10S Pro+ | 中國版
 RedMagic 11 Pro | 中國版
 RedMagic 11 Pro+ | 中國版
 RedMagic 12 Pro | 中國版
@@ -56,7 +54,6 @@ Motorola Razr 70 Ultra | 國際版
 # ---------- 查資料時發現 ----------
 Redmi Turbo 5 Max | 中國版
 OnePlus Ace 6T | 中國版
-OnePlus Ace 6 至尊版 | 中國版
 OPPO Find X10 E | 中國版
 
 待確認：Xiaomi 18 | 中國版
