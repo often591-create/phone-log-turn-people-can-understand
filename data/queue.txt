@@ -4,47 +4,7 @@
 # 清單用完後，排程會自己上網找各品牌新發表的機型加進來
 # 不收小眾品牌：ROG、Zenfone、Xperia、Nothing、CMF、Sharp、Fairphone、HMD、魅族（自動找新機型時也不要加）
 
-# ---------- vivo ----------
-vivo X200s | 中國版
-vivo X Fold3 | 中國版
-vivo X Fold3 Pro | 國際版、中國版
-vivo X Fold5 | 國際版、中國版
-vivo X300 | 國際版、中國版
-vivo X300 Pro | 國際版、中國版
-vivo X300 Ultra | 中國版、國際版
-vivo V30 | 國際版
-vivo V30 Pro | 國際版
-vivo V40 | 國際版
-vivo V40 Pro | 國際版
-vivo V50 | 國際版
-vivo V60 | 國際版
-vivo S19 | 中國版
-vivo S19 Pro | 中國版
-vivo S20 | 中國版
-vivo S20 Pro | 中國版
-vivo S30 | 中國版
-vivo S30 Pro mini | 中國版
-vivo T3 Ultra | 印度版
-vivo T4 Ultra | 印度版
-
-# ---------- iQOO ----------
-iQOO 12 | 國際版、中國版
-iQOO 13 | 國際版、中國版
-iQOO 15 | 中國版、國際版
-iQOO Neo9 | 中國版
-iQOO Neo9 Pro | 中國版、國際版
-iQOO Neo10 | 中國版、國際版
-iQOO Neo10 Pro | 中國版
-iQOO Neo10 Pro+ | 中國版
-iQOO Z9 Turbo | 中國版
-iQOO Z10 Turbo | 中國版
-
 # ---------- 小米 ----------
-Xiaomi 17 Max | 中國版
-Xiaomi 18 | 中國版
-Xiaomi 18 Pro | 中國版
-Xiaomi 18 Pro Max | 中國版
-Xiaomi 18 Ultra | 中國版
 Xiaomi 17T | 國際版
 Xiaomi 17T Pro | 國際版
 
@@ -168,3 +128,5 @@ Motorola Edge 60 Pro | 國際版、中國版
 Motorola Edge 60 Fusion | 國際版
 Motorola Edge 60 Stylus | 國際版
 Motorola Razr 70 Ultra | 國際版
+待確認：Xiaomi 18 | 中國版
+待確認：Xiaomi 18 Ultra | 中國版
