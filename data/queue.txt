@@ -3,33 +3,7 @@
 # 一行一款；「|」後面是補充（地區、別名），可以沒有
 # 清單用完後，排程會自己上網找各品牌新發表的機型加進來
 
-# ---------- OPPO ----------
-OPPO Find X8 | 國際版、中國版
-OPPO Find X8 Ultra | 中國版
-OPPO Find X8s | 中國版
-OPPO Find X8s+ | 中國版
-OPPO Find N5 | 國際版、中國版
-OPPO Find X9 | 國際版、中國版
-OPPO Find X9 Pro | 國際版、中國版
-OPPO Find X9 Ultra | 中國版、國際版
-OPPO Reno12 | 國際版、中國版
-OPPO Reno12 Pro | 國際版、中國版
-OPPO Reno12 F | 國際版
-OPPO Reno13 | 國際版、中國版
-OPPO Reno13 Pro | 國際版、中國版
-OPPO Reno13 F | 國際版
-OPPO Reno14 | 國際版、中國版
-OPPO Reno14 Pro | 國際版、中國版
-OPPO Reno14 F | 國際版
-OPPO Reno15 | 中國版、國際版
-OPPO Reno15 Pro | 中國版、國際版
-OPPO K12 | 中國版
-OPPO K13 | 中國版
-OPPO K13 Turbo | 中國版
-
 # ---------- 一加 ----------
-OnePlus 12 | 國際版、中國版
-OnePlus 12R | 國際版
 OnePlus 13 | 國際版、中國版
 OnePlus 13R | 國際版
 OnePlus 13s | 國際版
