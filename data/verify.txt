@@ -184,8 +184,8 @@ RedMagic 10 Pro+	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F1
 RedMagic 10 Pro+	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815
 RedMagic 10 Air	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q
 RedMagic 10 Air	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815
-RedMagic 10S Pro	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q
-RedMagic 10S Pro	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815
+RedMagic 10S Pro	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q	查過一次
+RedMagic 10S Pro	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815	查過一次
 RedMagic 10S Pro+	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q
 RedMagic 10S Pro+	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815
 RedMagic 11 Pro	感光元件	主鏡 OV50E40；超廣角 OV50D40；前鏡頭 OV16E1Q

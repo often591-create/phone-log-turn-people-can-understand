@@ -19,7 +19,6 @@
 # ---------- 紅魔 ----------
 RedMagic 10 Pro+ | 中國版
 RedMagic 10 Air | 國際版、中國版
-RedMagic 10S Pro | 國際版、中國版
 RedMagic 10S Pro+ | 中國版
 RedMagic 11 Pro | 中國版
 RedMagic 11 Pro+ | 中國版
