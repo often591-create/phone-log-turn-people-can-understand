@@ -55,7 +55,6 @@ vivo X300 Pro	感光元件	主鏡 LYT-818；超廣角 JN1／JN5；長焦 HP9；�
 vivo X300 Pro	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；功放 AW88394／Cirrus；馬達 瑞聲ESA7514A
 vivo X300 Ultra	感光元件	主鏡 LYT-901；超廣角 LYT-818；長焦 HP03（HPE）
 vivo X300 Ultra	喇叭、功放晶片、震動馬達	上 歌爾1697；下 歌爾／瑞聲1115；功放 WSA8845；馬達 瑞聲ESA7514A
-vivo X500 Pro Max	感光元件	主鏡 藍圖光御900；長焦 HP0
 iQOO 13	感光元件	主鏡 IMX921；超廣角 JN1；長焦 IMX816；前鏡頭 GC32E1／S5KKD1
 iQOO 13	喇叭、功放晶片、震動馬達	瑞聲1115E×2；功放 WSA8845×2；馬達 瑞聲CSA+ 1016H
 iQOO Neo10	感光元件	主鏡 IMX921；超廣角 OV08D10；前鏡頭 S5K3P9／OV16A1Q
@@ -64,16 +63,12 @@ iQOO Neo10 Pro	感光元件	主鏡 IMX921；超廣角 JN1；前鏡頭 S5K3P9／O
 iQOO Neo10 Pro	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；功放 AW88394／WSA8835；馬達 瑞聲ESA0809
 iQOO Neo10 Pro+	感光元件	主鏡 IMX921；超廣角 OV08D10；前鏡頭 S5K3P9／OV16A1Q
 iQOO Neo10 Pro+	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；功放 AW88394／WSA8835；馬達 瑞聲ESA0809
-iQOO Neo9S Pro+	喇叭、功放晶片、震動馬達	震動馬達 9595（文中僅作前代對比）
 iQOO Z10 Turbo	感光元件	主鏡 LYT-600；景深 GC02M1
 iQOO Z10 Turbo	喇叭、功放晶片、震動馬達	1012＋1115；馬達 瑞聲ESA0809
-iQOO Z10 Turbo Pro	感光元件	主鏡 LYT-600；超廣角 OV08D10
 iQOO Z10 Turbo Pro	喇叭、功放晶片、震動馬達	1012＋1115；馬達 瑞聲ESA0809
 iQOO 15	感光元件	主鏡 IMX921；超廣角 JN1；長焦 IMX882；前鏡頭 GC32E1／S5KKD1
 iQOO 15	喇叭、功放晶片、震動馬達	瑞聲1511／1115E×2；馬達 瑞聲0916（X+Z雙軸）
-iQOO 15 Ultra	喇叭、功放晶片、震動馬達	瑞聲1115同軸×2；馬達 瑞聲091640
 iQOO 16	感光元件	主鏡 OV50Q；長焦 IMX882
-iQOO 16	喇叭、功放晶片、震動馬達	瑞聲1115系列×2；馬達 瑞聲0916
 OPPO Find X8	感光元件	主鏡 LYT-700；超廣角 JN5；長焦 LYT-600；前鏡頭 IMX615
 OPPO Find X8	喇叭、功放晶片、震動馬達	瑞聲1012＋1115E；功放 艾為AW88394／TFA9874；馬達 瑞聲ESA0809
 OPPO Find X8 Ultra	感光元件	主鏡 LYT-900；超廣角 JN5；長焦 LYT-700、LYT-600；前鏡頭 IMX615
@@ -182,8 +177,6 @@ HONOR Magic7 RSR	感光元件	主鏡 OV50K；超廣角 OV50D40；長焦 HP3；�
 HONOR Magic7 RSR	喇叭、功放晶片、震動馬達	瑞聲1216×2；馬達 瑞聲ESA0809／0809B
 HONOR GT Pro	感光元件	主鏡 IMX906；超廣角 OV50D；長焦 IMX856
 HONOR GT Pro	喇叭、功放晶片、震動馬達	瑞聲1216×2（型號依總述）；馬達 瑞聲ESA0809
-HONOR 400	感光元件	主鏡 HP3
-HONOR 400 Pro	感光元件	主鏡 HP3；長焦 IMX856
 HONOR Magic V5	感光元件	主鏡 OV50E；超廣角 OV50D；長焦 OV64B
 HONOR Magic8	感光元件	主鏡 OV50H／OV50K；超廣角 OV50D；長焦 HP3／HP9；前鏡頭 IMX816
 HONOR Magic8	喇叭、功放晶片、震動馬達	瑞聲1216×2；馬達 瑞聲ESA0809／0816
@@ -240,8 +233,6 @@ Galaxy Z Flip7	感光元件	主鏡 GN3
 Galaxy Z Fold8	感光元件	主鏡 HP2
 Galaxy Z Flip8	感光元件	主鏡 GN3
 Galaxy A56 5G	感光元件	主鏡 IMX906；超廣角 IMX258；前鏡頭 S5K3LC
-Pixel 9a	感光元件	主鏡 GN8；超廣角 IMX712；前鏡頭 IMX712
-Pixel 9a	喇叭、功放晶片、震動馬達	功放 CS35L41；馬達驅動 CS40L26
 Pixel 10	感光元件	主鏡 GN8；超廣角 IMX712；長焦 S5K3J1；前鏡頭 S5K3J1
 Pixel 10	喇叭、功放晶片、震動馬達	功放 CS35L41／CS35L43×2；馬達驅動 CS40L26
 Pixel 10 Pro	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858
