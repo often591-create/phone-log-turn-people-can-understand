@@ -17,18 +17,8 @@
 # ---------- 榮耀 ----------
 
 # ---------- 紅魔 ----------
-RedMagic 10 Air | 國際版、中國版
-RedMagic 11 Pro | 中國版
-RedMagic 11 Pro+ | 中國版
-RedMagic 12 Pro | 中國版
-RedMagic 12 Pro+ | 中國版
 
 # ---------- 努比亞 ----------
-nubia Z70 Ultra | 國際版、中國版
-nubia Z70S Ultra | 國際版、中國版
-nubia Flip 2 5G | 國際版
-nubia Z80 Ultra | 中國版
-nubia Z90 Ultra | 中國版
 
 # ---------- Google ----------
 Pixel 10 | 國際版
@@ -68,3 +58,4 @@ OPPO Find X10 E | 中國版
 待確認：vivo V50 Pro | 國際版
 待確認：iQOO Neo11 Pro | 中國版
 待確認：iQOO 16 Pro | 中國版
+待確認：nubia Z90 Ultra | 中國版
