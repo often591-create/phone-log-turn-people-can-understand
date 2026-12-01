@@ -21,26 +21,8 @@
 # ---------- 努比亞 ----------
 
 # ---------- Google ----------
-Pixel 10 | 國際版
-Pixel 10 Pro | 國際版
-Pixel 10 Pro XL | 國際版
-Pixel 10 Pro Fold | 國際版
-Pixel 10a | 國際版
-Pixel 11 | 國際版
-Pixel 11 Pro | 國際版
-Pixel 11 Pro XL | 國際版
-Pixel 11 Pro Fold | 國際版
 
 # ---------- Motorola ----------
-Motorola Razr 60 | 國際版、中國版
-Motorola Razr 60 Ultra | 國際版、中國版
-Motorola Razr 60 Pro | 中國版
-Motorola Edge 60s | 中國版
-Motorola Edge 60 | 國際版、中國版
-Motorola Edge 60 Pro | 國際版、中國版
-Motorola Edge 60 Fusion | 國際版
-Motorola Edge 60 Stylus | 國際版
-Motorola Razr 70 Ultra | 國際版
 # ---------- 查資料時發現 ----------
 Redmi Turbo 5 Max | 中國版
 OnePlus Ace 6T | 中國版
