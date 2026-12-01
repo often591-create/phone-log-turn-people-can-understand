@@ -3,34 +3,7 @@
 # 一行一款；「|」後面是補充（地區、別名），可以沒有
 # 清單用完後，排程會自己上網找各品牌新發表的機型加進來
 
-# ---------- 三星 ----------
-Galaxy S25 | 國際版
-Galaxy S25+ | 國際版
-Galaxy S25 Ultra | 國際版
-Galaxy S25 Edge | 國際版
-Galaxy S25 FE | 國際版
-Galaxy S26 | 國際版
-Galaxy S26+ | 國際版
-Galaxy S26 Ultra | 國際版
-Galaxy Z Fold6 | 國際版
-Galaxy Z Flip6 | 國際版
-Galaxy Z Fold7 | 國際版
-Galaxy Z Flip7 | 國際版
-Galaxy Z Flip7 FE | 國際版
-Galaxy Z TriFold | 國際版
-Galaxy Z Fold8 | 國際版
-Galaxy Z Fold8 Ultra | 國際版
-Galaxy Z Flip8 | 國際版
-Galaxy A35 5G | 國際版
-Galaxy A36 5G | 國際版
-Galaxy A37 | 國際版
-Galaxy A55 5G | 國際版
-Galaxy A56 5G | 國際版
-Galaxy A57 | 國際版
-
 # ---------- OPPO ----------
-OPPO Find X7 | 中國版
-OPPO Find X7 Ultra | 中國版
 OPPO Find X8 | 國際版、中國版
 OPPO Find X8 Ultra | 中國版
 OPPO Find X8s | 中國版
