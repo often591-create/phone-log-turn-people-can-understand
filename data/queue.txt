@@ -2,6 +2,7 @@
 # 不收低端入門機（例如紅米數字系列、Galaxy A0x/A1x/A2x、vivo Y、realme C），只收中階以上
 # 一行一款；「|」後面是補充（地區、別名），可以沒有
 # 清單用完後，排程會自己上網找各品牌新發表的機型加進來
+# 不收小眾品牌：ROG、Zenfone、Xperia、Nothing、CMF、Sharp、Fairphone、HMD、魅族（自動找新機型時也不要加）
 
 # ---------- 一加 ----------
 OnePlus 13 | 國際版、中國版
@@ -197,19 +198,6 @@ Pixel 11 Pro | 國際版
 Pixel 11 Pro XL | 國際版
 Pixel 11 Pro Fold | 國際版
 
-# ---------- Sony ----------
-Xperia 1 VII | 國際版
-Xperia 10 VII | 國際版
-Xperia 1 VIII | 國際版
-
-# ---------- ASUS ----------
-ROG Phone 9 | 國際版、中國版
-ROG Phone 9 Pro | 國際版、中國版
-ROG Phone 9 FE | 國際版
-Zenfone 12 Ultra | 國際版
-ROG Phone 10 | 國際版
-ROG Phone 10 Pro | 國際版
-
 # ---------- Motorola ----------
 Motorola Razr 60 | 國際版、中國版
 Motorola Razr 60 Ultra | 國際版、中國版
@@ -220,22 +208,3 @@ Motorola Edge 60 Pro | 國際版、中國版
 Motorola Edge 60 Fusion | 國際版
 Motorola Edge 60 Stylus | 國際版
 Motorola Razr 70 Ultra | 國際版
-
-# ---------- 魅族 ----------
-Meizu 22 | 中國版
-Meizu Note 16 Pro | 中國版
-
-# ---------- Nothing ----------
-Nothing Phone (3) | 國際版
-Nothing Phone (3a) | 國際版
-Nothing Phone (3a) Pro | 國際版
-CMF Phone 2 Pro | 國際版
-
-# ---------- Sharp ----------
-Sharp Aquos R10 | 國際版
-
-# ---------- Fairphone ----------
-Fairphone 6 | 國際版
-
-# ---------- HMD ----------
-HMD Skyline 2 | 國際版
