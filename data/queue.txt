@@ -4,47 +4,7 @@
 # 清單用完後，排程會自己上網找各品牌新發表的機型加進來
 # 不收小眾品牌：ROG、Zenfone、Xperia、Nothing、CMF、Sharp、Fairphone、HMD、魅族（自動找新機型時也不要加）
 
-# ---------- 一加 ----------
-OnePlus 13 | 國際版、中國版
-OnePlus 13R | 國際版
-OnePlus 13s | 國際版
-OnePlus 13T | 中國版
-OnePlus 15 | 國際版、中國版
-OnePlus Nord 4 | 國際版
-OnePlus Nord 5 | 國際版
-OnePlus Ace 3 | 中國版
-OnePlus Ace 3 Pro | 中國版
-OnePlus Ace 3V | 中國版
-OnePlus Ace 5 | 中國版
-OnePlus Ace 5 Pro | 中國版
-OnePlus Ace 5 Ultra | 中國版
-OnePlus Ace 5 至尊版 | 中國版
-
-# ---------- realme ----------
-realme GT 6 | 國際版
-realme GT 6T | 國際版
-realme GT 7 | 國際版
-realme GT 7 Pro | 國際版、中國版
-realme GT 7T | 國際版
-realme GT 8 | 中國版
-realme GT 8 Pro | 中國版、國際版
-realme GT Neo6 | 中國版
-realme Neo7 | 中國版
-realme 13 Pro+ | 國際版
-realme 14 Pro+ | 國際版
-realme 15 Pro | 國際版
-realme P3 Ultra | 國際版
-
 # ---------- vivo ----------
-vivo X100 | 國際版、中國版
-vivo X100 Pro | 國際版、中國版
-vivo X100 Ultra | 中國版
-vivo X100s | 中國版
-vivo X100s Pro | 中國版
-vivo X200 | 國際版、中國版
-vivo X200 Pro | 國際版、中國版
-vivo X200 Pro mini | 中國版
-vivo X200 FE | 國際版
 vivo X200s | 中國版
 vivo X Fold3 | 中國版
 vivo X Fold3 Pro | 國際版、中國版
