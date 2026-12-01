@@ -24,20 +24,3 @@
 
 # ---------- Motorola ----------
 # ---------- 查資料時發現 ----------
-Redmi Turbo 5 Max | 中國版
-OnePlus Ace 6T | 中國版
-OPPO Find X10 E | 中國版
-
-待確認：Xiaomi 18 | 中國版
-待確認：Xiaomi 18 Ultra | 中國版
-
-待確認：Redmi Turbo 5 Pro | 中國版
-待確認：POCO F8 | 國際版
-待確認：OPPO Find X10 Pro | 中國版
-待確認：OnePlus Ace 6 Pro | 中國版
-待確認：realme GT 9 | 中國版
-待確認：realme GT 9 Pro | 中國版
-待確認：vivo V50 Pro | 國際版
-待確認：iQOO Neo11 Pro | 中國版
-待確認：iQOO 16 Pro | 中國版
-待確認：nubia Z90 Ultra | 中國版

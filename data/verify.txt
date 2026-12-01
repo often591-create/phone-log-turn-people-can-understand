@@ -73,9 +73,6 @@ realme GT 8	感光元件	主鏡 LYT-700／LYT-808；長焦 HP5	查過一次
 realme GT 8	喇叭、功放晶片、震動馬達	瑞聲1115E×2；馬達 瑞聲ESA0816	查過一次
 realme GT 8 Pro	感光元件	主鏡 LYT-700／LYT-808；長焦 HP5	查過一次
 realme GT 8 Pro	喇叭、功放晶片、震動馬達	瑞聲1115E×2；馬達 瑞聲ESA0816	查過一次
-realme GT 9	喇叭、功放晶片、震動馬達	瑞聲1115E×2；馬達 瑞聲ESA0816
-realme GT 9 Pro	感光元件	長焦 HP5／HP9
-realme GT 9 Pro	喇叭、功放晶片、震動馬達	瑞聲1115E×2；馬達 瑞聲ESA0816
 Xiaomi 17 Max	喇叭、功放晶片、震動馬達	喇叭 1115X×2	查過一次
 Xiaomi 18 Pro	感光元件	主鏡 光影獵人960／960L；超廣角 OV50M；長焦 HP5	查過一次
 Xiaomi 18 Pro	喇叭、功放晶片、震動馬達	1014E＋1115X；馬達 瑞聲ESA7514	查過一次
