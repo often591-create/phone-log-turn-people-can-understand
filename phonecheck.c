@@ -1897,6 +1897,8 @@ int mk_n = 0;
 void ex_system_more(void);
 void ex_cpu_more(void);
 void learn_line(const char *section, const char *service);
+void bv_line(void);
+const char *bv_status(void);
 void ex_memory_more(void);
 void ex_storage_more(void);
 void ex_battery_now(void);
@@ -3196,6 +3198,7 @@ long read_file(const char *path)
         vivo_line(section, service);         /* 廠商 */
         ex_line(section, service);           /* 更多資料（每家都有） */
         learn_line(section, service);        /* 從回報學來的規則、硬體線索 */
+        bv_line();                           /* 電池查證 */
 
         /* ---- 系統參數 ---- */
         if (line[0] == '[' && strcmp(section, "SYSTEM PROPERTIES") == 0) {
@@ -4274,6 +4277,188 @@ void ex_system_more(void)
     if (x_slot[0])   printf(" 系統分割區   A/B 雙分割區，目前使用 %c 槽\n", toupper((unsigned char)x_slot[strlen(x_slot) - 1]));
 }
 
+/* ================= 電池查證：原廠電池？系統顯示的健康度是真的嗎？ =================
+   把幾個來源互相比對：
+   1. 系統顯示的健康度（設定裡看到的）
+   2. 電量計晶片實際學到的滿電容量（vivo 的 bat_learned、OPPO 的 fcc）
+   3. 用目前電量和充電計數器換算的滿電容量（粗估）
+   4. 電量計自己算的健康度（vivo 的 soh=、小米的 rawSoh）
+   再和原廠容量（健康介面的 FullChargeDesignCapacityUah、vivo 的 bat_nominal、官方規格）、充放電次數比較 */
+long bv_design_uah = -1, bv_nominal = -1, bv_learned = -1, bv_fcc = -1;
+int bv_fg_soh = -1, bv_raw_soh = -1, bv_ui_soh = -1, bv_first = -1, bv_batid = -1;
+char bv_fake[200] = "";
+/* 算出來的結果 */
+long bv_design = -1;            /* 原廠容量 mAh */
+char bv_design_src[48] = "";
+long bv_real = -1;              /* 實際滿電容量 mAh */
+char bv_real_src[64] = "";
+int bv_real_rough = 0;          /* 1 = 只有粗估 */
+int bv_best = -1;               /* 最可信的實際健康度 % */
+int bv_verdict = 0;             /* 1 可信、2 偏高、3 偏低 */
+int bv_done = 0;
+
+long bv_num(const char *line, const char *key)
+{
+    const char *p = strstr(line, key);
+    if (p == NULL) return -1;
+    p += strlen(key);
+    while (*p == ' ') p++;
+    if (!isdigit((unsigned char)*p)) return -1;
+    return atol(p);
+}
+
+void bv_line(void)
+{
+    const char *p;
+    long v;
+    if (line[0] == '\0') return;
+    if ((v = bv_num(line, "FullChargeDesignCapacityUah:")) > 100000) bv_design_uah = v;
+    if (strstr(line, "bat_learned=") != NULL) {                 /* vivo 電量計 */
+        if ((v = bv_num(line, "bat_learned=")) > 500) bv_learned = v;
+        if ((v = bv_num(line, "bat_nominal=")) > 500) bv_nominal = v;
+        if ((v = bv_num(line, ",bat_id=")) >= 0) bv_batid = (int)v;
+    }
+    if (strstr(line, "VFG:") != NULL && (p = strstr(line, ",soh=")) != NULL && isdigit((unsigned char)p[5])) {
+        v = atol(p + 5);
+        if (v > 0 && v <= 110) bv_fg_soh = (int)v;
+    }
+    if ((v = bv_num(line, "battery_health_learning_soh_show:")) > 0 && v <= 110) bv_ui_soh = (int)v;
+    if (strstr(line, "bs_update_data") != NULL && (v = bv_num(line, " fcc=")) > 500) bv_fcc = v;   /* OPPO 電量計 */
+    if ((p = strstr(line, "isFirstBattery:")) != NULL) {          /* 小米：是不是出廠時那顆電池 */
+        if (starts_with(p + 15, "true")) bv_first = 1;
+        else if (starts_with(p + 15, "false")) bv_first = 0;
+        if ((v = bv_num(line, "rawSoh:")) > 0 && v <= 110) bv_raw_soh = (int)v;
+    }
+    /* 副廠電池的紀錄 */
+    if (bv_fake[0] == '\0') {
+        char low[300];
+        int i;
+        for (i = 0; line[i] && i < 299; i++) low[i] = (char)tolower((unsigned char)line[i]);
+        low[i] = '\0';
+        if (strstr(low, "batt") != NULL &&
+            (strstr(low, "non-genuine") != NULL || strstr(low, "not genuine") != NULL || strstr(low, "counterfeit") != NULL ||
+             strstr(low, "unauthenticated") != NULL || strstr(low, "auth fail") != NULL || strstr(low, "authentication fail") != NULL ||
+             strstr(low, "non-original") != NULL || strstr(low, "unknown battery") != NULL))
+            copy_until(line, '\n', bv_fake, sizeof(bv_fake));
+    }
+}
+
+int official_field(const char *label, char *out, int size);
+
+void bv_compute(void)
+{
+    char spec[600];
+    long off = -1;
+    if (bv_done) return;
+    bv_done = 1;
+    /* 原廠容量 */
+    if (official_field("電池", spec, sizeof(spec)) && strstr(spec, "；") == NULL) {
+        const char *p = spec;
+        while (*p && !isdigit((unsigned char)*p)) p++;
+        if (*p) off = atol(p);
+        if (off < 1000 || off > 20000) off = -1;
+    }
+    if (bv_design_uah > 0) { bv_design = bv_design_uah / 1000; strcpy(bv_design_src, "系統健康介面"); }
+    else if (bv_nominal > 0) { bv_design = bv_nominal; strcpy(bv_design_src, "電量計晶片"); }
+    else if (off > 0) { bv_design = off; strcpy(bv_design_src, "官方規格"); }
+    else if (xp_capacity > 0) { bv_design = xp_capacity; strcpy(bv_design_src, "系統耗電設定"); }
+    /* 實際滿電容量 */
+    if (bv_learned > 0) { bv_real = bv_learned; strcpy(bv_real_src, "電量計晶片實際學到的"); }
+    else if (bv_fcc > 0) { bv_real = bv_fcc; strcpy(bv_real_src, "電量計晶片實際量到的"); }
+    else if (xb_counter > 0 && xb_level >= 30) { bv_real = xb_counter / 10 / xb_level; strcpy(bv_real_src, "用目前電量換算（粗估）"); bv_real_rough = 1; }
+    /* 最可信的實際健康度 */
+    if (bv_real > 0 && bv_design > 0 && !bv_real_rough) bv_best = (int)(bv_real * 100 / bv_design);
+    else if (bv_fg_soh > 0) bv_best = bv_fg_soh;
+    else if (bv_raw_soh > 0) bv_best = bv_raw_soh;
+    else if (bv_real > 0 && bv_design > 0) bv_best = (int)(bv_real * 100 / bv_design);
+    if (bv_best > 100) bv_best = 100;
+    if (bv_best > 0 && g_soh > 0) {
+        int d = g_soh - bv_best;
+        bv_verdict = d >= 6 ? 2 : (d <= -6 ? 3 : 1);
+    }
+}
+
+const char *bv_status(void)
+{
+    bv_compute();
+    if (bv_first == 0 || bv_fake[0] || bv_verdict == 2 || (bv_best > 0 && bv_best < 80)) return "[注意]";
+    if (bv_best > 0 || bv_first == 1) return "[正常]";
+    return "";
+}
+
+void page_battery_check(void)
+{
+    int lo = -1, hi = -1;
+    bv_compute();
+    printf("\n========== 電池查證 ==========\n");
+
+    printf(" ---- 是不是原廠電池 ----\n");
+    if (bv_first == 1)      printf(" 原廠電池     是  [正常]\n              （小米系統紀錄：這是出廠時的第一顆電池，沒有換過）\n");
+    else if (bv_first == 0) printf(" 原廠電池     不是出廠時那顆  [注意]\n              （小米系統紀錄：這支手機換過電池）\n");
+    if (bv_fake[0])         printf(" 副廠電池紀錄 有  [注意]\n              %s\n", bv_fake);
+    if (bv_batid >= 0)      printf(" 電池識別碼   %d（手機讀得到電池裡的識別晶片，代表認得這顆電池）\n", bv_batid);
+    if (bv_design > 0 && bv_design_uah > 0) {
+        char spec[600];
+        long off = -1;
+        if (official_field("電池", spec, sizeof(spec)) && strstr(spec, "；") == NULL) {
+            const char *p = spec;
+            while (*p && !isdigit((unsigned char)*p)) p++;
+            if (*p) off = atol(p);
+        }
+        if (off >= 1000 && off <= 20000) {
+            long d = bv_design - off;
+            if (d < 0) d = -d;
+            if (d * 100 / off > 10)
+                printf(" 容量對照     電池記錄 %ld mAh，官方規格 %ld mAh，差很多  [注意]\n              （可能換過不同規格的電池）\n", bv_design, off);
+            else
+                printf(" 容量對照     電池記錄 %ld mAh，官方規格 %ld mAh，對得上  [正常]\n", bv_design, off);
+        }
+    }
+    if (bv_first < 0 && bv_fake[0] == '\0') {
+        printf(" 結果         報告裡沒有發現副廠電池的紀錄\n");
+        note("只有小米會直接記錄「是不是第一顆電池」；其他品牌只能從有沒有異常紀錄、容量對不對得上來判斷，沒辦法百分之百確定");
+    }
+
+    printf(" ---- 健康度查證 ----\n");
+    if (g_soh > 0)       printf(" 設定裡顯示   %d%%\n", g_soh);
+    if (bv_ui_soh > 0 && bv_ui_soh != g_soh) printf(" 廠商顯示值   %d%%\n", bv_ui_soh);
+    if (bv_design > 0)   printf(" 原廠容量     %ld mAh（來源：%s）\n", bv_design, bv_design_src);
+    if (bv_real > 0) {
+        printf(" 實際滿電     %ld mAh（來源：%s）\n", bv_real, bv_real_src);
+        if (bv_design > 0) printf(" 換算健康度   %ld%%\n", bv_real * 100 / bv_design);
+    }
+    if (bv_fg_soh > 0)   printf(" 電量計健康度 %d%%（電量計晶片自己算的）\n", bv_fg_soh);
+    if (bv_raw_soh > 0)  printf(" 原始健康度   %d%%（系統修飾前的數字）\n", bv_raw_soh);
+    if (g_cycle >= 0) {
+        hi = 100 - g_cycle / 80; lo = 100 - g_cycle / 40;
+        if (lo < 60) lo = 60;
+        if (hi < lo) hi = lo;
+        printf(" 充放電次數   %d 次（一般電池這個次數大約剩 %d%% ～ %d%%）\n", g_cycle, lo, hi);
+    }
+
+    printf(" ---- 分析結果 ----\n");
+    if (bv_best <= 0) {
+        printf(" 結論         報告裡的電池資料不夠，沒辦法查證\n");
+    } else {
+        printf(" 實際健康度   約 %d%%  %s\n", bv_best, bv_best < 80 ? "[注意]" : "[正常]");
+        if (bv_verdict == 1) printf(" 系統數字     可信（和實際量到的差不多）  [正常]\n");
+        else if (bv_verdict == 2) printf(" 系統數字     偏高 %d%%（設定裡顯示的比實際好看）  [注意]\n", g_soh - bv_best);
+        else if (bv_verdict == 3) printf(" 系統數字     偏保守（設定裡顯示的比實際低）\n");
+        if (lo > 0) {
+            if (bv_best < lo - 6)      printf(" 老化速度     比一般快（以 %d 次充放電來說，健康度偏低）  [注意]\n", g_cycle);
+            else if (bv_best > hi + 2) printf(" 老化速度     比一般慢，保養得不錯\n");
+            else                       printf(" 老化速度     正常\n");
+        }
+        if (bv_best < 80)      printf(" 建議         健康度低於 80%%，續航會明顯變短，可以考慮換電池\n");
+        else if (bv_best < 85) printf(" 建議         還能用，但已經開始老化，續航會比新機短一些\n");
+        else                   printf(" 建議         電池狀況良好，不用換\n");
+    }
+    note("「實際滿電」是電量計晶片長期學到、這顆電池現在真正充得進去的電量；和原廠容量相比就是真實的健康度");
+    note("很多廠商在設定裡顯示的健康度會修飾得比較好看（例如舊電池還顯示 100%），所以要用晶片量到的數字來查證");
+    note("「一般電池大約剩多少」是用常見手機電池 800～1600 次充放電剩 80% 估的，只是參考");
+    note("原廠容量有「典型值」和「額定值（最低保證）」兩種，大約差 3%，所以換算出來的健康度會有幾 % 的誤差");
+}
+
 /* 從 data/devices.txt 找這款手機的某一項（例如「螢幕」），找到回傳 1 */
 int official_field(const char *label, char *out, int size)
 {
@@ -5176,7 +5361,7 @@ int main()
         else if (choice == 4) { page_parts(); page_official(); }
         else if (choice == 5) page_memory();
         else if (choice == 6) page_storage();
-        else if (choice == 7) page_battery();
+        else if (choice == 7) { page_battery(); page_battery_check(); }
         else if (choice == 8) page_network();
         else if (choice == 9) page_freeze();
         else if (choice == 10) page_stability();
@@ -5323,6 +5508,7 @@ Java_com_example_ov_ReportActivity_analyze(JNIEnv *env, jobject thiz, jstring jp
     printf("%s\t%s\t%d\n", "記憶體", status(2), 1);
     printf("%s\t%s\t%d\n", "儲存空間", status(3), 1);
     printf("%s\t%s\t%d\n", "電池", status(4), 1);
+    printf("%s\t%s\t%d\n", "電池查證", bv_status(), 1);
     printf("%s\t%s\t%d\n", "充電紀錄", "", 1);
     printf("%s\t%s\t%d\n", "耗電分析", "", 2);
     printf("%s\t%s\t%d\n", "溫度", status(10), 1);
@@ -5363,26 +5549,27 @@ Java_com_example_ov_ReportActivity_analyze(JNIEnv *env, jobject thiz, jstring jp
     print_to("p7.txt"); page_memory();
     print_to("p8.txt"); page_storage();
     print_to("p9.txt"); page_battery();
-    print_to("p10.txt"); page_charge();
-    print_to("p11.txt"); page_power();
-    print_to("p12.txt"); page_thermal();
-    print_to("p13.txt"); page_network();
-    print_to("p14.txt"); page_bluetooth();
-    print_to("p15.txt"); page_gnss();
-    print_to("p16.txt"); page_sensors();
-    print_to("p17.txt"); page_audio();
-    print_to("p18.txt"); page_apps();
-    print_to("p19.txt"); page_usage();
-    print_to("p20.txt"); page_perm();
-    print_to("p21.txt"); page_notify();
-    print_to("p22.txt"); page_settings();
-    print_to("p23.txt"); page_perf();
-    print_to("p24.txt"); page_freeze();
-    print_to("p25.txt"); page_stability();
-    print_to("p26.txt"); page_errors();
-    print_to("p27.txt"); page_history();
-    print_to("p28.txt"); page_advanced();
-    print_to("p29.txt"); page_raw_summary();
+    print_to("p10.txt"); page_battery_check();
+    print_to("p11.txt"); page_charge();
+    print_to("p12.txt"); page_power();
+    print_to("p13.txt"); page_thermal();
+    print_to("p14.txt"); page_network();
+    print_to("p15.txt"); page_bluetooth();
+    print_to("p16.txt"); page_gnss();
+    print_to("p17.txt"); page_sensors();
+    print_to("p18.txt"); page_audio();
+    print_to("p19.txt"); page_apps();
+    print_to("p20.txt"); page_usage();
+    print_to("p21.txt"); page_perm();
+    print_to("p22.txt"); page_notify();
+    print_to("p23.txt"); page_settings();
+    print_to("p24.txt"); page_perf();
+    print_to("p25.txt"); page_freeze();
+    print_to("p26.txt"); page_stability();
+    print_to("p27.txt"); page_errors();
+    print_to("p28.txt"); page_history();
+    print_to("p29.txt"); page_advanced();
+    print_to("p30.txt"); page_raw_summary();
 
     /* 不像完整的錯誤報告（例如選到 dumpstate_log.txt、別的檔案）→ App 會提醒使用者重選 */
     if (rs_n < 15) {

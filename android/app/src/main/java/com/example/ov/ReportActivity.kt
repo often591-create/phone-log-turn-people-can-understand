@@ -213,7 +213,7 @@ class ReportActivity : AppCompatActivity() {
         "總覽" to listOf(),
         "硬體" to listOf("處理器與螢幕", "零件與規格", "官方規格", "記憶體", "儲存空間"),
         "系統" to listOf("系統", "安全檢查", "設定狀態"),
-        "電池" to listOf("電池", "充電紀錄", "耗電分析", "溫度"),
+        "電池" to listOf("電池", "電池查證", "充電紀錄", "耗電分析", "溫度"),
         "網路" to listOf("網路", "藍牙", "定位 (GPS)"),
         "App" to listOf("應用程式", "使用時間", "權限使用", "通知與相機"),
         "感測器" to listOf("感測器", "音訊與震動"),
@@ -533,6 +533,7 @@ class ReportActivity : AppCompatActivity() {
         // 大數字：兩個一排
         val tiles = ArrayList<Triple<String, String, String?>>()   // 標題、數字、分類（點了跳過去）
         pick("電池", "健康度")?.let { tiles.add(Triple("電池健康度", it.substringBefore(" ").trim(), "電池")) }
+        pick("電池查證", "實際健康度")?.let { tiles.add(Triple("電池實際健康", it.substringBefore("[").trim(), "電池查證")) }
         pick("電池", "充放電次數")?.let { tiles.add(Triple("充放電次數", it.substringBefore("[").trim(), "電池")) }
         pick("儲存空間", "剩餘空間")?.let { tiles.add(Triple("儲存剩餘", it, "儲存空間")) }
         pick("記憶體", "總量")?.let { tiles.add(Triple("記憶體", it.substringBefore("(").trim(), "記憶體")) }
@@ -605,6 +606,7 @@ class ReportActivity : AppCompatActivity() {
             menu.add(1, 1, 0, "一般模式").isChecked = mode != 2
             menu.add(1, 2, 1, "專業模式").isChecked = mode == 2
             menu.setGroupCheckable(1, true, true)
+            menu.add(0, 7, 1, "請 AI 分析電池")
             menu.add(0, 5, 2, "搜尋")
             menu.add(0, 4, 3, "分享檢測摘要")
             menu.add(0, 3, 4, "回報新型號給資料庫")
@@ -628,6 +630,7 @@ class ReportActivity : AppCompatActivity() {
             4 -> { shareSummary(); return true }
             5 -> { askSearch(); return true }
             6 -> { reportHints(); return true }
+            7 -> { askAiBattery(); return true }
             3 -> {
                 val unknown = read("unknown.txt").lines().filter { it.isNotBlank() }
                 if (unknown.isEmpty()) {
@@ -734,6 +737,37 @@ class ReportActivity : AppCompatActivity() {
                     .show()
             }
             .setNegativeButton("取消", null)
+            .show()
+    }
+
+    // 請 AI 分析電池：把電池相關的資料整理成一段問題，分享給 Claude 這類 AI App（也會複製一份）
+    private fun askAiBattery() {
+        val sb = StringBuilder()
+        sb.append("我是一般使用者，請用繁體中文、白話幫我分析這支手機的電池狀況。\n")
+        sb.append("請告訴我：1. 電池實際健康度大概多少、設定裡顯示的數字可不可信 2. 這是不是原廠電池、有沒有被換過的跡象 ")
+        sb.append("3. 以充放電次數來說老化得快不快 4. 充電習慣有沒有要改的地方 5. 要不要換電池。\n")
+        sb.append("資料是手機錯誤報告分析出來的（星米OV手機日誌分析 App）：\n\n")
+        sb.append("手機：").append(read("head.txt").lines().joinToString("　")).append("\n")
+        for (name in listOf("電池", "電池查證", "充電紀錄", "溫度")) {
+            val c = cats.find { it.name == name } ?: continue
+            val t = read("p${c.page}.txt").lines().filter { it.isNotBlank() && !it.trim().startsWith("※") }
+            sb.append("\n").append(t.joinToString("\n") { it.trimEnd() }).append("\n")
+        }
+        val text = sb.toString().take(12000)
+        val cm = getSystemService(android.content.ClipboardManager::class.java)
+        cm.setPrimaryClip(android.content.ClipData.newPlainText("電池資料", text))
+        AlertDialog.Builder(this)
+            .setTitle("請 AI 分析電池")
+            .setMessage("已經把電池資料和問題整理好、複製起來了。\n\n" +
+                "下一步選一個 AI App（例如 Claude），會自動貼上；如果沒有自動貼上，就在對話框長按「貼上」再送出。\n\n" +
+                "只有電池、充電、溫度的數字，沒有個人資料。")
+            .setPositiveButton("選 AI App") { _, _ ->
+                val i = android.content.Intent(android.content.Intent.ACTION_SEND)
+                i.type = "text/plain"
+                i.putExtra(android.content.Intent.EXTRA_TEXT, text)
+                startActivity(android.content.Intent.createChooser(i, "選擇 AI App"))
+            }
+            .setNegativeButton("只複製就好", null)
             .show()
     }
 
