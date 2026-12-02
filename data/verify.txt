@@ -132,13 +132,6 @@ nubia Z70S Ultra	感光元件	主鏡 OV50H定製；超廣角 OV50D40；長焦 OV
 nubia Z70S Ultra	喇叭、功放晶片、震動馬達	瑞聲1012＋1115K；功放 WSA8845；馬達 瑞聲SLA0815
 nubia Z80 Ultra	感光元件	主鏡 OV50H／IMX906；超廣角 OV50D；長焦 OV64B
 nubia Z80 Ultra	喇叭、功放晶片、震動馬達	瑞聲1012＋1115K；馬達 瑞聲SLA0815
-ROG Phone 9	感光元件	主鏡 LYT-700；超廣角 OV13B10；微距 OV05A10；前鏡頭 OV32C
-ROG Phone 9	喇叭、功放晶片、震動馬達	瑞聲1216×2；功放 CS35L45×2；馬達 瑞聲SLA0815／0816
-ROG Phone 9 Pro	感光元件	主鏡 LYT-700；超廣角 OV13B10；長焦 OV32C；前鏡頭 OV32C
-ROG Phone 9 Pro	喇叭、功放晶片、震動馬達	瑞聲1216×2；功放 CS35L45×2；馬達 瑞聲SLA0815／0816
-ROG Phone 10	感光元件	主鏡 LYT-700
-ROG Phone 10	喇叭、功放晶片、震動馬達	瑞聲1216×2；功放 CS35L45×2；馬達 瑞聲0816
-ROG Phone 10 Pro	喇叭、功放晶片、震動馬達	瑞聲1216×2；功放 CS35L45×2（系列併述）
 Galaxy S25	喇叭、功放晶片、震動馬達	下 瑞聲1115級；功放 CS35L41／CS35L45×2；馬達驅動 CS40L26	查過一次
 Galaxy S25+	喇叭、功放晶片、震動馬達	下 瑞聲1115級；功放 CS35L41／CS35L45×2；馬達驅動 CS40L26	查過一次
 Galaxy S25 Ultra	喇叭、功放晶片、震動馬達	下 瑞聲1115級；功放 CS35L41／CS35L45×2；馬達驅動 CS40L26	查過一次
@@ -166,15 +159,4 @@ Pixel 11 Pro	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡
 Pixel 11 Pro	喇叭、功放晶片、震動馬達	功放 CS35L43×2；馬達驅動 CS40L26
 Pixel 11 Pro XL	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858
 Pixel 11 Pro XL	喇叭、功放晶片、震動馬達	功放 CS35L43×2；馬達驅動 CS40L26
-Xperia 1 VII	感光元件	主鏡 IMX888；超廣角 LYT-700；長焦 IMX650；前鏡頭 IMX663
-Xperia 1 VII	喇叭、功放晶片、震動馬達	功放 WSA8845
-Xperia 1 VIII	感光元件	主鏡 IMX888；超廣角 IMX906；長焦 IMX906；前鏡頭 IMX663
-Xperia 1 VIII	喇叭、功放晶片、震動馬達	功放 WSA8845
 Motorola Razr 60 Ultra	感光元件	主鏡 LYT-700；超廣角 JN1；前鏡頭 JNS
-Meizu 22	感光元件	主鏡 OV50H；長焦 IMX882
-Nothing Phone (3)	感光元件	主鏡 OV50H；超廣角 JN1；長焦 JN5；前鏡頭 JN1
-Nothing Phone (3a)	感光元件	主鏡 GN9；超廣角 IMX355；長焦 JN5
-Nothing Phone (3a) Pro	感光元件	主鏡 GN9；超廣角 IMX355；長焦 LYT-600；前鏡頭 JN1
-CMF Phone 2 Pro	感光元件	主鏡 GN9；長焦 OV50D
-Sharp Aquos R10	感光元件	主鏡 OV50H；超廣角 IMX858／JN系列
-Fairphone 6	感光元件	主鏡 LYT-700C
