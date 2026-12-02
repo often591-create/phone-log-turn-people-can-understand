@@ -88,11 +88,9 @@ POCO X7 Pro	喇叭、功放晶片、震動馬達	上 瑞聲1014；下 歌爾1115
 Redmi Turbo 4 Pro	感光元件	主鏡 LYT-600；超廣角 OV08D10；前鏡頭 OV20B	查過一次
 Redmi Turbo 4 Pro	喇叭、功放晶片、震動馬達	喇叭 1014＋1115；馬達 瑞聲ESA0809	查過一次
 POCO F7	喇叭、功放晶片、震動馬達	喇叭 1014＋1115；馬達 瑞聲ESA0809	查過一次
-Redmi Note 15	喇叭、功放晶片、震動馬達	瑞聲1012＋1115；馬達 瑞聲ESA0809
-Redmi Note 15 Pro	感光元件	主鏡 HP3（國際版）
-Redmi Note 15 Pro	喇叭、功放晶片、震動馬達	瑞聲1012＋1115；馬達 瑞聲ESA0809
-Redmi Note 15 Pro+	感光元件	主鏡 中OV50E／國際HP3；超廣角 OV08D10（中）；長焦 JN5（中）
-Redmi Note 15 Pro+	喇叭、功放晶片、震動馬達	瑞聲1012＋1115；馬達 瑞聲ESA0809
+Redmi Note 15	喇叭、功放晶片、震動馬達	瑞聲1012＋1115；馬達 瑞聲ESA0809	查過一次
+Redmi Note 15 Pro	喇叭、功放晶片、震動馬達	瑞聲1012＋1115；馬達 瑞聲ESA0809	查過一次
+Redmi Note 15 Pro+	喇叭、功放晶片、震動馬達	瑞聲1012＋1115；馬達 瑞聲ESA0809	查過一次
 POCO F8 Ultra	喇叭、功放晶片、震動馬達	瑞聲1115F×2＋1620低音單元；馬達 瑞聲SLA0815	查過一次
 Redmi K90 Max	喇叭、功放晶片、震動馬達	喇叭 1115X×2	查過一次
 Redmi K100	喇叭、功放晶片、震動馬達	瑞聲／歌爾1115X×2；馬達 瑞聲SLA0815	查過一次
@@ -116,22 +114,12 @@ HONOR Magic9 Pro Max	感光元件	長焦 HP9／HP0	查過一次
 HONOR Magic9 Pro Max	喇叭、功放晶片、震動馬達	瑞聲1216×2；馬達 瑞聲ESA7514A	查過一次
 RedMagic 10 Pro+	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q	查過一次
 RedMagic 10 Pro+	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815	查過一次
-RedMagic 10 Air	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q
-RedMagic 10 Air	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815
 RedMagic 10S Pro+	感光元件	主鏡 OV50E40；超廣角 OV50D40；微距 OV02F10；前鏡頭 OV16E1Q／OV16A1Q	查過一次
 RedMagic 10S Pro+	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845×2；馬達 瑞聲SLA0815	查過一次
-RedMagic 11 Pro	感光元件	主鏡 OV50E40；超廣角 OV50D40；前鏡頭 OV16E1Q
-RedMagic 11 Pro	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845；馬達 瑞聲SLA0815
-RedMagic 11 Pro+	感光元件	主鏡 OV50E40；超廣角 OV50D40；前鏡頭 OV16E1Q
-RedMagic 11 Pro+	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845；馬達 瑞聲SLA0815
-RedMagic 12 Pro	喇叭、功放晶片、震動馬達	瑞聲1115K×2；馬達 瑞聲0815
-RedMagic 12 Pro+	喇叭、功放晶片、震動馬達	瑞聲1115K×2；馬達 瑞聲0815
-nubia Z70 Ultra	感光元件	主鏡 IMX906；超廣角 OV50D40；長焦 OV64B；前鏡頭 OV16E1Q
-nubia Z70 Ultra	喇叭、功放晶片、震動馬達	瑞聲1012＋1115K；功放 WSA8845；馬達 瑞聲SLA0815
-nubia Z70S Ultra	感光元件	主鏡 OV50H定製；超廣角 OV50D40；長焦 OV64B；前鏡頭 OV16E1Q
-nubia Z70S Ultra	喇叭、功放晶片、震動馬達	瑞聲1012＋1115K；功放 WSA8845；馬達 瑞聲SLA0815
-nubia Z80 Ultra	感光元件	主鏡 OV50H／IMX906；超廣角 OV50D；長焦 OV64B
-nubia Z80 Ultra	喇叭、功放晶片、震動馬達	瑞聲1012＋1115K；馬達 瑞聲SLA0815
+RedMagic 11 Pro+	喇叭、功放晶片、震動馬達	瑞聲1115K×2；功放 WSA8845；馬達 瑞聲SLA0815	查過一次
+nubia Z70 Ultra	喇叭、功放晶片、震動馬達	瑞聲1012＋1115K；功放 WSA8845；馬達 瑞聲SLA0815	查過一次
+nubia Z70S Ultra	喇叭、功放晶片、震動馬達	瑞聲1012＋1115K；功放 WSA8845；馬達 瑞聲SLA0815	查過一次
+nubia Z80 Ultra	喇叭、功放晶片、震動馬達	瑞聲1012＋1115K；馬達 瑞聲SLA0815	查過一次
 Galaxy S25	喇叭、功放晶片、震動馬達	下 瑞聲1115級；功放 CS35L41／CS35L45×2；馬達驅動 CS40L26	查過一次
 Galaxy S25+	喇叭、功放晶片、震動馬達	下 瑞聲1115級；功放 CS35L41／CS35L45×2；馬達驅動 CS40L26	查過一次
 Galaxy S25 Ultra	喇叭、功放晶片、震動馬達	下 瑞聲1115級；功放 CS35L41／CS35L45×2；馬達驅動 CS40L26	查過一次
@@ -145,18 +133,16 @@ Galaxy Z Fold7	喇叭、功放晶片、震動馬達	功放 CS35L45×2；馬達�
 Galaxy Z Flip7	感光元件	主鏡 GN3	查過一次
 Galaxy Z Fold8	感光元件	主鏡 HP2	查過一次
 Galaxy Z Flip8	感光元件	主鏡 GN3	查過一次
-Pixel 10	感光元件	主鏡 GN8；超廣角 IMX712；長焦 S5K3J1；前鏡頭 S5K3J1
-Pixel 10	喇叭、功放晶片、震動馬達	功放 CS35L41／CS35L43×2；馬達驅動 CS40L26
-Pixel 10 Pro	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858
-Pixel 10 Pro	喇叭、功放晶片、震動馬達	功放 CS35L41／CS35L43×2；馬達驅動 CS40L26
-Pixel 10 Pro XL	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858
-Pixel 10 Pro XL	喇叭、功放晶片、震動馬達	功放 CS35L41／CS35L43×2；馬達驅動 CS40L26
-Pixel 10 Pro Fold	感光元件	主鏡 GN8；超廣角 S5K3J1；長焦 S5K3J1；前鏡頭 S5K3K1
-Pixel 10 Pro Fold	喇叭、功放晶片、震動馬達	功放 CS35L41／CS35L43×2；馬達驅動 CS40L26
-Pixel 11	感光元件	主鏡 GN系列定製版；超廣角 IMX712；長焦 S5K3J1；前鏡頭 S5K3J1
-Pixel 11	喇叭、功放晶片、震動馬達	功放 CS35L43×2；馬達驅動 CS40L26
-Pixel 11 Pro	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858
-Pixel 11 Pro	喇叭、功放晶片、震動馬達	功放 CS35L43×2；馬達驅動 CS40L26
-Pixel 11 Pro XL	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858
-Pixel 11 Pro XL	喇叭、功放晶片、震動馬達	功放 CS35L43×2；馬達驅動 CS40L26
-Motorola Razr 60 Ultra	感光元件	主鏡 LYT-700；超廣角 JN1；前鏡頭 JNS
+Pixel 10	感光元件	主鏡 GN8；超廣角 IMX712；長焦 S5K3J1；前鏡頭 S5K3J1	查過一次
+Pixel 10	喇叭、功放晶片、震動馬達	功放 CS35L41／CS35L43×2；馬達驅動 CS40L26	查過一次
+Pixel 10 Pro	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858	查過一次
+Pixel 10 Pro	喇叭、功放晶片、震動馬達	功放 CS35L41／CS35L43×2；馬達驅動 CS40L26	查過一次
+Pixel 10 Pro XL	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858	查過一次
+Pixel 10 Pro XL	喇叭、功放晶片、震動馬達	功放 CS35L41／CS35L43×2；馬達驅動 CS40L26	查過一次
+Pixel 10 Pro Fold	喇叭、功放晶片、震動馬達	功放 CS35L41／CS35L43×2；馬達驅動 CS40L26	查過一次
+Pixel 11	感光元件	主鏡 GN系列定製版；超廣角 IMX712；長焦 S5K3J1；前鏡頭 S5K3J1	查過一次
+Pixel 11	喇叭、功放晶片、震動馬達	功放 CS35L43×2；馬達驅動 CS40L26	查過一次
+Pixel 11 Pro	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858	查過一次
+Pixel 11 Pro	喇叭、功放晶片、震動馬達	功放 CS35L43×2；馬達驅動 CS40L26	查過一次
+Pixel 11 Pro XL	感光元件	主鏡 GNV；超廣角 IMX858；長焦 IMX858；前鏡頭 IMX858	查過一次
+Pixel 11 Pro XL	喇叭、功放晶片、震動馬達	功放 CS35L43×2；馬達驅動 CS40L26	查過一次

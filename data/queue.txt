@@ -11,7 +11,5 @@
 # ---------- Google ----------
 # ---------- Motorola ----------
 # ---------- 查資料時發現 ----------
-Galaxy S26 FE | 國際版
-Xiaomi Civi 6 | 中國版
-Xiaomi Civi 6 Pro | 中國版
-realme Neo 8 | 中國版
+待確認：Xiaomi Civi 6 | 中國版
+待確認：Xiaomi Civi 6 Pro | 中國版
