@@ -498,6 +498,7 @@ class ReportActivity : AppCompatActivity() {
             }
             lastBlank = false
         }
+        if (c.name == "電池查證") addChargeLimit(inner)
         if (c.name == "原始資料") {
             val open = Button(this)
             open.isAllCaps = false
@@ -506,6 +507,75 @@ class ReportActivity : AppCompatActivity() {
             inner.addView(open)
         }
         return inner.cardView()
+    }
+
+    // ---------- 電池查證：依充電上限微調健康度 ----------
+    // 很少充到 100% 的電池，電量計晶片比較少機會「學」到真正的滿電容量，學到的數字容易偏低
+    // 所以充電上限越低，實際健康度可能比量到的再高一點（大約每少充 10% 往上調 3%）
+
+    private fun detectChargeLimit(): Int? {
+        val c = cats.find { it.name == "充電紀錄" } ?: return null
+        val ends = Regex("→ (\\d+)%").findAll(read("p${c.page}.txt")).map { it.groupValues[1].toInt() }.toList()
+        if (ends.size < 2) return null
+        val max = ends.maxOrNull() ?: return null
+        return if (max in 75..98) max else null
+    }
+
+    private fun chargeLimit(): Int {
+        val saved = prefs().getInt("chargeLimit", 0)
+        return if (saved > 0) saved else detectChargeLimit() ?: 100
+    }
+
+    private fun adjustedHealth(base: Int, limit: Int): String {
+        if (limit >= 100) return "約 $base%（常常充滿，晶片學到的容量比較準，不用調整）"
+        val up = Math.round((100 - limit) * 0.3).toInt()
+        val hi = minOf(100, base + up)
+        return "約 $base% ～ $hi%（平常只充到 $limit%，晶片學到的容量可能偏低，實際可能再高一點）"
+    }
+
+    private fun addChargeLimit(inner: LinearLayout) {
+        val c = cats.find { it.name == "電池查證" } ?: return
+        val base = Regex("實際健康度\\s+約 (\\d+)%").find(read("p${c.page}.txt"))?.groupValues?.get(1)?.toIntOrNull() ?: return
+        val detected = detectChargeLimit()
+
+        val head = tv("依充電上限微調", 15f, attrColor(androidx.appcompat.R.attr.colorPrimary), bold = true)
+        head.setPadding(0, dp(14), 0, dp(4))
+        inner.addView(head)
+        inner.addView(tv("你平常把電池充到幾 %？" + (if (detected != null) "（從充電紀錄看起來大約是 $detected%）" else ""), 13.5f, grey))
+
+        val result = tv("", 15f, bold = true)
+        val row = LinearLayout(this)
+        row.orientation = LinearLayout.HORIZONTAL
+        row.setPadding(0, dp(8), 0, dp(8))
+        val chips = ArrayList<TextView>()
+        fun refresh() {
+            val cur = chargeLimit()
+            for (ch in chips) {
+                val on = ch.tag == cur
+                ch.setTextColor(if (on) 0xFFFFFFFF.toInt() else attrColor(android.R.attr.textColorPrimary))
+                ch.background = android.graphics.drawable.GradientDrawable().apply {
+                    cornerRadius = dp(16).toFloat()
+                    if (on) setColor(attrColor(androidx.appcompat.R.attr.colorPrimary)) else setStroke(dp(1), grey)
+                }
+            }
+            result.text = "調整後健康度　" + adjustedHealth(base, cur)
+        }
+        for (v in listOf(80, 85, 90, 95, 100)) {
+            val ch = tv("$v%", 14f)
+            ch.tag = v
+            ch.gravity = android.view.Gravity.CENTER
+            ch.setPadding(dp(4), dp(6), dp(4), dp(6))
+            val lp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            lp.rightMargin = dp(6)
+            ch.layoutParams = lp
+            ch.setOnClickListener { prefs().edit().putInt("chargeLimit", v).apply(); refresh() }
+            chips.add(ch)
+            row.addView(ch)
+        }
+        inner.addView(row)
+        inner.addView(result)
+        if (mode == 2) inner.addView(tv("ⓘ 電量計晶片是在每次充電的過程中慢慢「學」出電池真正能裝多少電；很少充滿的話，它學到的數字容易偏低。這裡大約每少充 10% 往上調 3%，只是估計。", 12.5f, grey).also { it.setPadding(0, dp(6), 0, 0) })
+        refresh()
     }
 
     // 從某一頁找「標籤  值」的值
@@ -748,6 +818,8 @@ class ReportActivity : AppCompatActivity() {
         sb.append("3. 以充放電次數來說老化得快不快 4. 充電習慣有沒有要改的地方 5. 要不要換電池。\n")
         sb.append("資料是手機錯誤報告分析出來的（星米OV手機日誌分析 App）：\n\n")
         sb.append("手機：").append(read("head.txt").lines().joinToString("　")).append("\n")
+        val lim = chargeLimit()
+        if (lim < 100) sb.append("充電習慣：我平常設定只充到 $lim%，很少充滿，請考慮這會讓電量計學到的滿電容量偏低，幫我微調實際健康度。\n")
         for (name in listOf("電池", "電池查證", "充電紀錄", "溫度")) {
             val c = cats.find { it.name == name } ?: continue
             val t = read("p${c.page}.txt").lines().filter { it.isNotBlank() && !it.trim().startsWith("※") }
